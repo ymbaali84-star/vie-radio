@@ -3,6 +3,7 @@ import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
+import { PlayerProvider } from "@/components/player/PlayerProvider";
 import { Base44Scripts } from "base44:document";
 import appCss from "@/index.css?url";
 
@@ -11,13 +12,23 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Base44 App" },
-      { name: "description", content: "A full-stack Base44 app built with TanStack Start." },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { title: "VIE RADIO — 97.1 FM, la radio qui donne la vie" },
+      {
+        name: "description",
+        content:
+          "Écoutez VIE RADIO 97.1 FM en direct 24h/24 depuis la Côte d'Ivoire et le monde entier. Envoyez vos dédicaces et soutenez la radio.",
+      },
+      { name: "theme-color", content: "#0B0B0C" },
     ],
-    // No icon link: the platform adds the app's logo when serving.
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap",
+      },
     ],
   }),
   errorComponent: DefaultCatchBoundary,
@@ -29,8 +40,10 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <AuthProvider>
-      <Outlet />
-      <Toaster />
+      <PlayerProvider>
+        <Outlet />
+        <Toaster position="top-center" />
+      </PlayerProvider>
     </AuthProvider>
   );
 }
@@ -38,7 +51,7 @@ function RootComponent() {
 // The document. There is no index.html: the server renders <html> from here.
 function RootDocument({ children }) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <HeadContent />
       </head>

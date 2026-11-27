@@ -1,0 +1,21 @@
+import { createFileRoute, Outlet } from "@tanstack/react-router";
+import SiteNav from "@/components/SiteNav";
+
+export const Route = createFileRoute("/_site")({
+  component: SiteLayout,
+});
+
+function SiteLayout() {
+  return (
+    <div className="min-h-screen bg-background">
+      <SiteNav />
+      <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-5 sm:px-6 sm:pb-16">
+        <Outlet />
+      </main>
+      <footer className="border-t border-border py-8 text-center text-xs text-muted-foreground">
+        <p className="font-display text-sm text-foreground">VIE RADIO · 97.1 FM</p>
+        <p className="mt-1">La radio qui donne la vie — Abidjan, Côte d'Ivoire</p>
+      </footer>
+    </div>
+  );
+}

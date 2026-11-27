@@ -1,0 +1,75 @@
+{
+  "name": "Show",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "Nom de l'\u00e9mission"
+    },
+    "host": {
+      "type": "string",
+      "title": "Animateur(s)"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "days": {
+      "type": "array",
+      "title": "Jours de diffusion",
+      "items": {
+        "type": "string",
+        "enum": [
+          "lun",
+          "mar",
+          "mer",
+          "jeu",
+          "ven",
+          "sam",
+          "dim"
+        ]
+      }
+    },
+    "start_time": {
+      "type": "string",
+      "title": "Heure de d\u00e9but (HH:MM)"
+    },
+    "end_time": {
+      "type": "string",
+      "title": "Heure de fin (HH:MM)"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Visuel",
+      "format": "image"
+    },
+    "active": {
+      "type": "boolean",
+      "title": "Active",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "start_time",
+    "end_time"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

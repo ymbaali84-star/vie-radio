@@ -1,0 +1,41 @@
+{
+  "name": "Annonce",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "Titre de l'annonce"
+    },
+    "message": {
+      "type": "string",
+      "title": "Message"
+    },
+    "active": {
+      "type": "boolean",
+      "title": "Visible dans l'app",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "message"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

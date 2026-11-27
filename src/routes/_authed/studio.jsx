@@ -1,0 +1,120 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Inbox, Loader2 } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
+import { StudioDenied } from "@/components/studio/StudioShell";
+import DedicationCard from "@/components/studio/DedicationCard";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/_authed/studio")({
+  head: () => ({ meta: [{ title: "Studio — dédicaces VIE RADIO" }] }),
+  component: StudioPage,
+});
+
+const TABS = [
+  { key: "en_attente", label: "En attente" },
+  { key: "validee", label: "Validées" },
+  { key: "diffusee", label: "Diffusées" },
+  { key: "refusee", label: "Refusées" },
+  { key: "toutes", label: "Toutes" },
+];
+
+function StudioPage() {
+  const { user, isLoadingAuth } = useAuth();
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [tab, setTab] = useState("en_attente");
+
+  useEffect(() => {
+    if (!user) return;
+    base44.entities.Dedication.list({ sort: "-created_date", limit: 100 })
+      .then((page) => setItems(page?.items || []))
+      .finally(() => setLoading(false));
+
+    const unsubscribe = base44.entities.Dedication.subscribe((event) => {
+      if (event.type === "create") setItems((prev) => [event.data, ...prev]);
+      if (event.type === "update")
+        setItems((prev) => prev.map((item) => (item.id === event.data.id ? event.data : item)));
+      if (event.type === "delete")
+        setItems((prev) => prev.filter((item) => item.id !== event.data.id));
+    });
+    return unsubscribe;
+  }, [user]);
+
+  const moderate = async (dedication, status) => {
+    setItems((prev) =>
+      prev.map((item) => (item.id === dedication.id ? { ...item, status } : item))
+    );
+    await base44.entities.Dedication.update(dedication.id, { status });
+  };
+
+  if (isLoadingAuth) {
+    return (
+      <div className="grid h-48 place-items-center">
+        <Loader2 className="h-6 w-6 animate-spin text-brand-red" />
+      </div>
+    );
+  }
+  if (user?.role !== "admin") return <StudioDenied />;
+
+  const visible = tab === "toutes" ? items : items.filter((item) => item.status === tab);
+  const count = (key) =>
+    key === "toutes" ? items.length : items.filter((item) => item.status === key).length;
+
+  return (
+    <div className="space-y-6">
+      <header>
+        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+          Tableau de bord animateur
+        </p>
+        <h1 className="mt-1 font-display text-3xl font-semibold">Dédicaces reçues</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Écoutez, modérez et validez les messages à diffuser à l'antenne. Les nouvelles dédicaces
+          arrivent en temps réel.
+        </p>
+      </header>
+
+      <div className="vr-scrollbar-none flex gap-2 overflow-x-auto pb-1">
+        {TABS.map(({ key, label }) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => setTab(key)}
+            className={cn(
+              "flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors",
+              tab === key
+                ? "border-transparent bg-ink text-cream"
+                : "border-border bg-card text-muted-foreground hover:text-foreground"
+            )}
+          >
+            {label}
+            <span
+              className={cn(
+                "rounded-full px-1.5 py-0.5 text-[0.6rem]",
+                tab === key ? "bg-white/15 text-cream" : "bg-muted text-foreground/60"
+              )}
+            >
+              {count(key)}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {loading ? (
+        <div className="h-40 animate-pulse rounded-2xl bg-muted" />
+      ) : visible.length === 0 ? (
+        <div className="rounded-3xl border border-dashed border-border bg-card px-6 py-14 text-center">
+          <Inbox className="mx-auto h-8 w-8 text-muted-foreground" />
+          <p className="mt-3 text-sm text-muted-foreground">Aucune dédicace dans cette catégorie.</p>
+        </div>
+      ) : (
+        <div className="grid gap-3 lg:grid-cols-2">
+          {visible.map((dedication) => (
+            <DedicationCard key={dedication.id} dedication={dedication} onModerate={moderate} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

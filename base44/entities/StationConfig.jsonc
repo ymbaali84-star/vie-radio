@@ -1,0 +1,57 @@
+{
+  "name": "StationConfig",
+  "type": "object",
+  "properties": {
+    "stream_url_high": {
+      "type": "string",
+      "title": "Flux haute qualit\u00e9 (Wi-Fi)"
+    },
+    "stream_url_low": {
+      "type": "string",
+      "title": "Flux \u00e9conomie de donn\u00e9es (4G/3G)"
+    },
+    "donation_url": {
+      "type": "string",
+      "title": "Lien de don externe (Wave, CinetPay, PayDunya, carte)"
+    },
+    "donation_note": {
+      "type": "string",
+      "title": "Message affich\u00e9 sur la page de don"
+    },
+    "facebook_url": {
+      "type": "string",
+      "title": "Page Facebook"
+    },
+    "tiktok_url": {
+      "type": "string",
+      "title": "Compte TikTok"
+    },
+    "youtube_url": {
+      "type": "string",
+      "title": "Cha\u00eene YouTube"
+    },
+    "instagram_url": {
+      "type": "string",
+      "title": "Compte Instagram"
+    }
+  },
+  "required": [],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "Replay",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "Titre du replay"
+    },
+    "host": {
+      "type": "string",
+      "title": "Animateur(s)"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "audio_url": {
+      "type": "string",
+      "title": "Lien audio (MP3)"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Visuel",
+      "format": "image"
+    },
+    "published_date": {
+      "type": "string",
+      "title": "Date de publication",
+      "format": "date"
+    },
+    "active": {
+      "type": "boolean",
+      "title": "Publi\u00e9",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "audio_url"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

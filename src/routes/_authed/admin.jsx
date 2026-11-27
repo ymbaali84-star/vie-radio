@@ -1,0 +1,62 @@
+import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
+import { Loader2 } from "lucide-react";
+import { useAuth } from "@/lib/AuthContext";
+import { StudioDenied } from "@/components/studio/StudioShell";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/_authed/admin")({
+  head: () => ({ meta: [{ title: "Administration — VIE RADIO" }] }),
+  component: AdminLayout,
+});
+
+const TABS = [
+  { to: "/admin", label: "Réglages" },
+  { to: "/admin/programmes", label: "Programmes" },
+  { to: "/admin/bannieres", label: "Bannières" },
+  { to: "/admin/replays", label: "Replays" },
+  { to: "/admin/annonces", label: "Annonces" },
+];
+
+function AdminLayout() {
+  const { user, isLoadingAuth } = useAuth();
+  const { pathname } = useLocation();
+
+  if (isLoadingAuth) {
+    return (
+      <div className="grid h-48 place-items-center">
+        <Loader2 className="h-6 w-6 animate-spin text-brand-red" />
+      </div>
+    );
+  }
+  if (user?.role !== "admin") return <StudioDenied />;
+
+  return (
+    <div className="space-y-6">
+      <header>
+        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+          Panneau d'administration
+        </p>
+        <h1 className="mt-1 font-display text-3xl font-semibold">Gestion de VIE RADIO</h1>
+      </header>
+
+      <div className="vr-scrollbar-none flex gap-2 overflow-x-auto pb-1">
+        {TABS.map(({ to, label }) => (
+          <Link
+            key={to}
+            to={to}
+            className={cn(
+              "shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors",
+              pathname === to
+                ? "border-transparent bg-ink text-cream"
+                : "border-border bg-card text-muted-foreground hover:text-foreground"
+            )}
+          >
+            {label}
+          </Link>
+        ))}
+      </div>
+
+      <Outlet />
+    </div>
+  );
+}
