@@ -2,9 +2,8 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Radio, CalendarDays, MessageSquare, Heart, Menu } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { NAV_ITEMS, LOGO_URL, STATION } from "@/lib/brand";
-import { Image } from "@/components/ui/image";
-import Wordmark from "@/components/Wordmark";
+import { NAV_ITEMS, STATION } from "@/lib/brand";
+import BrandLogo from "@/components/BrandLogo";
 import SiteMenu from "@/components/SiteMenu";
 
 const ICONS = {
@@ -22,11 +21,8 @@ export default function SiteNav() {
     <>
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/90 text-cream backdrop-blur-xl">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link to="/" className="flex items-center gap-3">
-            <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-brand-gold/40">
-              <Image src={LOGO_URL} alt="Logo VIE RADIO" className="h-10 w-10" fittingType="fill" />
-            </span>
-            <Wordmark className="text-sm" />
+          <Link to="/" aria-label="VIE RADIO — accueil" className="flex items-center">
+            <BrandLogo className="h-11 w-[52px] ring-1 ring-brand-gold/30 sm:h-12 sm:w-[57px]" />
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">

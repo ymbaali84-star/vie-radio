@@ -84,14 +84,14 @@ export default function PlayerHero() {
             <span className="absolute h-40 w-40 rounded-full border border-brand-gold/20 vr-halo [animation-delay:1.2s]" />
             <div
               className={cn(
-                "relative h-32 w-32 overflow-hidden rounded-full border border-brand-gold/40 bg-white/5 p-2 shadow-2xl transition-transform duration-700 sm:h-36 sm:w-36",
+                "relative h-32 w-32 overflow-hidden rounded-[1.75rem] border border-brand-gold/40 bg-white p-2 shadow-2xl transition-transform duration-700 sm:h-36 sm:w-36",
                 playing && "scale-105"
               )}
             >
               <Image
                 src={LOGO_URL}
                 alt="Logo VIE RADIO"
-                className="h-full w-full rounded-full"
+                className="h-full w-full"
                 fittingType="fit"
               />
             </div>

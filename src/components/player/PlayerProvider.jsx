@@ -202,7 +202,7 @@ export function PlayerProvider({ children }) {
         artist: nowPlaying?.host ? `Avec ${nowPlaying.host}` : STATION.slogan,
         album: `${STATION.name} ${STATION.frequency}`,
         artwork: [
-          { src: LOGO_URL, sizes: "512x512", type: "image/png" },
+          { src: LOGO_URL, sizes: "800x676", type: "image/jpeg" },
         ],
       });
       navigator.mediaSession.setActionHandler("play", start);

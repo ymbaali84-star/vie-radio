@@ -2,8 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowLeft, LogOut, Radio, Inbox, Settings2 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { cn } from "@/lib/utils";
-import { LOGO_URL } from "@/lib/brand";
-import { Image } from "@/components/ui/image";
+import BrandLogo from "@/components/BrandLogo";
 
 const LINKS = [
   { to: "/studio", label: "Dédicaces", Icon: Inbox },
@@ -19,9 +18,7 @@ export default function StudioShell({ children }) {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ink text-cream">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <span className="h-9 w-9 overflow-hidden rounded-full ring-1 ring-brand-gold/40">
-              <Image src={LOGO_URL} alt="VIE RADIO" className="h-9 w-9" />
-            </span>
+            <BrandLogo className="h-9 w-11 ring-1 ring-brand-gold/30" rounded="rounded-lg" />
             <div className="leading-tight">
               <p className="font-display text-sm font-semibold">VIE RADIO · Studio</p>
               <p className="text-[0.6rem] uppercase tracking-[0.2em] text-cream/45">

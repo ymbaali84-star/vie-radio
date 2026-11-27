@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
 import { PlayerProvider } from "@/components/player/PlayerProvider";
 import { Base44Scripts } from "base44:document";
+import { LOGO_URL } from "@/lib/brand";
 import appCss from "@/index.css?url";
 
 export const Route = createRootRoute({
@@ -23,6 +24,8 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/jpeg", href: LOGO_URL },
+      { rel: "apple-touch-icon", href: LOGO_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import SiteNav from "@/components/SiteNav";
+import BrandLogo from "@/components/BrandLogo";
 
 export const Route = createFileRoute("/_site")({
   component: SiteLayout,
@@ -13,6 +14,7 @@ function SiteLayout() {
         <Outlet />
       </main>
       <footer className="border-t border-border py-8 text-center text-xs text-muted-foreground">
+        <BrandLogo className="mx-auto mb-4 h-16 w-[76px] shadow-sm ring-1 ring-border" rounded="rounded-2xl" />
         <p className="font-display text-sm text-foreground">VIE RADIO · 97.1 FM</p>
         <p className="mt-1">La radio qui donne la vie — Abidjan, Côte d'Ivoire</p>
       </footer>

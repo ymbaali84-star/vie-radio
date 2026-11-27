@@ -1,5 +1,5 @@
 export const LOGO_URL =
-  "https://media.base44.com/images/public/6b08b142ae9a2111d6c30b2a/d7a0a1d373d71085c5d43d133e78a1cf_logo.png";
+  "https://media.base44.com/images/public/6b08b142ae9a2111d6c30b2a/cdb8dd3b5de9694ea0ba8980b09afc89_vie-radio-logo.jpeg";
 
 export const STATION = {
   name: "VIE RADIO",
