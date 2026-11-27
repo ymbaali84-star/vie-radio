@@ -65,8 +65,8 @@ export default function SiteNav() {
 
       <SiteMenu open={menuOpen} onOpenChange={setMenuOpen} />
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink/95 pb-[env(safe-area-inset-bottom)] text-cream backdrop-blur-xl md:hidden">
-        <div className="mx-auto flex max-w-md items-stretch justify-between px-2">
+      <nav className="fixed inset-x-0 bottom-3 z-40 flex justify-center px-4 pb-[env(safe-area-inset-bottom)] md:hidden">
+        <div className="flex items-center gap-1 rounded-full border border-night-400 bg-night-700/95 p-2.5 text-cream shadow-[0_20px_40px_-20px_#000] backdrop-blur-xl">
           {NAV_ITEMS.map((item) => {
             const Icon = ICONS[item.to];
             const active = pathname === item.to;
@@ -74,13 +74,13 @@ export default function SiteNav() {
               <Link
                 key={item.to}
                 to={item.to}
+                aria-label={item.label}
                 className={cn(
-                  "flex flex-1 flex-col items-center gap-1 py-2.5 text-[0.65rem] font-medium tracking-wide transition-colors",
-                  active ? "text-brand-gold" : "text-cream/55"
+                  "grid h-[46px] w-[46px] place-items-center rounded-full transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dove",
+                  active ? "bg-brand-red text-white" : "text-cream/50 hover:text-brand-dove"
                 )}
               >
-                <Icon className={cn("h-5 w-5", active && "text-brand-gold")} />
-                {item.label}
+                <Icon className="h-5 w-5" />
               </Link>
             );
           })}

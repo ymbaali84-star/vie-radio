@@ -17,9 +17,21 @@ export default {
   				red: '#E31B23',
   				gold: '#D4AF37',
   				forest: '#2D6A37',
+  				forestLight: '#3F9A52',
   				dove: '#FDB813',
   				ink: '#0B0B0C',
   				cream: '#FAF7F2'
+  			},
+  			night: {
+  				950: '#101116',
+  				900: '#16171e',
+  				850: '#1a1b23',
+  				800: '#1b1c24',
+  				700: '#1d1e26',
+  				600: '#262731',
+  				500: '#2b2c35',
+  				400: '#2f303a',
+  				300: '#3a3b46'
   			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',

@@ -15,14 +15,16 @@ export default function SocialLinks({ links }) {
   }));
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card px-5 py-4">
+    <div className="flex items-center justify-between gap-3 rounded-[18px] border border-night-500 bg-night-800 px-[18px] py-4">
       <div>
-        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+        <span className="block text-[0.6rem] font-bold uppercase tracking-[0.22em] text-cream/45">
           Suivez VIE RADIO
+        </span>
+        <p className="mt-1 max-w-[130px] text-[13px] leading-snug text-cream/75">
+          Retrouvez-nous sur nos réseaux
         </p>
-        <p className="mt-1 text-sm text-foreground">Retrouvez-nous sur nos réseaux</p>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-[7px]">
         {items.map(({ label, href, Icon }) => (
           <a
             key={label}
@@ -30,7 +32,7 @@ export default function SocialLinks({ links }) {
             target="_blank"
             rel="noreferrer noopener"
             aria-label={label}
-            className="grid h-10 w-10 place-items-center rounded-full border border-border text-foreground/70 transition-colors hover:border-brand-gold hover:text-brand-gold"
+            className="grid h-[38px] w-[38px] place-items-center rounded-full border border-night-300 text-cream/70 transition-colors duration-200 hover:border-brand-gold hover:text-brand-dove focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dove"
           >
             <Icon className="h-4 w-4" />
           </a>
