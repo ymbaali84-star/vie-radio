@@ -8,7 +8,7 @@ export default function OnAirSection({ title, shows, loading, emptyLabel }) {
         <h2 className="font-display text-[19px] font-bold tracking-[-0.01em] text-foreground">{title}</h2>
         <Link
           to="/programmes"
-          className="text-[11px] font-semibold text-brand-pink transition-colors hover:text-brand-red"
+          className="text-[11px] font-semibold text-brand-pink transition-colors hover:underline"
         >
           Tout voir
         </Link>

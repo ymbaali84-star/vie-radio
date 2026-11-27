@@ -30,7 +30,7 @@ export default function SiteMenu({ open, onOpenChange }) {
               key={item.to}
               to={item.to}
               onClick={() => onOpenChange(false)}
-              className="block rounded-xl px-3 py-3 text-base font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-brand-red"
+              className="block rounded-xl px-3 py-3 text-base font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-brand-pink"
             >
               {item.label}
             </Link>
@@ -55,7 +55,7 @@ export default function SiteMenu({ open, onOpenChange }) {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={label}
-                className="grid aspect-square place-items-center rounded-xl bg-muted text-foreground/60 transition-colors hover:text-brand-red"
+                className="grid aspect-square place-items-center rounded-xl bg-muted text-foreground/60 transition-colors hover:text-brand-pink"
               >
                 <Icon className="h-5 w-5" />
               </a>
@@ -69,7 +69,7 @@ export default function SiteMenu({ open, onOpenChange }) {
             onClick={() => onOpenChange(false)}
             className="flex items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
           >
-            <Heart className="h-4 w-4 text-brand-red" /> Soutenir la radio
+            <Heart className="h-4 w-4 text-brand-pink" /> Soutenir la radio
           </Link>
           <Link
             to="/studio"

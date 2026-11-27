@@ -16,7 +16,7 @@ export default function SearchBar({ value, onChange }) {
       <Link
         to="/programmes"
         aria-label="Toute la grille des programmes"
-        className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-muted text-foreground/70 transition-colors hover:text-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
+        className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-muted text-foreground/70 transition-colors hover:text-brand-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
       >
         <SlidersHorizontal className="h-4 w-4" />
       </Link>

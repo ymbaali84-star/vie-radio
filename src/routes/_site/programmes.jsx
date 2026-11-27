@@ -70,7 +70,7 @@ function ProgrammesPage() {
 
       {onAir && (
         <div className="rounded-2xl border border-brand-red/25 bg-brand-red/5 px-5 py-4">
-          <p className="text-[0.58rem] font-semibold uppercase tracking-[0.24em] text-brand-red">
+          <p className="text-[0.58rem] font-semibold uppercase tracking-[0.24em] text-brand-pink">
             En ce moment
           </p>
           <p className="mt-1 font-display text-lg font-semibold">{onAir.title}</p>
@@ -89,7 +89,7 @@ function ProgrammesPage() {
             className={cn(
               "shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors",
               day === key
-                ? "border-transparent vr-grad text-white"
+                ? "border-transparent vr-grad text-brand-ink"
                 : "border-border bg-card text-muted-foreground hover:text-foreground"
             )}
           >
@@ -109,7 +109,7 @@ function ProgrammesPage() {
           {list.map((show) => (
             <li
               key={show.id}
-              className="flex gap-4 rounded-2xl border border-border bg-card p-4 transition-shadow hover:shadow-md"
+              className="flex gap-4 rounded-2xl border border-border bg-card p-4 vr-hover"
             >
               {show.image_url ? (
                 <span className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-muted">
@@ -147,7 +147,7 @@ function ProgrammesPage() {
                     type="button"
                     onClick={() => toggleReplay(replay)}
                     aria-label={playingId === replay.id ? "Mettre en pause" : "Écouter le replay"}
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full vr-grad text-white transition-transform hover:scale-105"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full vr-grad text-brand-ink transition-transform hover:scale-105"
                   >
                     {playingId === replay.id ? (
                       <Pause className="h-4 w-4" fill="currentColor" />

@@ -14,10 +14,10 @@ export default {
   		},
   		colors: {
   			brand: {
-  				red: '#E31B23',
-  				pink: '#E84C88',
-  				violet: '#7C5CFF',
-  				gold: '#D4AF37',
+  				red: '#E5B223',
+  				pink: '#96680A',
+  				violet: '#C9931A',
+  				gold: '#E5B223',
   				forest: '#2D6A37',
   				forestLight: '#3F9A52',
   				dove: '#FDB813',

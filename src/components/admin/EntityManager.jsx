@@ -152,7 +152,7 @@ export default function EntityManager({ entity, title, description, fields, defa
                 type="button"
                 onClick={() => remove(item)}
                 aria-label="Supprimer"
-                className="grid h-8 w-8 place-items-center rounded-full border border-border text-foreground/60 hover:text-brand-red"
+                className="grid h-8 w-8 place-items-center rounded-full border border-border text-foreground/60 hover:bg-muted hover:text-brand-pink"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -253,7 +253,7 @@ export default function EntityManager({ entity, title, description, fields, defa
                 </div>
               ))}
 
-              {error && <p className="text-sm text-brand-red">{error}</p>}
+              {error && <p className="text-sm text-destructive">{error}</p>}
 
               <div className="flex justify-end gap-2 pt-1">
                 <button
@@ -266,7 +266,7 @@ export default function EntityManager({ entity, title, description, fields, defa
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center gap-2 rounded-full bg-brand-red px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
+                  className="flex items-center gap-2 rounded-full bg-brand-red px-5 py-2 text-sm font-semibold text-brand-ink hover:opacity-90 disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />} Enregistrer
                 </button>

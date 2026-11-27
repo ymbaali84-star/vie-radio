@@ -85,7 +85,7 @@ export default function AdminSettings() {
   if (!form) {
     return (
       <div className="grid h-40 place-items-center">
-        <Loader2 className="h-6 w-6 animate-spin text-brand-red" />
+        <Loader2 className="h-6 w-6 animate-spin text-brand-pink" />
       </div>
     );
   }
@@ -127,13 +127,13 @@ export default function AdminSettings() {
         ))}
       </div>
 
-      {error && <p className="text-sm text-brand-red">{error}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
 
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="submit"
           disabled={saving}
-          className="flex items-center gap-2 rounded-full bg-brand-red px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className="flex items-center gap-2 rounded-full bg-brand-red px-6 py-2.5 text-sm font-semibold text-brand-ink hover:opacity-90 disabled:opacity-60"
         >
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
           Enregistrer

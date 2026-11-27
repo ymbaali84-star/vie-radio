@@ -3,7 +3,7 @@ import { ExternalLink, ListMusic, Loader2, MessageSquare, Pause, Play, RotateCcw
 import { STATION } from "@/lib/brand";
 
 const sideButton =
-  "grid h-11 w-11 place-items-center rounded-full bg-card text-foreground/70 ring-1 ring-border shadow-[0_10px_22px_-16px_rgba(24,26,48,0.9)] transition-colors hover:text-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink";
+  "grid h-11 w-11 place-items-center rounded-full bg-card text-foreground/70 ring-1 ring-border shadow-[0_10px_22px_-16px_rgba(24,26,48,0.9)] transition-colors hover:bg-muted hover:text-brand-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink";
 
 export default function PlayerControls({ playing, buffering, onToggle, onRestart }) {
   return (
@@ -17,7 +17,7 @@ export default function PlayerControls({ playing, buffering, onToggle, onRestart
           type="button"
           onClick={onToggle}
           aria-label={playing ? "Mettre en pause" : "Écouter le direct"}
-          className="grid h-[74px] w-[74px] place-items-center rounded-full vr-grad text-white shadow-[0_22px_44px_-18px_rgba(232,76,88,0.95)] transition-transform duration-200 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand-pink"
+          className="grid h-[74px] w-[74px] place-items-center rounded-full vr-grad text-brand-ink shadow-[0_22px_44px_-18px_rgba(201,147,26,0.9)] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand-pink"
         >
           {buffering && !playing ? (
             <Loader2 className="h-6 w-6 animate-spin" />

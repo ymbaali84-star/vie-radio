@@ -28,14 +28,14 @@ export default function PlayerRing({ title, image }) {
         />
         <defs>
           <linearGradient id="vr-ring-gradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#E31B23" />
-            <stop offset="55%" stopColor="#E84C88" />
-            <stop offset="100%" stopColor="#7C5CFF" />
+            <stop offset="0%" stopColor="#E5B223" />
+            <stop offset="55%" stopColor="#F2CE63" />
+            <stop offset="100%" stopColor="#A9760A" />
           </linearGradient>
         </defs>
       </svg>
 
-      <div className="h-[212px] w-[212px] overflow-hidden rounded-full bg-card p-1 shadow-[0_34px_64px_-30px_rgba(232,76,88,0.85)] ring-1 ring-border">
+      <div className="h-[212px] w-[212px] overflow-hidden rounded-full bg-card p-1 shadow-[0_34px_64px_-30px_rgba(201,147,26,0.8)] ring-1 ring-border">
         <Image
           src={image || FALLBACK_ART}
           alt={title}
@@ -52,7 +52,7 @@ export default function PlayerRing({ title, image }) {
         className={cn(
           chipBase,
           "left-0",
-          quality === "low" ? "vr-grad text-white" : "bg-card text-foreground/60 ring-1 ring-border"
+          quality === "low" ? "vr-grad text-brand-ink" : "bg-card text-foreground/60 ring-1 ring-border"
         )}
       >
         Éco
@@ -65,7 +65,7 @@ export default function PlayerRing({ title, image }) {
         className={cn(
           chipBase,
           "right-0",
-          quality === "high" ? "vr-grad text-white" : "bg-card text-foreground/60 ring-1 ring-border"
+          quality === "high" ? "vr-grad text-brand-ink" : "bg-card text-foreground/60 ring-1 ring-border"
         )}
       >
         HD

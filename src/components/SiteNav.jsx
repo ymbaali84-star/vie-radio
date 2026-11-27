@@ -4,6 +4,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS, STATION } from "@/lib/brand";
 import BrandLogo from "@/components/BrandLogo";
+import BackButton from "@/components/BackButton";
 import SiteMenu from "@/components/SiteMenu";
 
 const ICONS = {
@@ -21,11 +22,11 @@ function NavItem({ item, active }) {
       aria-label={item.label}
       className="flex flex-1 flex-col items-center gap-1 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
     >
-      <Icon className={cn("h-[18px] w-[18px]", active ? "text-brand-red" : "text-muted-foreground")} />
+      <Icon className={cn("h-[18px] w-[18px]", active ? "text-brand-pink" : "text-muted-foreground")} />
       <span
         className={cn(
           "text-[9px] font-semibold tracking-[0.01em]",
-          active ? "text-brand-red" : "text-muted-foreground"
+          active ? "text-brand-pink" : "text-muted-foreground"
         )}
       >
         {item.label}
@@ -42,9 +43,12 @@ export default function SiteNav() {
     <>
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link to="/" aria-label="VIE RADIO — accueil" className="flex items-center">
-            <BrandLogo className="h-9 w-[43px] ring-1 ring-border" rounded="rounded-[10px]" />
-          </Link>
+          <div className="flex items-center gap-2">
+            <BackButton />
+            <Link to="/" aria-label="VIE RADIO — accueil" className="flex items-center">
+              <BrandLogo className="h-9 w-[43px] ring-1 ring-border" rounded="rounded-[10px]" />
+            </Link>
+          </div>
 
           <nav className="hidden items-center gap-1 md:flex">
             {NAV_ITEMS.map((item) => (
@@ -54,7 +58,7 @@ export default function SiteNav() {
                 className={cn(
                   "rounded-full px-4 py-2 text-sm font-medium transition-colors",
                   pathname === item.to
-                    ? "bg-card text-brand-red shadow-sm ring-1 ring-border"
+                    ? "bg-card text-brand-pink shadow-sm ring-1 ring-border"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -68,7 +72,7 @@ export default function SiteNav() {
               href={STATION.site}
               target="_blank"
               rel="noreferrer noopener"
-              className="hidden text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-brand-red sm:block"
+              className="hidden text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-brand-pink sm:block"
             >
               vieradio.com
             </a>
@@ -76,7 +80,7 @@ export default function SiteNav() {
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Ouvrir le menu"
-              className="grid h-9 w-9 place-items-center rounded-full bg-card text-foreground/70 shadow-sm ring-1 ring-border transition-colors hover:text-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
+              className="grid h-9 w-9 place-items-center rounded-full bg-card text-foreground/70 shadow-sm ring-1 ring-border transition-colors hover:text-brand-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
             >
               <User className="h-[18px] w-[18px]" />
             </button>
@@ -95,7 +99,7 @@ export default function SiteNav() {
             <Link
               to="/lecteur"
               aria-label="Ouvrir le lecteur"
-              className="grid h-[52px] w-[52px] shrink-0 -translate-y-4 place-items-center rounded-full vr-grad text-white shadow-[0_16px_30px_-12px_rgba(232,76,88,0.9)] ring-4 ring-background transition-transform duration-200 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
+              className="grid h-[52px] w-[52px] shrink-0 -translate-y-4 place-items-center rounded-full vr-grad text-brand-ink shadow-[0_16px_30px_-12px_rgba(201,147,26,0.85)] ring-4 ring-background transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
             >
               <Radio className="h-6 w-6" />
             </Link>

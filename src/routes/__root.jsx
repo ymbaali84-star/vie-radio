@@ -4,6 +4,7 @@ import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
 import { PlayerProvider } from "@/components/player/PlayerProvider";
+import Particles from "@/components/Particles";
 import { Base44Scripts } from "base44:document";
 import { LOGO_URL } from "@/lib/brand";
 import appCss from "@/index.css?url";
@@ -44,7 +45,10 @@ function RootComponent() {
   return (
     <AuthProvider>
       <PlayerProvider>
-        <Outlet />
+        <Particles />
+        <div className="relative z-10">
+          <Outlet />
+        </div>
         <Toaster position="top-center" />
       </PlayerProvider>
     </AuthProvider>

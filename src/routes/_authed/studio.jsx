@@ -52,7 +52,7 @@ function StudioPage() {
   if (isLoadingAuth) {
     return (
       <div className="grid h-48 place-items-center">
-        <Loader2 className="h-6 w-6 animate-spin text-brand-red" />
+        <Loader2 className="h-6 w-6 animate-spin text-brand-pink" />
       </div>
     );
   }

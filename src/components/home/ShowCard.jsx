@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { Image } from "@/components/ui/image";
 
 const TINTS = [
-  "from-[#E31B23] to-[#E84C88]",
-  "from-[#E84C88] to-[#7C5CFF]",
-  "from-[#7C5CFF] to-[#E31B23]",
+  "from-[#E5B223] to-[#F2CE63]",
+  "from-[#C9931A] to-[#E5B223]",
+  "from-[#A9760A] to-[#E5B223]",
 ];
 
 function initials(title) {
@@ -23,7 +23,7 @@ export default function ShowCard({ show, index = 0 }) {
       to="/lecteur"
       className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-pink"
     >
-      <div className="relative aspect-square overflow-hidden rounded-[20px] bg-muted shadow-[0_18px_32px_-26px_rgba(24,26,48,0.9)]">
+      <div className="relative aspect-square overflow-hidden rounded-[20px] bg-muted shadow-[0_18px_32px_-26px_rgba(24,26,48,0.9)] vr-hover">
         {show.image_url ? (
           <Image
             src={show.image_url}
@@ -35,7 +35,7 @@ export default function ShowCard({ show, index = 0 }) {
           <div
             className={`grid h-full w-full place-items-center bg-gradient-to-br ${TINTS[index % TINTS.length]}`}
           >
-            <span className="font-display text-xl font-bold text-white/90">{initials(show.title)}</span>
+            <span className="font-display text-xl font-bold text-brand-ink/90">{initials(show.title)}</span>
           </div>
         )}
         <span className="absolute inset-x-1.5 bottom-1.5 truncate rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur">

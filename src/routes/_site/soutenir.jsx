@@ -25,7 +25,7 @@ function SoutenirPage() {
       <div className="relative overflow-hidden rounded-3xl bg-card px-6 py-10 text-center ring-1 ring-border sm:px-10">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,rgba(232,76,136,0.16),transparent_60%)]" />
         <div className="relative">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-red/10 text-brand-red ring-1 ring-brand-red/20">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-red/10 text-brand-pink ring-1 ring-brand-red/25">
             <Heart className="h-6 w-6" />
           </span>
           <h1 className="mt-5 font-display text-3xl font-semibold">Soutenir la radio</h1>
@@ -39,7 +39,7 @@ function SoutenirPage() {
               href={donationUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="mt-7 inline-flex items-center justify-center gap-2 rounded-full vr-grad px-7 py-3.5 text-sm font-semibold text-white shadow-[0_18px_36px_-18px_rgba(232,76,88,0.95)] transition-transform hover:scale-[1.02]"
+              className="mt-7 inline-flex items-center justify-center gap-2 rounded-full vr-grad px-7 py-3.5 text-sm font-semibold text-brand-ink shadow-[0_18px_36px_-18px_rgba(201,147,26,0.85)] transition-transform hover:scale-[1.02]"
             >
               Faire un don <ExternalLink className="h-4 w-4" />
             </a>

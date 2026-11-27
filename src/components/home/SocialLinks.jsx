@@ -32,7 +32,7 @@ export default function SocialLinks({ links }) {
             target="_blank"
             rel="noreferrer noopener"
             aria-label={label}
-            className="grid h-9 w-9 place-items-center rounded-full bg-muted text-foreground/60 transition-colors hover:text-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
+            className="grid h-9 w-9 place-items-center rounded-full bg-muted text-foreground/60 transition-all hover:-translate-y-0.5 hover:text-brand-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
           >
             <Icon className="h-4 w-4" />
           </a>

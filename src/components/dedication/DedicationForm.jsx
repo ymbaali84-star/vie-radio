@@ -84,7 +84,7 @@ export default function DedicationForm() {
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="mt-6 rounded-full vr-grad px-6 py-3 text-sm font-semibold text-white"
+          className="mt-6 rounded-full vr-grad px-6 py-3 text-sm font-semibold text-brand-ink"
         >
           Envoyer une autre dédicace
         </button>
@@ -146,12 +146,12 @@ export default function DedicationForm() {
         <p className="text-right text-[0.68rem] text-muted-foreground">{form.message.length}/500</p>
       </div>
 
-      {error && <p className="rounded-xl bg-brand-red/10 px-3 py-2 text-sm text-brand-red">{error}</p>}
+      {error && <p className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
 
       <button
         type="submit"
         disabled={sending}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-red px-6 py-3.5 text-sm font-semibold text-white transition-opacity disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-red px-6 py-3.5 text-sm font-semibold text-brand-ink transition-opacity hover:opacity-90 disabled:opacity-60"
       >
         {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         {sending ? "Envoi en cours…" : "Envoyer au studio"}

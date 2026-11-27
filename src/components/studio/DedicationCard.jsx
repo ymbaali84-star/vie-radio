@@ -7,7 +7,7 @@ const STATUS_STYLE = {
   en_attente: "bg-brand-dove/15 text-[#8a6200]",
   validee: "bg-brand-forest/10 text-brand-forest",
   diffusee: "bg-ink/10 text-ink",
-  refusee: "bg-brand-red/10 text-brand-red",
+  refusee: "bg-brand-red/10 text-brand-pink",
 };
 
 const STATUS_LABEL = {
@@ -69,7 +69,7 @@ export default function DedicationCard({ dedication, onModerate }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-sm font-semibold">
-            {isVoice ? <Mic className="h-3.5 w-3.5 text-brand-red" /> : <MessageSquare className="h-3.5 w-3.5 text-brand-forest" />}
+            {isVoice ? <Mic className="h-3.5 w-3.5 text-brand-pink" /> : <MessageSquare className="h-3.5 w-3.5 text-brand-forest" />}
             {dedication.author_name}
             {dedication.city ? <span className="font-normal text-muted-foreground">· {dedication.city}</span> : null}
           </p>
@@ -106,7 +106,7 @@ export default function DedicationCard({ dedication, onModerate }) {
           Note vocale{dedication.audio_duration ? ` · ${dedication.audio_duration}s` : ""}
         </button>
       )}
-      {error && <p className="mt-2 text-xs text-brand-red">{error}</p>}
+      {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
 
       <div className="mt-4 flex flex-wrap gap-2">
         <button
@@ -126,7 +126,7 @@ export default function DedicationCard({ dedication, onModerate }) {
         <button
           type="button"
           onClick={() => onModerate(dedication, "refusee")}
-          className="flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-brand-red/40 hover:text-brand-red"
+          className="flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-brand-red/50 hover:text-brand-pink"
         >
           <X className="h-3.5 w-3.5" /> Refuser
         </button>

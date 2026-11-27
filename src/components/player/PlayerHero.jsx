@@ -84,7 +84,7 @@ export default function PlayerHero() {
         <p
           className={cn(
             "mt-4 text-center text-xs leading-relaxed",
-            error === "reconnecting" ? "text-brand-red" : "text-muted-foreground"
+            error === "reconnecting" ? "text-destructive" : "text-muted-foreground"
           )}
         >
           {status}

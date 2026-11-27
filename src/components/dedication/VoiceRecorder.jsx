@@ -120,7 +120,7 @@ export default function VoiceRecorder({ onChange, disabled }) {
           <span
             className={cn(
               "grid h-11 w-11 place-items-center rounded-full",
-              state === "recording" ? "bg-brand-red text-white" : "bg-muted text-foreground/70"
+              state === "recording" ? "bg-brand-red text-brand-ink" : "bg-muted text-foreground/70"
             )}
           >
             {state === "recording" ? (
@@ -171,7 +171,7 @@ export default function VoiceRecorder({ onChange, disabled }) {
             <button
               type="button"
               onClick={stopRecording}
-              className="flex items-center gap-2 rounded-full bg-brand-red px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white"
+              className="flex items-center gap-2 rounded-full bg-brand-red px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink"
             >
               <Square className="h-3.5 w-3.5" fill="currentColor" /> Stop
             </button>
@@ -180,7 +180,7 @@ export default function VoiceRecorder({ onChange, disabled }) {
               type="button"
               onClick={startRecording}
               disabled={disabled || state === "processing"}
-              className="flex items-center gap-2 rounded-full vr-grad px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white disabled:opacity-40"
+              className="flex items-center gap-2 rounded-full vr-grad px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink disabled:opacity-40"
             >
               <Mic className="h-3.5 w-3.5" /> Enregistrer
             </button>
@@ -198,11 +198,11 @@ export default function VoiceRecorder({ onChange, disabled }) {
       )}
 
       {tooShort && (
-        <p className="mt-3 text-xs text-brand-red">
+        <p className="mt-3 text-xs text-destructive">
           Enregistrez au moins {MIN_SECONDS} secondes pour que votre message soit diffusé.
         </p>
       )}
-      {error && <p className="mt-3 text-xs text-brand-red">{error}</p>}
+      {error && <p className="mt-3 text-xs text-destructive">{error}</p>}
     </div>
   );
 }

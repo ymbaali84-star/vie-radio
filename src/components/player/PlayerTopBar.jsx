@@ -12,7 +12,7 @@ import { STATION } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const iconButton =
-  "grid h-10 w-10 place-items-center rounded-full bg-card text-foreground/70 ring-1 ring-border transition-colors hover:text-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink";
+  "grid h-10 w-10 place-items-center rounded-full bg-card text-foreground/70 ring-1 ring-border transition-colors hover:bg-muted hover:text-brand-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink";
 
 export default function PlayerTopBar({ onShare }) {
   const { quality, setQuality } = usePlayer();
