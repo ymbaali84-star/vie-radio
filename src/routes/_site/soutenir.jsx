@@ -22,14 +22,14 @@ function SoutenirPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-10 text-center text-cream sm:px-10">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,rgba(212,175,55,0.28),transparent_60%)]" />
+      <div className="relative overflow-hidden rounded-3xl bg-card px-6 py-10 text-center ring-1 ring-border sm:px-10">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,rgba(232,76,136,0.16),transparent_60%)]" />
         <div className="relative">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-brand-gold/40 bg-brand-gold/10 text-brand-gold">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-red/10 text-brand-red ring-1 ring-brand-red/20">
             <Heart className="h-6 w-6" />
           </span>
           <h1 className="mt-5 font-display text-3xl font-semibold">Soutenir la radio</h1>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-cream/70">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
             {station?.donation_note ||
               "Votre don aide VIE RADIO à émettre chaque jour la Bonne Nouvelle à Abidjan et dans toute la diaspora. Merci pour votre générosité."}
           </p>
@@ -39,17 +39,17 @@ function SoutenirPage() {
               href={donationUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.02]"
+              className="mt-7 inline-flex items-center justify-center gap-2 rounded-full vr-grad px-7 py-3.5 text-sm font-semibold text-white shadow-[0_18px_36px_-18px_rgba(232,76,88,0.95)] transition-transform hover:scale-[1.02]"
             >
               Faire un don <ExternalLink className="h-4 w-4" />
             </a>
           ) : (
-            <p className="mt-7 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-cream/60">
+            <p className="mt-7 rounded-2xl bg-muted px-4 py-3 text-sm text-muted-foreground">
               Le lien de don sera disponible très bientôt.
             </p>
           )}
 
-          <p className="mt-4 text-[0.68rem] leading-relaxed text-cream/45">
+          <p className="mt-4 text-[0.68rem] leading-relaxed text-muted-foreground">
             Le paiement s'ouvre dans le navigateur de votre téléphone.
           </p>
         </div>

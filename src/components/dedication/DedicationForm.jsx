@@ -84,7 +84,7 @@ export default function DedicationForm() {
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="mt-6 rounded-full bg-ink px-6 py-3 text-sm font-medium text-cream"
+          className="mt-6 rounded-full vr-grad px-6 py-3 text-sm font-semibold text-white"
         >
           Envoyer une autre dédicace
         </button>

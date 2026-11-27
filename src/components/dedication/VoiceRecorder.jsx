@@ -180,7 +180,7 @@ export default function VoiceRecorder({ onChange, disabled }) {
               type="button"
               onClick={startRecording}
               disabled={disabled || state === "processing"}
-              className="flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-cream disabled:opacity-40"
+              className="flex items-center gap-2 rounded-full vr-grad px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white disabled:opacity-40"
             >
               <Mic className="h-3.5 w-3.5" /> Enregistrer
             </button>

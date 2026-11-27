@@ -9,7 +9,7 @@ export const STATION = {
 };
 
 export const NAV_ITEMS = [
-  { to: "/", label: "Direct" },
+  { to: "/", label: "Accueil" },
   { to: "/programmes", label: "Programmes" },
   { to: "/dedicaces", label: "Dédicaces" },
   { to: "/soutenir", label: "Soutenir" },

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Radio, CalendarDays, MessageSquare, Heart, Menu } from "lucide-react";
+import { CalendarDays, Heart, Home, MessageSquare, Radio, User } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS, STATION } from "@/lib/brand";
@@ -7,11 +7,32 @@ import BrandLogo from "@/components/BrandLogo";
 import SiteMenu from "@/components/SiteMenu";
 
 const ICONS = {
-  "/": Radio,
+  "/": Home,
   "/programmes": CalendarDays,
   "/dedicaces": MessageSquare,
   "/soutenir": Heart,
 };
+
+function NavItem({ item, active }) {
+  const Icon = ICONS[item.to];
+  return (
+    <Link
+      to={item.to}
+      aria-label={item.label}
+      className="flex flex-1 flex-col items-center gap-1 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
+    >
+      <Icon className={cn("h-[18px] w-[18px]", active ? "text-brand-red" : "text-muted-foreground")} />
+      <span
+        className={cn(
+          "text-[9px] font-semibold tracking-[0.01em]",
+          active ? "text-brand-red" : "text-muted-foreground"
+        )}
+      >
+        {item.label}
+      </span>
+    </Link>
+  );
+}
 
 export default function SiteNav() {
   const { pathname } = useLocation();
@@ -19,10 +40,10 @@ export default function SiteNav() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/90 text-cream backdrop-blur-xl">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link to="/" aria-label="VIE RADIO — accueil" className="flex items-center">
-            <BrandLogo className="h-11 w-[52px] ring-1 ring-brand-gold/30 sm:h-12 sm:w-[57px]" />
+            <BrandLogo className="h-9 w-[43px] ring-1 ring-border" rounded="rounded-[10px]" />
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
@@ -33,8 +54,8 @@ export default function SiteNav() {
                 className={cn(
                   "rounded-full px-4 py-2 text-sm font-medium transition-colors",
                   pathname === item.to
-                    ? "bg-white/10 text-brand-gold"
-                    : "text-cream/70 hover:text-cream"
+                    ? "bg-card text-brand-red shadow-sm ring-1 ring-border"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {item.label}
@@ -47,7 +68,7 @@ export default function SiteNav() {
               href={STATION.site}
               target="_blank"
               rel="noreferrer noopener"
-              className="hidden text-xs uppercase tracking-[0.18em] text-cream/50 transition-colors hover:text-brand-gold sm:block"
+              className="hidden text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-brand-red sm:block"
             >
               vieradio.com
             </a>
@@ -55,9 +76,9 @@ export default function SiteNav() {
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Ouvrir le menu"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-cream/80 transition-colors hover:border-brand-gold/60 hover:text-brand-gold"
+              className="grid h-9 w-9 place-items-center rounded-full bg-card text-foreground/70 shadow-sm ring-1 ring-border transition-colors hover:text-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
             >
-              <Menu className="h-5 w-5" />
+              <User className="h-[18px] w-[18px]" />
             </button>
           </div>
         </div>
@@ -65,25 +86,23 @@ export default function SiteNav() {
 
       <SiteMenu open={menuOpen} onOpenChange={setMenuOpen} />
 
-      <nav className="fixed inset-x-0 bottom-3 z-40 flex justify-center px-4 pb-[env(safe-area-inset-bottom)] md:hidden">
-        <div className="flex items-center gap-1 rounded-full border border-night-400 bg-night-700/95 p-2.5 text-cream shadow-[0_20px_40px_-20px_#000] backdrop-blur-xl">
-          {NAV_ITEMS.map((item) => {
-            const Icon = ICONS[item.to];
-            const active = pathname === item.to;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                aria-label={item.label}
-                className={cn(
-                  "grid h-[46px] w-[46px] place-items-center rounded-full transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dove",
-                  active ? "bg-brand-red text-white" : "text-cream/50 hover:text-brand-dove"
-                )}
-              >
-                <Icon className="h-5 w-5" />
-              </Link>
-            );
-          })}
+      <nav className="fixed inset-x-0 bottom-0 z-40 md:hidden">
+        <div className="mx-auto max-w-md px-3 pb-[calc(env(safe-area-inset-bottom)+10px)]">
+          <div className="flex items-center justify-between rounded-[26px] border border-border bg-card/95 px-2 py-1.5 shadow-[0_-12px_34px_-20px_rgba(24,26,48,0.55)] backdrop-blur-xl">
+            <NavItem item={NAV_ITEMS[0]} active={pathname === NAV_ITEMS[0].to} />
+            <NavItem item={NAV_ITEMS[1]} active={pathname === NAV_ITEMS[1].to} />
+
+            <Link
+              to="/lecteur"
+              aria-label="Ouvrir le lecteur"
+              className="grid h-[52px] w-[52px] shrink-0 -translate-y-4 place-items-center rounded-full vr-grad text-white shadow-[0_16px_30px_-12px_rgba(232,76,88,0.9)] ring-4 ring-background transition-transform duration-200 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
+            >
+              <Radio className="h-6 w-6" />
+            </Link>
+
+            <NavItem item={NAV_ITEMS[2]} active={pathname === NAV_ITEMS[2].to} />
+            <NavItem item={NAV_ITEMS[3]} active={pathname === NAV_ITEMS[3].to} />
+          </div>
         </div>
       </nav>
     </>

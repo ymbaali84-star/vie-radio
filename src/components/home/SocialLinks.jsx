@@ -9,22 +9,22 @@ const SOCIALS = [
 ];
 
 export default function SocialLinks({ links }) {
-  const items = SOCIALS.map((s) => ({
-    ...s,
-    href: links?.[s.label.toLowerCase()] || s.href,
+  const items = SOCIALS.map((social) => ({
+    ...social,
+    href: links?.[social.label.toLowerCase()] || social.href,
   }));
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-[18px] border border-night-500 bg-night-800 px-[18px] py-4">
+    <div className="flex items-center justify-between gap-3 rounded-[22px] bg-card px-4 py-3.5 ring-1 ring-border vr-rise [animation-delay:0.3s]">
       <div>
-        <span className="block text-[0.6rem] font-bold uppercase tracking-[0.22em] text-cream/45">
+        <span className="block text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
           Suivez VIE RADIO
         </span>
-        <p className="mt-1 max-w-[130px] text-[13px] leading-snug text-cream/75">
+        <p className="mt-0.5 max-w-[130px] text-[12px] leading-snug text-foreground/70">
           Retrouvez-nous sur nos réseaux
         </p>
       </div>
-      <div className="flex items-center gap-[7px]">
+      <div className="flex items-center gap-2">
         {items.map(({ label, href, Icon }) => (
           <a
             key={label}
@@ -32,7 +32,7 @@ export default function SocialLinks({ links }) {
             target="_blank"
             rel="noreferrer noopener"
             aria-label={label}
-            className="grid h-[38px] w-[38px] place-items-center rounded-full border border-night-300 text-cream/70 transition-colors duration-200 hover:border-brand-gold hover:text-brand-dove focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dove"
+            className="grid h-9 w-9 place-items-center rounded-full bg-muted text-foreground/60 transition-colors hover:text-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
           >
             <Icon className="h-4 w-4" />
           </a>

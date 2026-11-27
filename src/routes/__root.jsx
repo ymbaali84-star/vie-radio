@@ -20,7 +20,7 @@ export const Route = createRootRoute({
         content:
           "Écoutez VIE RADIO 97.1 FM en direct 24h/24 depuis la Côte d'Ivoire et le monde entier. Envoyez vos dédicaces et soutenez la radio.",
       },
-      { name: "theme-color", content: "#0B0B0C" },
+      { name: "theme-color", content: "#F2F3F9" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

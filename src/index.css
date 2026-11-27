@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 40 33% 97%;
-    --foreground: 0 0% 7%;
+    --background: 231 37% 96%;
+    --foreground: 0 0% 18%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 7%;
+    --card-foreground: 0 0% 18%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 7%;
+    --popover-foreground: 0 0% 18%;
     --primary: 358 76% 50%;
     --primary-foreground: 0 0% 100%;
     --secondary: 137 40% 30%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 40 20% 94%;
-    --muted-foreground: 0 0% 40%;
-    --accent: 46 65% 52%;
-    --accent-foreground: 0 0% 9%;
+    --muted: 231 26% 94%;
+    --muted-foreground: 0 0% 58%;
+    --accent: 337 77% 60%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 40 12% 88%;
-    --input: 40 12% 88%;
-    --ring: 358 76% 50%;
+    --border: 231 24% 91%;
+    --input: 231 24% 91%;
+    --ring: 337 77% 60%;
     --chart-1: 358 76% 50%;
     --chart-2: 46 65% 52%;
     --chart-3: 137 40% 30%;
@@ -188,5 +188,33 @@
 
   .vr-scrollbar-none {
     scrollbar-width: none;
+  }
+
+  .vr-grad {
+    background-image: linear-gradient(135deg, #e31b23 0%, #e84c88 52%, #7c5cff 100%);
+  }
+
+  @keyframes vr-ring-arc {
+    to {
+      stroke-dashoffset: -289.03;
+    }
+  }
+
+  .vr-ring-arc {
+    animation: vr-ring-arc 4s linear infinite;
+  }
+
+  @keyframes vr-soft {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 0.75;
+    }
+  }
+
+  .vr-soft {
+    animation: vr-soft 2.6s ease-in-out infinite;
   }
 }

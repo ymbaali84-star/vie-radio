@@ -89,7 +89,7 @@ function ProgrammesPage() {
             className={cn(
               "shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors",
               day === key
-                ? "border-transparent bg-ink text-cream"
+                ? "border-transparent vr-grad text-white"
                 : "border-border bg-card text-muted-foreground hover:text-foreground"
             )}
           >
@@ -147,7 +147,7 @@ function ProgrammesPage() {
                     type="button"
                     onClick={() => toggleReplay(replay)}
                     aria-label={playingId === replay.id ? "Mettre en pause" : "Écouter le replay"}
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-cream transition-transform hover:scale-105"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full vr-grad text-white transition-transform hover:scale-105"
                   >
                     {playingId === replay.id ? (
                       <Pause className="h-4 w-4" fill="currentColor" />
