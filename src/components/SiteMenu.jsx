@@ -5,14 +5,17 @@ import { usePlayer } from "@/components/player/PlayerProvider";
 import { NAV_ITEMS, STATION } from "@/lib/brand";
 
 const SOCIALS = [
-  { label: "Facebook", href: STATION.site, Icon: Facebook },
-  { label: "TikTok", href: STATION.site, Icon: Music2 },
-  { label: "YouTube", href: STATION.site, Icon: Youtube },
-  { label: "Instagram", href: STATION.site, Icon: Instagram },
+  { key: "facebook_url", label: "Facebook", Icon: Facebook },
+  { key: "tiktok_url", label: "TikTok", Icon: Music2 },
+  { key: "youtube_url", label: "YouTube", Icon: Youtube },
+  { key: "instagram_url", label: "Instagram", Icon: Instagram },
 ];
 
 export default function SiteMenu({ open, onOpenChange }) {
-  const { nowPlaying } = usePlayer();
+  const { nowPlaying, station } = usePlayer();
+  const socials = SOCIALS.map((social) => ({ ...social, href: station?.[social.key] })).filter(
+    (social) => social.href
+  );
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -45,23 +48,27 @@ export default function SiteMenu({ open, onOpenChange }) {
           </div>
         )}
 
-        <div className="mt-6">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Suivez-nous</p>
-          <div className="mt-3 grid grid-cols-4 gap-2">
-            {SOCIALS.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label={label}
-                className="grid aspect-square place-items-center rounded-xl bg-muted text-foreground/60 transition-colors hover:text-brand-pink"
-              >
-                <Icon className="h-5 w-5" />
-              </a>
-            ))}
+        {socials.length > 0 && (
+          <div className="mt-6">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+              Suivez-nous
+            </p>
+            <div className="mt-3 grid grid-cols-4 gap-2">
+              {socials.map(({ key, label, href, Icon }) => (
+                <a
+                  key={key}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={label}
+                  className="grid aspect-square place-items-center rounded-xl bg-muted text-foreground/60 transition-colors hover:bg-brand-gold/15 hover:text-brand-pink"
+                >
+                  <Icon className="h-5 w-5" />
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="mt-8 space-y-1 border-t border-border pt-4 text-sm">
           <Link
