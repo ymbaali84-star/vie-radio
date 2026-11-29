@@ -20,7 +20,7 @@ export default function FeatureCard({ show }) {
           className="aspect-[4/3] w-full"
           fittingType="fill"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-pink backdrop-blur">
+        <span className="absolute left-3 top-3 rounded-full bg-card/90 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-pink backdrop-blur">
           En direct
         </span>
         <button

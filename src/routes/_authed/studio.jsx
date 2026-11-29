@@ -100,7 +100,7 @@ function StudioPage() {
             className={cn(
               "flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors",
               tab === key
-                ? "border-transparent bg-ink text-cream"
+                ? "border-transparent bg-foreground text-background"
                 : "border-border bg-card text-muted-foreground hover:text-foreground"
             )}
           >
@@ -108,7 +108,7 @@ function StudioPage() {
             <span
               className={cn(
                 "rounded-full px-1.5 py-0.5 text-xs",
-                tab === key ? "bg-white/15 text-cream" : "bg-muted text-foreground/60"
+                tab === key ? "bg-background/20 text-background" : "bg-muted text-foreground/60"
               )}
             >
               {count(key)}

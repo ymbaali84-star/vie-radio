@@ -3,14 +3,14 @@ import { LOGO_URL } from "@/lib/brand";
 import { Image } from "@/components/ui/image";
 
 /**
- * The official VIE RADIO logo. It has a white background, so it always sits on
- * a white surface (sized by className) to blend with it on dark backgrounds.
+ * The official VIE RADIO logo. Its artwork carries its own light background, so
+ * it sits on the card surface token to blend in both light and dark themes.
  */
 export default function BrandLogo({ className, rounded = "rounded-xl" }) {
   return (
     <span
       className={cn(
-        "inline-grid shrink-0 place-items-center overflow-hidden bg-white",
+        "inline-grid shrink-0 place-items-center overflow-hidden bg-card",
         rounded,
         className
       )}

@@ -33,7 +33,7 @@ export default function SiteMenu({ open, onOpenChange }) {
               key={item.to}
               to={item.to}
               onClick={() => onOpenChange(false)}
-              className="block rounded-xl px-3 py-3 text-base font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-brand-pink"
+              className="flex min-h-11 items-center rounded-xl px-3 py-3 text-base font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-brand-pink"
             >
               {item.label}
             </Link>
@@ -61,7 +61,7 @@ export default function SiteMenu({ open, onOpenChange }) {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={label}
-                  className="grid aspect-square place-items-center rounded-xl bg-muted text-foreground/60 transition-colors hover:bg-brand-gold/15 hover:text-brand-pink"
+                  className="grid min-h-11 aspect-square place-items-center rounded-xl bg-muted text-foreground/60 transition-colors hover:bg-brand-gold/15 hover:text-brand-pink"
                 >
                   <Icon className="h-5 w-5" />
                 </a>
@@ -74,28 +74,28 @@ export default function SiteMenu({ open, onOpenChange }) {
           <Link
             to="/soutenir"
             onClick={() => onOpenChange(false)}
-            className="flex items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
+            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
           >
             <Heart className="h-4 w-4 text-brand-pink" /> Soutenir la radio
           </Link>
           <Link
             to="/studio"
             onClick={() => onOpenChange(false)}
-            className="flex items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
+            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
           >
             <ShieldCheck className="h-4 w-4 text-brand-forest" /> Espace studio
           </Link>
           <Link
             to="/compte"
             onClick={() => onOpenChange(false)}
-            className="flex items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
+            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
           >
             <User className="h-4 w-4 text-brand-pink" /> Mon compte
           </Link>
           <Link
             to="/login"
             onClick={() => onOpenChange(false)}
-            className="flex items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
+            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
           >
             <LogIn className="h-4 w-4 text-muted-foreground" /> Connexion équipe
           </Link>

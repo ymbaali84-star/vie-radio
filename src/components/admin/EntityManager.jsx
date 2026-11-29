@@ -25,12 +25,16 @@ export default function EntityManager({ entity, title, description, fields, defa
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState("");
 
-  const load = () => {
-    setLoading(true);
+  // Background refetch: no spinner, so optimistic changes stay on screen.
+  const refetch = () =>
     entity
       .list({ sort: "-created_date", limit: 200 })
       .then((page) => setItems(page?.items || []))
-      .finally(() => setLoading(false));
+      .catch(() => {});
+
+  const load = () => {
+    setLoading(true);
+    refetch().finally(() => setLoading(false));
   };
 
   useEffect(load, []);
@@ -102,7 +106,7 @@ export default function EntityManager({ entity, title, description, fields, defa
     try {
       if (editingId) await entity.update(editingId, payload);
       else await entity.create(payload);
-      load();
+      refetch();
     } catch {
       setItems(previous);
       toast.error("Enregistrement impossible. Les modifications ont été annulées.");
@@ -117,7 +121,7 @@ export default function EntityManager({ entity, title, description, fields, defa
     setItems((prev) => prev.filter((entry) => entry.id !== item.id));
     try {
       await entity.delete(item.id);
-      load();
+      refetch();
     } catch {
       setItems(previous);
       toast.error("Suppression impossible. L'élément a été restauré.");
@@ -134,7 +138,7 @@ export default function EntityManager({ entity, title, description, fields, defa
         <button
           type="button"
           onClick={openNew}
-          className="flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-cream"
+          className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-foreground px-4 text-xs font-semibold text-background"
         >
           <Plus className="h-3.5 w-3.5" /> Ajouter
         </button>
@@ -232,9 +236,9 @@ export default function EntityManager({ entity, title, description, fields, defa
                               );
                             }}
                             className={cn(
-                              "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                              "min-h-11 rounded-full border px-3 text-xs font-medium transition-colors",
                               active
-                                ? "border-transparent bg-ink text-cream"
+                                ? "border-transparent bg-foreground text-background"
                                 : "border-border text-muted-foreground"
                             )}
                           >

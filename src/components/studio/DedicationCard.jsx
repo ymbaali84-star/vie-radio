@@ -4,10 +4,10 @@ import { base44 } from "@/api/base44Client";
 import { cn } from "@/lib/utils";
 
 const STATUS_STYLE = {
-  en_attente: "bg-brand-dove/15 text-[#8a6200]",
-  validee: "bg-brand-forest/10 text-brand-forest",
-  diffusee: "bg-ink/10 text-ink",
-  refusee: "bg-brand-red/10 text-brand-pink",
+  en_attente: "bg-primary/15 text-brand-pink",
+  validee: "bg-success/15 text-success",
+  diffusee: "bg-foreground/10 text-foreground",
+  refusee: "bg-danger/15 text-danger",
 };
 
 const STATUS_LABEL = {
@@ -112,21 +112,21 @@ export default function DedicationCard({ dedication, onModerate }) {
         <button
           type="button"
           onClick={() => onModerate(dedication, "validee")}
-          className="flex items-center gap-1.5 rounded-full bg-brand-forest px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+          className="flex min-h-11 items-center gap-1.5 rounded-full bg-brand-forest px-4 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
         >
           <Check className="h-3.5 w-3.5" /> Valider
         </button>
         <button
           type="button"
           onClick={() => onModerate(dedication, "diffusee")}
-          className="flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-cream transition-opacity hover:opacity-90"
+          className="flex min-h-11 items-center gap-1.5 rounded-full bg-foreground px-4 text-[13px] font-semibold text-background transition-opacity hover:opacity-90"
         >
           <Radio className="h-3.5 w-3.5" /> Diffusée
         </button>
         <button
           type="button"
           onClick={() => onModerate(dedication, "refusee")}
-          className="flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-brand-red/50 hover:text-brand-pink"
+          className="flex min-h-11 items-center gap-1.5 rounded-full border border-border px-4 text-[13px] font-semibold text-muted-foreground transition-colors hover:border-brand-red/50 hover:text-brand-pink"
         >
           <X className="h-3.5 w-3.5" /> Refuser
         </button>
