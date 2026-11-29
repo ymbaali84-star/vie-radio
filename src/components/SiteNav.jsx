@@ -47,7 +47,15 @@ export default function SiteNav() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  // The URL can change between the server render and hydration (preview restore,
+  // deep-link reload). Rendering the location-dependent chrome only once mounted
+  // keeps the first client render identical to the server HTML.
+  const [mounted, setMounted] = useState(false);
   const lastPaths = useRef({});
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Remember where the listener left each tab, so re-selecting it resumes that page.
   useEffect(() => {
@@ -65,7 +73,7 @@ export default function SiteNav() {
     navigate({ to: lastPaths.current[item.to] || item.to });
   };
 
-  const showBack = !ROOT_PATHS.includes(pathname);
+  const showBack = mounted && !ROOT_PATHS.includes(pathname);
 
   return (
     <>
@@ -85,7 +93,7 @@ export default function SiteNav() {
                 to={item.to}
                 className={cn(
                   "rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                  pathname === item.to
+                  mounted && pathname === item.to
                     ? "bg-card text-brand-pink shadow-sm ring-1 ring-border"
                     : "text-muted-foreground hover:text-foreground"
                 )}
@@ -121,8 +129,8 @@ export default function SiteNav() {
       <nav className="fixed inset-x-0 bottom-0 z-40 md:hidden">
         <div className="mx-auto max-w-md px-3 pb-[calc(env(safe-area-inset-bottom)+10px)]">
           <div className="flex items-center justify-between rounded-[26px] border border-border bg-card/95 px-2 py-1.5 shadow-[0_-12px_34px_-20px_rgba(24,26,48,0.55)] backdrop-blur-xl">
-            <NavItem item={NAV_ITEMS[0]} active={pathname === NAV_ITEMS[0].to} onSelect={selectTab(NAV_ITEMS[0])} />
-            <NavItem item={NAV_ITEMS[1]} active={pathname === NAV_ITEMS[1].to} onSelect={selectTab(NAV_ITEMS[1])} />
+            <NavItem item={NAV_ITEMS[0]} active={mounted && pathname === NAV_ITEMS[0].to} onSelect={selectTab(NAV_ITEMS[0])} />
+            <NavItem item={NAV_ITEMS[1]} active={mounted && pathname === NAV_ITEMS[1].to} onSelect={selectTab(NAV_ITEMS[1])} />
 
             <Link
               to="/lecteur"
@@ -132,8 +140,8 @@ export default function SiteNav() {
               <Radio className="h-6 w-6" />
             </Link>
 
-            <NavItem item={NAV_ITEMS[2]} active={pathname === NAV_ITEMS[2].to} onSelect={selectTab(NAV_ITEMS[2])} />
-            <NavItem item={NAV_ITEMS[3]} active={pathname === NAV_ITEMS[3].to} onSelect={selectTab(NAV_ITEMS[3])} />
+            <NavItem item={NAV_ITEMS[2]} active={mounted && pathname === NAV_ITEMS[2].to} onSelect={selectTab(NAV_ITEMS[2])} />
+            <NavItem item={NAV_ITEMS[3]} active={mounted && pathname === NAV_ITEMS[3].to} onSelect={selectTab(NAV_ITEMS[3])} />
           </div>
         </div>
       </nav>
