@@ -2,6 +2,7 @@ import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import SiteNav from "@/components/SiteNav";
 import BrandLogo from "@/components/BrandLogo";
+import ShowStartNotifier from "@/components/notifications/ShowStartNotifier";
 
 export const Route = createFileRoute("/_site")({
   component: SiteLayout,
@@ -14,6 +15,7 @@ function SiteLayout() {
   return (
     <div className="min-h-screen">
       <SiteNav />
+      <ShowStartNotifier />
       <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-4 sm:px-6 sm:pb-16">
         <motion.div
           key={pathname}
