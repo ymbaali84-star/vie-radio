@@ -1,5 +1,16 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireUser } from "@/lib/auth-middleware";
+import { resolveNowPlaying } from "@/lib/now-playing.server";
+
+/**
+ * Titre en cours de diffusion et pochette de l'album, lus depuis le flux de la
+ * station. Public : c'est ce qu'affiche le lecteur, même sans compte.
+ */
+export const getNowPlayingTrack = createServerFn({ method: "GET" }).handler(async ({ context }) => {
+  const rows = await context.getBase44().entities.StationConfig.list();
+  const config = rows?.[0] || {};
+  return resolveNowPlaying(config.stream_url_high || config.stream_url_low || "");
+});
 
 /**
  * Deletes the signed-in user's own account. The User entity can only be removed with

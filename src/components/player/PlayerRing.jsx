@@ -8,7 +8,7 @@ const FALLBACK_ART =
 const chipBase =
   "absolute top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-[12px] font-bold uppercase tracking-[0.06em] shadow-[0_8px_18px_-10px_rgba(24,26,48,0.8)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink";
 
-export default function PlayerRing({ title, image }) {
+export default function PlayerRing({ title, image, alt }) {
   const { playing, quality, setQuality } = usePlayer();
 
   return (
@@ -38,7 +38,7 @@ export default function PlayerRing({ title, image }) {
       <div className="h-[212px] w-[212px] overflow-hidden rounded-full bg-card p-1 shadow-[0_34px_64px_-30px_rgba(201,147,26,0.8)] ring-1 ring-border">
         <Image
           src={image || FALLBACK_ART}
-          alt={title}
+          alt={alt || title}
           className="h-full w-full rounded-full vr-spin"
           fittingType="fill"
         />

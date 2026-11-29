@@ -10,6 +10,7 @@ import PlayerRing from "@/components/player/PlayerRing";
 import PlayerMeta from "@/components/player/PlayerMeta";
 import PlayerWave from "@/components/player/PlayerWave";
 import PlayerControls from "@/components/player/PlayerControls";
+import useNowPlayingTrack from "@/hooks/useNowPlayingTrack";
 
 function formatElapsed(total) {
   const minutes = Math.floor(total / 60);
@@ -20,6 +21,7 @@ function formatElapsed(total) {
 export default function PlayerHero() {
   const { playing, buffering, error, toggle, start, nowPlaying, setNowPlaying, configured } = usePlayer();
   const [elapsed, setElapsed] = useState(0);
+  const track = useNowPlayingTrack();
 
   useEffect(() => {
     base44.entities.Show.list()
@@ -70,7 +72,11 @@ export default function PlayerHero() {
   return (
     <div className="flex flex-col">
       <PlayerTopBar onShare={share} />
-      <PlayerRing title={title} image={nowPlaying?.image} />
+      <PlayerRing
+        title={title}
+        image={track?.artwork || nowPlaying?.image}
+        alt={track?.label ? `${track.label} — ${STATION.name}` : undefined}
+      />
       <PlayerMeta title={title} host={host} />
       <PlayerWave playing={playing} elapsed={formatElapsed(elapsed)} />
       <PlayerControls
