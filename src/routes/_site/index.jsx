@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Megaphone } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import PullToRefresh from "@/components/PullToRefresh";
 import HomeHeader from "@/components/home/HomeHeader";
 import SearchBar from "@/components/home/SearchBar";
 import FeatureCard from "@/components/home/FeatureCard";
@@ -33,11 +34,19 @@ function HomePage() {
   const [query, setQuery] = useState("");
   const [tick, setTick] = useState(0);
 
+  const load = useCallback(
+    () =>
+      Promise.all([
+        base44.entities.Show.list().then((rows) => setShows(rows || [])),
+        base44.entities.SponsorBanner.list().then((rows) => setSponsors(rows || [])),
+        base44.entities.Annonce.filter({ active: true }).then((rows) => setAnnonces(rows || [])),
+      ]),
+    []
+  );
+
   useEffect(() => {
-    base44.entities.Show.list().then((rows) => setShows(rows || []));
-    base44.entities.SponsorBanner.list().then((rows) => setSponsors(rows || []));
-    base44.entities.Annonce.filter({ active: true }).then((rows) => setAnnonces(rows || []));
-  }, []);
+    load();
+  }, [load]);
 
   useEffect(() => {
     const id = setInterval(() => setTick((t) => t + 1), 60000);
@@ -68,7 +77,7 @@ function HomePage() {
   const annonce = annonces[0];
 
   return (
-    <div className="mx-auto w-full max-w-[520px] lg:max-w-5xl">
+    <PullToRefresh onRefresh={load} className="mx-auto w-full max-w-[520px] lg:max-w-5xl">
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-8">
         <div className="flex flex-col gap-4">
           <HomeHeader />
@@ -113,6 +122,6 @@ function HomePage() {
           />
         </div>
       </div>
-    </div>
+    </PullToRefresh>
   );
 }

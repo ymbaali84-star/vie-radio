@@ -29,6 +29,7 @@
     --chart-4: 41 98% 53%;
     --chart-5: 0 0% 20%;
     --radius: 0.9rem;
+    --brand-accent: 40 87% 31%;
     --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
     --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-display: "Fraunces", Georgia, "Times New Roman", serif;
@@ -63,6 +64,7 @@
     --border: 0 0% 16%;
     --input: 0 0% 16%;
     --ring: 44 79% 52%;
+    --brand-accent: 45 83% 65%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -79,8 +81,43 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+    overscroll-behavior-y: none;
+  }
+
   body {
     @apply bg-background text-foreground font-body antialiased;
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Native feel: chrome and controls never select, text stays selectable. */
+  button,
+  a,
+  [role="button"],
+  nav,
+  header,
+  label,
+  svg {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  p,
+  article,
+  textarea,
+  input {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  [role="dialog"],
+  .vr-scrollbar-none {
+    overscroll-behavior: contain;
   }
 
   a,

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Loader2, Send, Check, MessageSquare, Mic } from "lucide-react";
+import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -36,7 +37,9 @@ export default function DedicationForm() {
       return;
     }
 
+    // Optimistic: the confirmation shows at once and reverts to the filled form if the send fails.
     setSending(true);
+    setSent(true);
     try {
       const payload = {
         author_name: form.author_name.trim(),
@@ -59,13 +62,14 @@ export default function DedicationForm() {
       }
 
       await base44.entities.Dedication.create(payload);
-      setSent(true);
       setForm(EMPTY);
       setVoice(null);
     } catch {
+      setSent(false);
       setError(
         "L'envoi n'a pas abouti. Vérifiez votre connexion, ou connectez-vous si le problème persiste."
       );
+      toast.error("Votre dédicace n'a pas pu être envoyée.");
     } finally {
       setSending(false);
     }
@@ -143,7 +147,7 @@ export default function DedicationForm() {
           maxLength={500}
           placeholder="Écrivez votre dédicace, un encouragement, un verset…"
         />
-        <p className="text-right text-[0.68rem] text-muted-foreground">{form.message.length}/500</p>
+        <p className="text-right text-xs text-muted-foreground">{form.message.length}/500</p>
       </div>
 
       {error && <p className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
@@ -156,7 +160,7 @@ export default function DedicationForm() {
         {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         {sending ? "Envoi en cours…" : "Envoyer au studio"}
       </button>
-      <p className="text-center text-[0.68rem] leading-relaxed text-muted-foreground">
+      <p className="text-center text-xs leading-relaxed text-muted-foreground">
         Les dédicaces sont modérées par l'équipe du studio avant diffusion.
       </p>
     </form>

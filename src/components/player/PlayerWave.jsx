@@ -17,7 +17,7 @@ export default function PlayerWave({ playing, elapsed }) {
           />
         ))}
       </div>
-      <div className="mt-1 flex items-center justify-between px-1 text-[11px] font-medium text-muted-foreground">
+      <div className="mt-1 flex items-center justify-between px-1 text-xs font-medium text-muted-foreground">
         <span className="tabular-nums">{elapsed}</span>
         <span className="font-semibold text-brand-pink">Direct</span>
       </div>

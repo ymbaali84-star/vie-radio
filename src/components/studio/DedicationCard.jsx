@@ -77,7 +77,7 @@ export default function DedicationCard({ dedication, onModerate }) {
             Pour {dedication.recipient || "—"} · {date}
           </p>
         </div>
-        <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.1em]", STATUS_STYLE[dedication.status] || "bg-muted")}>
+        <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.1em]", STATUS_STYLE[dedication.status] || "bg-muted")}>
           {STATUS_LABEL[dedication.status] || dedication.status}
         </span>
       </div>

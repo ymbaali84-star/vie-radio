@@ -38,12 +38,12 @@ export default function ShowCard({ show, index = 0 }) {
             <span className="font-display text-xl font-bold text-brand-ink/90">{initials(show.title)}</span>
           </div>
         )}
-        <span className="absolute inset-x-1.5 bottom-1.5 truncate rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur">
+        <span className="absolute inset-x-1.5 bottom-1.5 truncate rounded-full bg-black/45 px-2 py-0.5 text-xs font-semibold text-white backdrop-blur">
           {show.start_time}
         </span>
       </div>
       <p className="mt-2 truncate text-[13px] font-semibold leading-tight text-foreground">{show.title}</p>
-      {show.host ? <p className="truncate text-[11px] text-muted-foreground">{show.host}</p> : null}
+      {show.host ? <p className="truncate text-xs text-muted-foreground">{show.host}</p> : null}
     </Link>
   );
 }

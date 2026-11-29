@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Loader2, Upload } from "lucide-react";
+import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -76,20 +77,35 @@ export default function EntityManager({ entity, title, description, fields, defa
       setError(`Renseignez « ${missing.label} ».`);
       return;
     }
+    const payload = {};
+    fields.forEach((f) => {
+      const value = form[f.name];
+      payload[f.name] = f.type === "number" ? Number(value || 0) : value;
+    });
+
+    // Show the change at once, then confirm it with the server; a failure restores the list.
+    const editingId = form.id;
+    const previous = items;
+    const optimistic = editingId
+      ? { ...previous.find((item) => item.id === editingId), ...payload }
+      : { ...payload, id: `optimiste-${Date.now()}` };
+
+    setItems((prev) =>
+      editingId
+        ? prev.map((item) => (item.id === editingId ? optimistic : item))
+        : [optimistic, ...prev]
+    );
+    setForm(null);
     setSaving(true);
     setError("");
+
     try {
-      const payload = {};
-      fields.forEach((f) => {
-        const value = form[f.name];
-        payload[f.name] = f.type === "number" ? Number(value || 0) : value;
-      });
-      if (form.id) await entity.update(form.id, payload);
+      if (editingId) await entity.update(editingId, payload);
       else await entity.create(payload);
-      setForm(null);
       load();
     } catch {
-      setError("Enregistrement impossible. Réessayez.");
+      setItems(previous);
+      toast.error("Enregistrement impossible. Les modifications ont été annulées.");
     } finally {
       setSaving(false);
     }
@@ -97,8 +113,15 @@ export default function EntityManager({ entity, title, description, fields, defa
 
   const remove = async (item) => {
     if (!window.confirm(`Supprimer « ${item.title || "cet élément"} » ?`)) return;
-    await entity.delete(item.id);
-    load();
+    const previous = items;
+    setItems((prev) => prev.filter((entry) => entry.id !== item.id));
+    try {
+      await entity.delete(item.id);
+      load();
+    } catch {
+      setItems(previous);
+      toast.error("Suppression impossible. L'élément a été restauré.");
+    }
   };
 
   return (
@@ -136,7 +159,7 @@ export default function EntityManager({ entity, title, description, fields, defa
                 </p>
               </div>
               {item.active === false && (
-                <span className="rounded-full bg-muted px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                   Masqué
                 </span>
               )}
@@ -144,7 +167,7 @@ export default function EntityManager({ entity, title, description, fields, defa
                 type="button"
                 onClick={() => openEdit(item)}
                 aria-label="Modifier"
-                className="grid h-8 w-8 place-items-center rounded-full border border-border text-foreground/60 hover:text-foreground"
+                className="grid h-11 w-11 place-items-center rounded-full border border-border text-foreground/60 hover:text-foreground"
               >
                 <Pencil className="h-3.5 w-3.5" />
               </button>
@@ -152,7 +175,7 @@ export default function EntityManager({ entity, title, description, fields, defa
                 type="button"
                 onClick={() => remove(item)}
                 aria-label="Supprimer"
-                className="grid h-8 w-8 place-items-center rounded-full border border-border text-foreground/60 hover:bg-muted hover:text-brand-pink"
+                className="grid h-11 w-11 place-items-center rounded-full border border-border text-foreground/60 hover:bg-muted hover:text-brand-pink"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>

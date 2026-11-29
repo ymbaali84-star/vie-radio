@@ -49,7 +49,7 @@ function SoutenirPage() {
             </p>
           )}
 
-          <p className="mt-4 text-[0.68rem] leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
             Le paiement s'ouvre dans le navigateur de votre téléphone.
           </p>
         </div>

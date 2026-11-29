@@ -33,7 +33,7 @@ function AdminLayout() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Panneau d'administration
         </p>
         <h1 className="mt-1 font-display text-3xl font-semibold">Gestion de VIE RADIO</h1>

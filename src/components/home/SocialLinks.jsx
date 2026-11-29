@@ -17,7 +17,7 @@ export default function SocialLinks({ links }) {
   return (
     <div className="flex items-center justify-between gap-3 rounded-[22px] bg-card px-4 py-3.5 ring-1 ring-border vr-rise [animation-delay:0.3s]">
       <div>
-        <span className="block text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+        <span className="block text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
           Suivez VIE RADIO
         </span>
         <p className="mt-0.5 max-w-[130px] text-[12px] leading-snug text-foreground/70">

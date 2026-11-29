@@ -16,7 +16,7 @@ export default function BackButton({ className, tone = "light" }) {
       onClick={goBack}
       aria-label="Retour à la page précédente"
       className={cn(
-        "group grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors",
+        "group grid h-11 w-11 shrink-0 place-items-center rounded-full transition-colors",
         tone === "dark"
           ? "border border-white/15 text-cream/70 hover:bg-white/10 hover:text-brand-red"
           : "bg-card text-foreground/70 shadow-sm ring-1 ring-border hover:text-brand-pink",

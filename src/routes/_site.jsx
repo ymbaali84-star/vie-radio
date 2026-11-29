@@ -1,4 +1,5 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
+import { motion, useReducedMotion } from "framer-motion";
 import SiteNav from "@/components/SiteNav";
 import BrandLogo from "@/components/BrandLogo";
 
@@ -7,11 +8,21 @@ export const Route = createFileRoute("/_site")({
 });
 
 function SiteLayout() {
+  const { pathname } = useLocation();
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="min-h-screen">
       <SiteNav />
       <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-4 sm:px-6 sm:pb-16">
-        <Outlet />
+        <motion.div
+          key={pathname}
+          initial={reduceMotion ? false : { opacity: 0, x: 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
       <footer className="border-t border-border bg-card py-8 text-center text-xs text-muted-foreground">
         <BrandLogo

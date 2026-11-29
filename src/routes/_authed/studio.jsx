@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Inbox, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
+import PullToRefresh from "@/components/PullToRefresh";
 import { useAuth } from "@/lib/AuthContext";
 import { StudioDenied } from "@/components/studio/StudioShell";
 import DedicationCard from "@/components/studio/DedicationCard";
@@ -26,11 +28,17 @@ function StudioPage() {
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState("en_attente");
 
+  const load = useCallback(
+    () =>
+      base44.entities.Dedication.list({ sort: "-created_date", limit: 100 }).then((page) =>
+        setItems(page?.items || [])
+      ),
+    []
+  );
+
   useEffect(() => {
     if (!user) return;
-    base44.entities.Dedication.list({ sort: "-created_date", limit: 100 })
-      .then((page) => setItems(page?.items || []))
-      .finally(() => setLoading(false));
+    load().finally(() => setLoading(false));
 
     const unsubscribe = base44.entities.Dedication.subscribe((event) => {
       if (event.type === "create") setItems((prev) => [event.data, ...prev]);
@@ -40,13 +48,21 @@ function StudioPage() {
         setItems((prev) => prev.filter((item) => item.id !== event.data.id));
     });
     return unsubscribe;
-  }, [user]);
+  }, [user, load]);
 
   const moderate = async (dedication, status) => {
+    const previousStatus = dedication.status;
     setItems((prev) =>
       prev.map((item) => (item.id === dedication.id ? { ...item, status } : item))
     );
-    await base44.entities.Dedication.update(dedication.id, { status });
+    try {
+      await base44.entities.Dedication.update(dedication.id, { status });
+    } catch {
+      setItems((prev) =>
+        prev.map((item) => (item.id === dedication.id ? { ...item, status: previousStatus } : item))
+      );
+      toast.error("Modification impossible. Le statut précédent est rétabli.");
+    }
   };
 
   if (isLoadingAuth) {
@@ -63,9 +79,9 @@ function StudioPage() {
     key === "toutes" ? items.length : items.filter((item) => item.status === key).length;
 
   return (
-    <div className="space-y-6">
+    <PullToRefresh onRefresh={load} className="space-y-6">
       <header>
-        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Tableau de bord animateur
         </p>
         <h1 className="mt-1 font-display text-3xl font-semibold">Dédicaces reçues</h1>
@@ -91,7 +107,7 @@ function StudioPage() {
             {label}
             <span
               className={cn(
-                "rounded-full px-1.5 py-0.5 text-[0.6rem]",
+                "rounded-full px-1.5 py-0.5 text-xs",
                 tab === key ? "bg-white/15 text-cream" : "bg-muted text-foreground/60"
               )}
             >
@@ -115,6 +131,6 @@ function StudioPage() {
           ))}
         </div>
       )}
-    </div>
+    </PullToRefresh>
   );
 }

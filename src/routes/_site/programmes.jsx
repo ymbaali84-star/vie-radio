@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Clock, Mic, Play, Pause } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import PullToRefresh from "@/components/PullToRefresh";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 import { DAY_LABELS, showOnAir, showsForDay, todayKey } from "@/lib/schedule";
@@ -28,14 +29,20 @@ function ProgrammesPage() {
   const [playingId, setPlayingId] = useState(null);
   const [audio, setAudio] = useState(null);
 
+  const load = useCallback(
+    () =>
+      Promise.all([base44.entities.Show.list(), base44.entities.Replay.list()]).then(
+        ([showRows, replayRows]) => {
+          setShows(showRows || []);
+          setReplays(replayRows || []);
+        }
+      ),
+    []
+  );
+
   useEffect(() => {
-    Promise.all([base44.entities.Show.list(), base44.entities.Replay.list()])
-      .then(([showRows, replayRows]) => {
-        setShows(showRows || []);
-        setReplays(replayRows || []);
-      })
-      .finally(() => setLoading(false));
-  }, []);
+    load().finally(() => setLoading(false));
+  }, [load]);
 
   useEffect(() => () => audio?.pause(), [audio]);
 
@@ -57,9 +64,9 @@ function ProgrammesPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <PullToRefresh onRefresh={load} className="space-y-8">
       <header>
-        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Grille
         </p>
         <h1 className="mt-1 font-display text-3xl font-semibold">Nos programmes</h1>
@@ -70,7 +77,7 @@ function ProgrammesPage() {
 
       {onAir && (
         <div className="rounded-2xl border border-brand-red/25 bg-brand-red/5 px-5 py-4">
-          <p className="text-[0.58rem] font-semibold uppercase tracking-[0.24em] text-brand-pink">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-pink">
             En ce moment
           </p>
           <p className="mt-1 font-display text-lg font-semibold">{onAir.title}</p>
@@ -166,6 +173,6 @@ function ProgrammesPage() {
           </ul>
         </section>
       )}
-    </div>
+    </PullToRefresh>
   );
 }

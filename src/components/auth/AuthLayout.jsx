@@ -3,7 +3,7 @@ import BackButton from "@/components/BackButton";
 // Full-screen card shared by the auth pages; it sets its own color tokens so it stays readable under any theme.
 export function AuthLayout({ icon: Icon, title, subtitle, footer, children }) {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-8 text-foreground">
+    <div className="flex min-h-screen items-center justify-center px-4 pb-8 pt-[calc(env(safe-area-inset-top)+2rem)] text-foreground">
       <div className="w-full max-w-md">
         <div className="mb-5">
           <BackButton />

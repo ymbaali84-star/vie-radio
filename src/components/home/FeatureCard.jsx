@@ -20,7 +20,7 @@ export default function FeatureCard({ show }) {
           className="aspect-[4/3] w-full"
           fittingType="fill"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-pink backdrop-blur">
+        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-pink backdrop-blur">
           En direct
         </span>
         <button
@@ -46,7 +46,7 @@ export default function FeatureCard({ show }) {
         </div>
         <Link
           to="/lecteur"
-          className="shrink-0 text-[11px] font-semibold text-brand-pink transition-colors hover:underline"
+          className="shrink-0 text-xs font-semibold text-brand-pink transition-colors hover:underline"
         >
           Lecteur
         </Link>

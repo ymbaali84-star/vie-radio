@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import DedicationForm from "@/components/dedication/DedicationForm";
+import PullToRefresh from "@/components/PullToRefresh";
 
 export const Route = createFileRoute("/_site/dedicaces")({
   head: () => ({
@@ -17,9 +18,9 @@ export const Route = createFileRoute("/_site/dedicaces")({
 
 function DedicacesPage() {
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <PullToRefresh onRefresh={() => Promise.resolve()} className="mx-auto max-w-2xl space-y-6">
       <header>
-        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Studio
         </p>
         <h1 className="mt-1 font-display text-3xl font-semibold">Votre dédicace</h1>
@@ -30,6 +31,6 @@ function DedicacesPage() {
       </header>
 
       <DedicationForm />
-    </div>
+    </PullToRefresh>
   );
 }

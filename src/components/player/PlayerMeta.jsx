@@ -3,7 +3,7 @@ import { STATION } from "@/lib/brand";
 export default function PlayerMeta({ title, host }) {
   return (
     <div className="mt-6 text-center vr-rise [animation-delay:0.15s]">
-      <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-pink">
+      <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-brand-pink">
         <span className="h-1.5 w-1.5 rounded-full bg-brand-red vr-dot" />
         En direct · {STATION.frequency}
       </p>

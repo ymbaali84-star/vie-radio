@@ -17,14 +17,14 @@ export default function SponsorStrip({ banner }) {
         />
       </span>
       <span className="min-w-0">
-        <span className="block text-[9px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+        <span className="block text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
           Partenaire
         </span>
         <span className="mt-0.5 block truncate text-[13px] font-semibold text-foreground">
           {banner.title}
         </span>
         {banner.description ? (
-          <span className="block truncate text-[11px] text-muted-foreground">{banner.description}</span>
+          <span className="block truncate text-xs text-muted-foreground">{banner.description}</span>
         ) : null}
       </span>
     </div>

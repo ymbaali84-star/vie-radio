@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, Youtube, Music2, ShieldCheck, LogIn, Heart } from "lucide-react";
+import { Instagram, Facebook, Youtube, Music2, ShieldCheck, LogIn, Heart, User } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { NAV_ITEMS, STATION } from "@/lib/brand";
@@ -22,7 +22,7 @@ export default function SiteMenu({ open, onOpenChange }) {
       <SheetContent side="right" className="w-[86vw] max-w-sm border-l border-border bg-card">
         <SheetHeader className="text-left">
           <SheetTitle className="font-display text-2xl text-foreground">VIE RADIO</SheetTitle>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-brand-pink">
+          <p className="text-xs uppercase tracking-[0.2em] text-brand-pink">
             {STATION.frequency} · {STATION.slogan}
           </p>
         </SheetHeader>
@@ -42,7 +42,7 @@ export default function SiteMenu({ open, onOpenChange }) {
 
         {nowPlaying?.title && (
           <div className="mt-6 rounded-2xl bg-muted p-4">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">À l'antenne</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">À l'antenne</p>
             <p className="mt-1 font-display text-lg text-foreground">{nowPlaying.title}</p>
             {nowPlaying.host && <p className="text-sm text-muted-foreground">{nowPlaying.host}</p>}
           </div>
@@ -50,7 +50,7 @@ export default function SiteMenu({ open, onOpenChange }) {
 
         {socials.length > 0 && (
           <div className="mt-6">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
               Suivez-nous
             </p>
             <div className="mt-3 grid grid-cols-4 gap-2">
@@ -84,6 +84,13 @@ export default function SiteMenu({ open, onOpenChange }) {
             className="flex items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
           >
             <ShieldCheck className="h-4 w-4 text-brand-forest" /> Espace studio
+          </Link>
+          <Link
+            to="/compte"
+            onClick={() => onOpenChange(false)}
+            className="flex items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
+          >
+            <User className="h-4 w-4 text-brand-pink" /> Mon compte
           </Link>
           <Link
             to="/login"

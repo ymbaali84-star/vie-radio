@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowLeft, LogOut, Radio, Inbox, Settings2 } from "lucide-react";
+import { ArrowLeft, LogOut, Radio, Inbox, Settings2, User } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { cn } from "@/lib/utils";
 import BrandLogo from "@/components/BrandLogo";
@@ -9,6 +9,7 @@ import BackButton from "@/components/BackButton";
 const LINKS = [
   { to: "/studio", label: "Dédicaces", Icon: Inbox },
   { to: "/admin", label: "Administration", Icon: Settings2 },
+  { to: "/compte", label: "Mon compte", Icon: User },
 ];
 
 export default function StudioShell({ children }) {
@@ -27,7 +28,7 @@ export default function StudioShell({ children }) {
     <div className="min-h-screen">
       <header
         className={cn(
-          "sticky top-0 z-40 border-b border-white/10 text-cream transition-colors duration-300",
+          "sticky top-0 z-40 border-b border-white/10 pt-[env(safe-area-inset-top)] text-cream transition-colors duration-300",
           scrolled
             ? "bg-ink/70 shadow-[0_18px_40px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl"
             : "bg-ink"
@@ -39,7 +40,7 @@ export default function StudioShell({ children }) {
             <BrandLogo className="h-9 w-11 ring-1 ring-brand-gold/30" rounded="rounded-lg" />
             <div className="hidden leading-tight sm:block">
               <p className="font-display text-sm font-semibold">VIE RADIO · Studio</p>
-              <p className="text-[0.6rem] uppercase tracking-[0.2em] text-cream/45">
+              <p className="text-xs uppercase tracking-[0.2em] text-cream/45">
                 Espace équipe
               </p>
             </div>
@@ -52,7 +53,7 @@ export default function StudioShell({ children }) {
             <Link
               to="/"
               aria-label="Retour à l'application"
-              className="flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[11px] font-medium text-cream/80 transition-colors hover:bg-white/10 hover:text-brand-gold"
+              className="flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-cream/80 transition-colors hover:bg-white/10 hover:text-brand-gold"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span className="whitespace-nowrap">Retour à l'application</span>
@@ -61,14 +62,14 @@ export default function StudioShell({ children }) {
               type="button"
               onClick={logout}
               aria-label="Se déconnecter"
-              className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-cream/70 transition-colors hover:bg-white/10 hover:text-brand-gold"
+              className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-cream/70 transition-colors hover:bg-white/10 hover:text-brand-gold"
             >
               <LogOut className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
 
-        <div className="mx-auto flex w-full max-w-6xl gap-1 px-4 pb-2 sm:px-6">
+        <div className="vr-scrollbar-none mx-auto flex w-full max-w-6xl gap-1 overflow-x-auto px-4 pb-2 sm:px-6">
           {LINKS.map(({ to, label, Icon }) => (
             <Link
               key={to}

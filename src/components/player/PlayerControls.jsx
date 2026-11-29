@@ -38,7 +38,7 @@ export default function PlayerControls({ playing, buffering, onToggle, onRestart
           <ListMusic className="h-[18px] w-[18px]" />
         </Link>
         <Link to="/soutenir" aria-label="Soutenir la radio" className={sideButton}>
-          <span className="text-[11px] font-bold uppercase tracking-[0.08em]">Don</span>
+          <span className="text-xs font-bold uppercase tracking-[0.08em]">Don</span>
         </Link>
         <a
           href={STATION.site}

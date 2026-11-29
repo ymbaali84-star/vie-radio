@@ -15,7 +15,7 @@ export default {
   		colors: {
   			brand: {
   				red: '#E5B223',
-  				pink: '#96680A',
+  				pink: 'hsl(var(--brand-accent))',
   				violet: '#C9931A',
   				gold: '#E5B223',
   				forest: '#2D6A37',

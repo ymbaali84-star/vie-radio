@@ -6,7 +6,7 @@ const FALLBACK_ART =
   "https://media.base44.com/images/public/6b08b142ae9a2111d6c30b2a/5aec70e04d66f9535c5c59a3df880ea5_generated_f297456d.jpg";
 
 const chipBase =
-  "absolute top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-[10px] font-bold uppercase tracking-[0.06em] shadow-[0_8px_18px_-10px_rgba(24,26,48,0.8)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink";
+  "absolute top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-[12px] font-bold uppercase tracking-[0.06em] shadow-[0_8px_18px_-10px_rgba(24,26,48,0.8)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink";
 
 export default function PlayerRing({ title, image }) {
   const { playing, quality, setQuality } = usePlayer();
