@@ -77,7 +77,7 @@ export default function PlayerHero() {
         image={track?.artwork || nowPlaying?.image}
         alt={track?.label ? `${track.label} — ${STATION.name}` : undefined}
       />
-      <PlayerMeta title={title} host={host} />
+      <PlayerMeta title={title} host={host} track={track?.title ? track : null} />
       <PlayerWave playing={playing} elapsed={formatElapsed(elapsed)} />
       <PlayerControls
         playing={playing}

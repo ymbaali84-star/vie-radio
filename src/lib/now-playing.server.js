@@ -123,10 +123,74 @@ function normalize(value) {
     .trim();
 }
 
+const RADIOKING_TTL_MS = 15000;
+let radiokingCache = { at: 0, key: "", value: null };
+
+/** Identifiant public RadioKing déduit du flux (play.radioking.io/<slug>/<id>). */
+function radiokingSlug(streamUrl) {
+  const match = String(streamUrl || "").match(/play\.radioking\.io\/([a-z0-9_-]+)/i);
+  return match ? match[1] : null;
+}
+
+/**
+ * Morceau programmé côté RadioKing : titre, artiste et pochette. C'est la source
+ * la plus fiable, le flux n'exposant pas toujours ses métadonnées ICY.
+ */
+async function readRadioKingTrack(streamUrl) {
+  const slug = radiokingSlug(streamUrl);
+  if (!slug) return null;
+  if (radiokingCache.key === slug && Date.now() - radiokingCache.at < RADIOKING_TTL_MS) {
+    return radiokingCache.value;
+  }
+
+  let track = null;
+  try {
+    const response = await fetch(`https://api.radioking.io/widget/radio/${slug}/track/current`, {
+      headers: { Accept: "application/json" },
+    });
+    if (response.ok) {
+      const data = await response.json();
+      const title = String(data?.title || "").trim();
+      if (title) {
+        track = {
+          artist: String(data.artist || "").trim(),
+          title,
+          cover: data.cover || null,
+          coverIsDefault: Boolean(data.default_cover),
+        };
+      }
+    }
+  } catch {
+    track = null;
+  }
+
+  radiokingCache = { at: Date.now(), key: slug, value: track };
+  return track;
+}
+
 /** Titre en cours de diffusion + pochette associée. */
 export async function resolveNowPlaying(streamUrl) {
-  const label = await readStreamTitle(streamUrl);
-  const { artist, title } = splitTitle(label);
-  const artwork = label ? await findArtwork(artist, title) : null;
-  return { label: label || "", artist, title, artwork };
+  const radioking = await readRadioKingTrack(streamUrl);
+  const label = radioking ? "" : (await readStreamTitle(streamUrl)) || "";
+  const fromStream = splitTitle(label);
+
+  const artist = fromStream.artist || radioking?.artist || "";
+  const title = fromStream.title || radioking?.title || "";
+
+  // Pochette réelle du morceau, sinon recherche iTunes, sinon visuel RadioKing.
+  let artwork = radioking?.cover && !radioking.coverIsDefault ? radioking.cover : null;
+  if (!artwork && (artist || title)) artwork = await findArtwork(artist, title);
+  if (!artwork && radioking?.cover) artwork = radioking.cover;
+
+  // Créneaux « playlist » : la station diffuse un bloc, pas un morceau identifié.
+  // On garde le visuel, mais on n'annonce ni titre ni artiste.
+  const isPlaylist = /playlist/i.test(`${artist} ${title}`);
+  if (isPlaylist) return { label: "", artist: "", title: "", artwork };
+
+  return {
+    label: label || [artist, title].filter(Boolean).join(" - "),
+    artist,
+    title,
+    artwork,
+  };
 }
