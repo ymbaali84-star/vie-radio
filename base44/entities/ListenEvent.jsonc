@@ -1,0 +1,33 @@
+{
+  "name": "ListenEvent",
+  "type": "object",
+  "properties": {
+    "show_id": {
+      "type": "string",
+      "title": "\u00c9mission \u00e9cout\u00e9e"
+    },
+    "show_title": {
+      "type": "string",
+      "title": "Titre de l'\u00e9mission"
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

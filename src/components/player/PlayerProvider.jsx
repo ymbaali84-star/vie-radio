@@ -9,6 +9,7 @@ import {
 } from "react";
 import { base44 } from "@/api/base44Client";
 import { LOGO_URL, STATION } from "@/lib/brand";
+import { showOnAir } from "@/lib/schedule";
 
 const PlayerContext = createContext(null);
 const MAX_RETRY_DELAY = 10000;
@@ -23,6 +24,7 @@ export function PlayerProvider({ children }) {
   const attemptsRef = useRef(0);
   const timerRef = useRef(null);
   const loadRef = useRef(null);
+  const showsRef = useRef([]);
 
   const [streams, setStreams] = useState({ high: "", low: "" });
   const [quality, setQuality] = useState("high");
@@ -98,6 +100,15 @@ export function PlayerProvider({ children }) {
     };
   }, []);
 
+  // Grille des émissions : sert à rattacher chaque écoute à l'émission du moment.
+  useEffect(() => {
+    base44.entities.Show.list()
+      .then((rows) => {
+        showsRef.current = rows || [];
+      })
+      .catch(() => {});
+  }, []);
+
   useEffect(() => {
     const audio = new Audio();
     audio.preload = "none";
@@ -159,11 +170,22 @@ export function PlayerProvider({ children }) {
     };
   }, []);
 
+  // Une écoute = un appui sur « Écouter » : c'est ce que mesure le tableau de bord.
+  const trackListen = useCallback(() => {
+    if (!showsRef.current.length) return;
+    const live = showOnAir(showsRef.current);
+    base44.entities.ListenEvent.create({
+      show_id: live?.id || "",
+      show_title: live?.title || "Hors émission",
+    }).catch(() => {});
+  }, []);
+
   const start = useCallback(() => {
     wantedRef.current = true;
     attemptsRef.current = 0;
     load(true);
-  }, [load]);
+    trackListen();
+  }, [load, trackListen]);
 
   const stop = useCallback(() => {
     wantedRef.current = false;
