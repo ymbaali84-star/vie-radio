@@ -4,6 +4,7 @@ import { AlertTriangle, Loader2, Trash2, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { deleteMyAccount } from "@/lib/server-fns";
+import FavoriteShowsPanel from "@/components/account/FavoriteShowsPanel";
 import { useAuth } from "@/lib/AuthContext";
 import {
   AlertDialog,
@@ -57,6 +58,8 @@ export default function AccountPanel() {
           </div>
         </div>
       </section>
+
+      <FavoriteShowsPanel />
 
       <section className="rounded-3xl border border-destructive/25 bg-destructive/5 p-5 sm:p-6">
         <div className="flex items-start gap-3">
