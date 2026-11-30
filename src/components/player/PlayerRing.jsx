@@ -1,4 +1,4 @@
-import { Image } from "@/components/ui/image";
+import ArtworkCrossfade from "@/components/player/ArtworkCrossfade";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { cn } from "@/lib/utils";
 
@@ -36,12 +36,14 @@ export default function PlayerRing({ title, image, alt }) {
       </svg>
 
       <div className="h-[212px] w-[212px] overflow-hidden rounded-full bg-card p-1 shadow-[0_34px_64px_-30px_rgba(201,147,26,0.8)] ring-1 ring-border">
-        <Image
-          src={image || FALLBACK_ART}
-          alt={alt || title}
-          className="h-full w-full rounded-full vr-spin"
-          fittingType="fill"
-        />
+        <div className="h-full w-full overflow-hidden rounded-full vr-spin">
+          <ArtworkCrossfade
+            src={image}
+            fallback={FALLBACK_ART}
+            alt={alt || title}
+            className="h-full w-full rounded-full"
+          />
+        </div>
       </div>
 
       <button

@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
 import { getNowPlayingTrack } from "@/lib/server-fns";
 
-const POLL_MS = 30000;
+const POLL_MS = 20000;
 
-/** Titre diffusé + pochette, rafraîchis toutes les 30 secondes. */
+/**
+ * Titre diffusé + pochette, rafraîchis toutes les 20 secondes.
+ * La pochette est mise en cache côté serveur : elle n'est recherchée qu'une
+ * fois par morceau, et la réponse précédente reste affichée en cas d'échec.
+ */
 export default function useNowPlayingTrack() {
   const [track, setTrack] = useState(null);
 
   useEffect(() => {
     let alive = true;
+    let timer = null;
 
     const load = () => {
       getNowPlayingTrack()
@@ -16,15 +21,17 @@ export default function useNowPlayingTrack() {
           if (alive && data) setTrack(data);
         })
         .catch(() => {
-          if (alive) setTrack(null);
+          /* on garde le morceau déjà affiché */
+        })
+        .finally(() => {
+          if (alive) timer = window.setTimeout(load, POLL_MS);
         });
     };
 
     load();
-    const id = window.setInterval(load, POLL_MS);
     return () => {
       alive = false;
-      window.clearInterval(id);
+      window.clearTimeout(timer);
     };
   }, []);
 
