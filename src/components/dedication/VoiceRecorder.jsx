@@ -48,6 +48,12 @@ export default function VoiceRecorder({ onChange, disabled }) {
 
   const startRecording = async () => {
     setError("");
+    if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setError(
+        "L'enregistrement audio n'est pas disponible sur cet appareil. Utilisez la dédicace écrite."
+      );
+      return;
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;

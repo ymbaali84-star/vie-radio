@@ -36,6 +36,10 @@ export default function DedicationForm() {
       setError("Enregistrez votre note vocale avant d'envoyer.");
       return;
     }
+    if (kind === "vocale" && voice.duration < 15) {
+      setError("Votre note vocale doit durer au moins 15 secondes.");
+      return;
+    }
 
     // Optimistic: the confirmation shows at once and reverts to the filled form if the send fails.
     setSending(true);
@@ -50,9 +54,10 @@ export default function DedicationForm() {
       };
 
       if (kind === "vocale") {
-        const file = new File([voice.blob], `dedicace-${Date.now()}.webm`, {
-          type: voice.blob.type || "audio/webm",
-        });
+        const type = voice.blob.type || "audio/webm";
+        // iPhone enregistre en audio/mp4, Android en webm : l'extension suit le format réel.
+        const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+        const file = new File([voice.blob], `dedicace-${Date.now()}.${ext}`, { type });
         const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
         payload.audio_file_uri = file_uri;
         payload.audio_duration = voice.duration;
