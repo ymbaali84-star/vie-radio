@@ -15,9 +15,9 @@
       "title": "Pochette",
       "format": "image"
     },
-    "youtube_url": {
+    "audio_url": {
       "type": "string",
-      "title": "Lien YouTube (ou identifiant)"
+      "title": "Fichier audio (MP3)"
     },
     "sort_order": {
       "type": "number",

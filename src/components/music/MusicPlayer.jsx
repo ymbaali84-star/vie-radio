@@ -4,7 +4,6 @@ import { base44 } from "@/api/base44Client";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
-import { youtubeId } from "@/lib/youtube";
 
 const formatTime = (seconds) => {
   if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
@@ -13,103 +12,93 @@ const formatTime = (seconds) => {
   return `${minutes}:${String(rest).padStart(2, "0")}`;
 };
 
-/** Catalogue musical de la station : un appui sur un titre lance la lecture du clip YouTube. */
+/** Catalogue musical de la station : un appui sur un titre lance le MP3. */
 export default function MusicPlayer() {
   const { playing: radioPlaying, stop: stopRadio } = usePlayer();
-  const holderRef = useRef(null);
-  const playerRef = useRef(null);
+  const audioRef = useRef(null);
+  const tracksRef = useRef([]);
+  const activeIndexRef = useRef(-1);
   const [tracks, setTracks] = useState(null);
   const [activeIndex, setActiveIndex] = useState(-1);
-  const [apiReady, setApiReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
 
-  const current = activeIndex >= 0 ? tracks?.[activeIndex] : null;
-  const currentVideoId = youtubeId(current?.youtube_url);
-
   useEffect(() => {
     base44.entities.Musique.filter({ active: true }, { sort: "sort_order", limit: 40 })
-      .then((page) => setTracks(page?.items || []))
+      .then((page) => {
+        const items = page?.items || [];
+        tracksRef.current = items;
+        setTracks(items);
+      })
       .catch(() => setTracks([]));
   }, []);
 
-  // Lecteur YouTube : le script officiel est chargé une seule fois.
   useEffect(() => {
-    if (window.YT?.Player) {
-      setApiReady(true);
-      return;
-    }
-    const previous = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      previous?.();
-      setApiReady(true);
+    const audio = new Audio();
+    audio.preload = "none";
+    audioRef.current = audio;
+
+    const onTime = () => {
+      setProgress(audio.currentTime || 0);
+      setDuration(audio.duration || 0);
     };
-    if (!document.getElementById("youtube-iframe-api")) {
-      const script = document.createElement("script");
-      script.id = "youtube-iframe-api";
-      script.src = "https://www.youtube.com/iframe_api";
-      document.body.appendChild(script);
-    }
+    const onPlay = () => setIsPlaying(true);
+    const onPause = () => setIsPlaying(false);
+    const onEnded = () => {
+      setIsPlaying(false);
+      const list = tracksRef.current;
+      const next = list.findIndex((track, index) => index > activeIndexRef.current && track.audio_url);
+      if (next === -1) return;
+      activeIndexRef.current = next;
+      setActiveIndex(next);
+      audio.src = list[next].audio_url;
+      audio.play().catch(() => {});
+    };
+
+    audio.addEventListener("timeupdate", onTime);
+    audio.addEventListener("loadedmetadata", onTime);
+    audio.addEventListener("play", onPlay);
+    audio.addEventListener("pause", onPause);
+    audio.addEventListener("ended", onEnded);
+    return () => {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.removeEventListener("timeupdate", onTime);
+      audio.removeEventListener("loadedmetadata", onTime);
+      audio.removeEventListener("play", onPlay);
+      audio.removeEventListener("pause", onPause);
+      audio.removeEventListener("ended", onEnded);
+      audioRef.current = null;
+    };
   }, []);
 
   useEffect(() => {
-    if (!apiReady || !currentVideoId || !holderRef.current) return;
-    if (!playerRef.current) {
-      playerRef.current = new window.YT.Player(holderRef.current, {
-        width: "100%",
-        height: "100%",
-        videoId: currentVideoId,
-        playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
-        events: {
-          onReady: (event) => event.target.playVideo(),
-          onStateChange: (event) => setIsPlaying(event.data === window.YT.PlayerState.PLAYING),
-        },
-      });
-      return;
-    }
-    playerRef.current.loadVideoById(currentVideoId);
-  }, [apiReady, currentVideoId]);
-
-  useEffect(
-    () => () => {
-      playerRef.current?.destroy?.();
-      playerRef.current = null;
-    },
-    []
-  );
-
-  // Progression du titre en cours.
-  useEffect(() => {
-    if (!isPlaying) return undefined;
-    const timer = window.setInterval(() => {
-      const player = playerRef.current;
-      if (!player?.getCurrentTime) return;
-      setProgress(player.getCurrentTime() || 0);
-      setDuration(player.getDuration() || 0);
-    }, 500);
-    return () => window.clearInterval(timer);
-  }, [isPlaying]);
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
   // Le direct reprend la main : la musique s'arrête pour éviter deux sons à la fois.
   useEffect(() => {
-    const onRadioStart = () => playerRef.current?.pauseVideo?.();
+    const onRadioStart = () => audioRef.current?.pause();
     window.addEventListener("vr:radio-start", onRadioStart);
     return () => window.removeEventListener("vr:radio-start", onRadioStart);
   }, []);
 
   const select = (index) => {
-    const track = tracks[index];
-    if (!youtubeId(track?.youtube_url)) return;
+    const track = tracks?.[index];
+    const audio = audioRef.current;
+    if (!track?.audio_url || !audio) return;
     if (radioPlaying) stopRadio();
     if (index === activeIndex) {
-      if (isPlaying) playerRef.current?.pauseVideo?.();
-      else playerRef.current?.playVideo?.();
+      if (isPlaying) audio.pause();
+      else audio.play().catch(() => setIsPlaying(false));
       return;
     }
     setProgress(0);
     setDuration(0);
     setActiveIndex(index);
+    audio.src = track.audio_url;
+    audio.play().catch(() => setIsPlaying(false));
   };
 
   if (tracks === null) {
@@ -136,18 +125,10 @@ export default function MusicPlayer() {
         </span>
       </div>
 
-      {currentVideoId && (
-        <div className="mt-3 overflow-hidden rounded-2xl border border-border bg-black">
-          <div className="aspect-video w-full">
-            <div ref={holderRef} className="h-full w-full" />
-          </div>
-        </div>
-      )}
-
       <ul className="mt-2 divide-y divide-border/70">
         {tracks.map((track, index) => {
           const active = index === activeIndex;
-          const playable = Boolean(youtubeId(track.youtube_url));
+          const playable = Boolean(track.audio_url);
           return (
             <li key={track.id}>
               <button

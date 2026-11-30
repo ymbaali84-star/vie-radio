@@ -13,7 +13,6 @@
   "dependencies": {
     "@base44/sdk": "^0.8.64",
     "@base44/vite-plugin": "^1.0.55",
-    "@browserbasehq/stagehand": "^3.7.3",
     "@hookform/resolvers": "^5.9.1",
     "@radix-ui/react-accordion": "^1.2.3",
     "@radix-ui/react-alert-dialog": "^1.1.6",
