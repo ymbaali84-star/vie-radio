@@ -9,6 +9,7 @@ import FeatureCard from "@/components/home/FeatureCard";
 import OnAirSection from "@/components/home/OnAirSection";
 import SponsorStrip from "@/components/home/SponsorStrip";
 import SocialLinks from "@/components/home/SocialLinks";
+import MusicPlayer from "@/components/music/MusicPlayer";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { showOnAir, showsForDay, todayKey } from "@/lib/schedule";
 
@@ -96,6 +97,8 @@ function HomePage() {
         </div>
 
         <div className="flex flex-col gap-4">
+          <MusicPlayer />
+
           {annonce && (
             <div className="flex items-start gap-3 rounded-[22px] bg-card p-4 ring-1 ring-border vr-rise vr-hover [animation-delay:0.2s]">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-gold/15 text-brand-gold">

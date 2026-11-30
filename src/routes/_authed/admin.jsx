@@ -13,6 +13,7 @@ const TABS = [
   { to: "/admin", label: "Réglages" },
   { to: "/admin/analytique", label: "Statistiques" },
   { to: "/admin/programmes", label: "Programmes" },
+  { to: "/admin/musiques", label: "Musiques" },
   { to: "/admin/bannieres", label: "Bannières" },
   { to: "/admin/replays", label: "Replays" },
   { to: "/admin/annonces", label: "Annonces" },

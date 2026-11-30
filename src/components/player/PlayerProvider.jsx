@@ -185,6 +185,7 @@ export function PlayerProvider({ children }) {
     attemptsRef.current = 0;
     load(true);
     trackListen();
+    window.dispatchEvent(new Event("vr:radio-start"));
   }, [load, trackListen]);
 
   const stop = useCallback(() => {

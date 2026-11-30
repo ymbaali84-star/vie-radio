@@ -66,7 +66,7 @@ export default function EntityManager({ entity, title, description, fields, defa
       const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
       set(name, file_url);
     } catch {
-      setError("Import de l'image impossible.");
+      setError("Import du fichier impossible.");
     } finally {
       setUploading("");
     }
@@ -247,7 +247,7 @@ export default function EntityManager({ entity, title, description, fields, defa
                         );
                       })}
                     </div>
-                  ) : field.type === "image" ? (
+                  ) : field.type === "image" || field.type === "audio" ? (
                     <div className="flex gap-2">
                       <Input
                         id={field.name}
@@ -263,7 +263,7 @@ export default function EntityManager({ entity, title, description, fields, defa
                         )}
                         <input
                           type="file"
-                          accept="image/*"
+                          accept={field.type === "audio" ? "audio/*" : "image/*"}
                           className="hidden"
                           onChange={(e) => upload(field.name, e.target.files?.[0])}
                         />
