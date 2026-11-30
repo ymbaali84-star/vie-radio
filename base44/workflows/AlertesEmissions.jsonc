@@ -1,0 +1,46 @@
+{
+  "name": "Alertes d\u00e9marrage d'\u00e9mission",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "alertes_emissions",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "envoyer_alertes": {
+          "call": "invoke_server_route",
+          "with": {
+            "path": "/api/push/show-start",
+            "method": "POST",
+            "body": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Envoyer les alertes push",
+            "description": "\u00c9missions qui d\u00e9marrent"
+          }
+        }
+      }
+    ]
+  },
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "*/5 * * * *",
+      "one_time_date": null,
+      "timezone": "Africa/Abidjan",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "description": "Toutes les 5 minutes, pr\u00e9vient par notification push les auditeurs qui suivent une \u00e9mission qui vient de commencer en direct."
+}

@@ -6,6 +6,8 @@ import PullToRefresh from "@/components/PullToRefresh";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 import { DAY_LABELS, showOnAir, showsForDay, todayKey } from "@/lib/schedule";
+import useShowAlerts from "@/hooks/useShowAlerts";
+import ShowAlertButton from "@/components/shows/ShowAlertButton";
 
 export const Route = createFileRoute("/_site/programmes")({
   head: () => ({
@@ -28,6 +30,7 @@ function ProgrammesPage() {
   const [loading, setLoading] = useState(true);
   const [playingId, setPlayingId] = useState(null);
   const [audio, setAudio] = useState(null);
+  const alerts = useShowAlerts();
 
   const load = useCallback(
     () =>
@@ -72,6 +75,10 @@ function ProgrammesPage() {
         <h1 className="mt-1 font-display text-3xl font-semibold">Nos programmes</h1>
         <p className="mt-2 max-w-lg text-sm text-muted-foreground">
           Toutes les émissions de VIE RADIO, heure d'Abidjan. La radio reste en direct 24h/24.
+        </p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Touchez la cloche d'une émission pour être alerté sur votre téléphone dès qu'elle
+          commence.
         </p>
       </header>
 
@@ -127,7 +134,7 @@ function ProgrammesPage() {
                   <Mic className="h-6 w-6 text-brand-forest" />
                 </span>
               )}
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="font-display text-lg font-semibold leading-snug">{show.title}</p>
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                   <Clock className="h-3 w-3" /> {show.start_time} — {show.end_time}
@@ -137,6 +144,12 @@ function ProgrammesPage() {
                   <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{show.description}</p>
                 )}
               </div>
+              <ShowAlertButton
+                label={show.title}
+                active={alerts.isFollowing(show.id)}
+                busy={alerts.busyId === show.id}
+                onClick={() => alerts.toggle(show)}
+              />
             </li>
           ))}
         </ul>
