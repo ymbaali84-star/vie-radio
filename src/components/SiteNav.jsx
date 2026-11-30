@@ -14,8 +14,8 @@ const ICONS = {
   "/soutenir": Heart,
 };
 
-// Root screens show the brand alone; every other page gets the back button.
-const ROOT_PATHS = ["/", "/programmes", "/dedicaces", "/soutenir"];
+// Only the home screen shows the brand alone; every other page gets the back button.
+const ROOT_PATHS = ["/"];
 
 const isTabPath = (item, pathname) =>
   item.to === "/" ? pathname === "/" : pathname === item.to || pathname.startsWith(`${item.to}/`);
