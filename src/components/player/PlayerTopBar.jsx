@@ -5,8 +5,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  DropdownMenuTrigger } from
+"@/components/ui/dropdown-menu";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer";
 import BackButton from "@/components/BackButton";
 import { usePlayer } from "@/components/player/PlayerProvider";
@@ -14,10 +14,10 @@ import { STATION } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const iconButton =
-  "grid h-11 w-11 place-items-center rounded-full bg-card text-foreground/70 ring-1 ring-border transition-colors hover:bg-muted hover:text-brand-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink";
+"grid h-11 w-11 place-items-center rounded-full bg-card text-foreground/70 ring-1 ring-border transition-colors hover:bg-muted hover:text-brand-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink";
 
 const optionRow =
-  "flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm text-foreground/80 transition-colors hover:bg-muted";
+"flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm text-foreground/80 transition-colors hover:bg-muted";
 
 // Same options for the desktop menu and the phone bottom sheet.
 function OptionsList({ quality, setQuality, onDone }) {
@@ -29,8 +29,8 @@ function OptionsList({ quality, setQuality, onDone }) {
         onClick={() => {
           setQuality("high");
           onDone();
-        }}
-      >
+        }}>
+        
         <Check className={cn("h-4 w-4 text-brand-pink", quality === "high" ? "opacity-100" : "opacity-0")} />
         Flux haute qualité
       </button>
@@ -40,8 +40,8 @@ function OptionsList({ quality, setQuality, onDone }) {
         onClick={() => {
           setQuality("low");
           onDone();
-        }}
-      >
+        }}>
+        
         <Check className={cn("h-4 w-4 text-brand-pink", quality === "low" ? "opacity-100" : "opacity-0")} />
         Économie de données
       </button>
@@ -51,12 +51,12 @@ function OptionsList({ quality, setQuality, onDone }) {
         target="_blank"
         rel="noreferrer noopener"
         className={optionRow}
-        onClick={onDone}
-      >
+        onClick={onDone}>
+        
         Site vieradio.com
       </a>
-    </>
-  );
+    </>);
+
 }
 
 export default function PlayerTopBar({ onShare }) {
@@ -98,8 +98,8 @@ export default function PlayerTopBar({ onShare }) {
 
         <Drawer open={optionsOpen} onOpenChange={setOptionsOpen} shouldScaleBackground={false}>
           <DrawerTrigger asChild>
-            <button type="button" aria-label="Plus d'options" className={cn(iconButton, "md:hidden")}>
-              <MoreHorizontal className="h-[18px] w-[18px]" />
+            <button type="button" aria-label="Plus d'options" className={cn(iconButton, "md:hidden hidden")}>
+              <MoreHorizontal className="h-[18px] w-[18px] hidden" />
             </button>
           </DrawerTrigger>
           <DrawerContent className="border-border bg-card pb-[calc(env(safe-area-inset-bottom)+16px)]">
@@ -112,6 +112,6 @@ export default function PlayerTopBar({ onShare }) {
           </DrawerContent>
         </Drawer>
       </div>
-    </div>
-  );
+    </div>);
+
 }
