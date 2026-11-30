@@ -20,9 +20,9 @@ export default function SocialLinks({ links }) {
         <span className="block text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
           Suivez VIE RADIO
         </span>
-        <p className="mt-0.5 max-w-[120px] text-[13px] leading-snug text-foreground/70 hidden">
-          Retrouvez-nous sur nos réseaux
-        </p>
+        
+
+        
       </div>
       <div className="flex items-center gap-1.5 sm:gap-2">
         {items.map(({ label, href, Icon }) =>
