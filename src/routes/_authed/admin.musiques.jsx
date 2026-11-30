@@ -10,7 +10,7 @@ const FIELDS = [
   { name: "title", label: "Titre", type: "text", required: true },
   { name: "artist", label: "Artiste / Groupe", type: "text" },
   { name: "cover_url", label: "Pochette", type: "image" },
-  { name: "audio_url", label: "Fichier audio (MP3)", type: "audio" },
+  { name: "youtube_url", label: "Lien YouTube du titre", type: "text" },
   { name: "sort_order", label: "Ordre d'affichage", type: "number" },
   { name: "active", label: "Visible dans l'app", type: "switch" },
 ];

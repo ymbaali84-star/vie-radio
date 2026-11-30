@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
+import { youtubeId } from "@/lib/youtube";
 
 const formatTime = (seconds) => {
   if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
@@ -12,17 +13,20 @@ const formatTime = (seconds) => {
   return `${minutes}:${String(rest).padStart(2, "0")}`;
 };
 
-/** Catalogue musical du site officiel, écoutable directement dans l'application. */
+/** Catalogue musical de la station : un appui sur un titre lance la lecture du clip YouTube. */
 export default function MusicPlayer() {
   const { playing: radioPlaying, stop: stopRadio } = usePlayer();
-  const audioRef = useRef(null);
+  const holderRef = useRef(null);
+  const playerRef = useRef(null);
   const [tracks, setTracks] = useState(null);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [apiReady, setApiReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [loadingTrack, setLoadingTrack] = useState(false);
-  const [error, setError] = useState("");
+
+  const current = activeIndex >= 0 ? tracks?.[activeIndex] : null;
+  const currentVideoId = youtubeId(current?.youtube_url);
 
   useEffect(() => {
     base44.entities.Musique.filter({ active: true }, { sort: "sort_order", limit: 40 })
@@ -30,50 +34,82 @@ export default function MusicPlayer() {
       .catch(() => setTracks([]));
   }, []);
 
+  // Lecteur YouTube : le script officiel est chargé une seule fois.
+  useEffect(() => {
+    if (window.YT?.Player) {
+      setApiReady(true);
+      return;
+    }
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previous?.();
+      setApiReady(true);
+    };
+    if (!document.getElementById("youtube-iframe-api")) {
+      const script = document.createElement("script");
+      script.id = "youtube-iframe-api";
+      script.src = "https://www.youtube.com/iframe_api";
+      document.body.appendChild(script);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!apiReady || !currentVideoId || !holderRef.current) return;
+    if (!playerRef.current) {
+      playerRef.current = new window.YT.Player(holderRef.current, {
+        width: "100%",
+        height: "100%",
+        videoId: currentVideoId,
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onReady: (event) => event.target.playVideo(),
+          onStateChange: (event) => setIsPlaying(event.data === window.YT.PlayerState.PLAYING),
+        },
+      });
+      return;
+    }
+    playerRef.current.loadVideoById(currentVideoId);
+  }, [apiReady, currentVideoId]);
+
+  useEffect(
+    () => () => {
+      playerRef.current?.destroy?.();
+      playerRef.current = null;
+    },
+    []
+  );
+
+  // Progression du titre en cours.
+  useEffect(() => {
+    if (!isPlaying) return undefined;
+    const timer = window.setInterval(() => {
+      const player = playerRef.current;
+      if (!player?.getCurrentTime) return;
+      setProgress(player.getCurrentTime() || 0);
+      setDuration(player.getDuration() || 0);
+    }, 500);
+    return () => window.clearInterval(timer);
+  }, [isPlaying]);
+
   // Le direct reprend la main : la musique s'arrête pour éviter deux sons à la fois.
   useEffect(() => {
-    const onRadioStart = () => setIsPlaying(false);
+    const onRadioStart = () => playerRef.current?.pauseVideo?.();
     window.addEventListener("vr:radio-start", onRadioStart);
     return () => window.removeEventListener("vr:radio-start", onRadioStart);
   }, []);
 
-  const current = activeIndex >= 0 ? tracks?.[activeIndex] : null;
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio || !current?.audio_url) return;
-    if (audio.dataset.track !== current.id) {
-      audio.dataset.track = current.id;
-      audio.src = current.audio_url;
-      setProgress(0);
-      setDuration(0);
-    }
-    if (isPlaying) {
-      const promise = audio.play();
-      if (promise && typeof promise.catch === "function") {
-        promise.catch(() => {
-          setIsPlaying(false);
-          setLoadingTrack(false);
-          setError("Ce titre ne peut pas être lu pour le moment.");
-        });
-      }
-    } else {
-      audio.pause();
-    }
-  }, [current, isPlaying]);
-
   const select = (index) => {
     const track = tracks[index];
-    if (!track?.audio_url) return;
-    setError("");
+    if (!youtubeId(track?.youtube_url)) return;
     if (radioPlaying) stopRadio();
     if (index === activeIndex) {
-      setIsPlaying((wasPlaying) => !wasPlaying);
+      if (isPlaying) playerRef.current?.pauseVideo?.();
+      else playerRef.current?.playVideo?.();
       return;
     }
-    setLoadingTrack(true);
+    setProgress(0);
+    setDuration(0);
     setActiveIndex(index);
-    setIsPlaying(true);
   };
 
   if (tracks === null) {
@@ -100,37 +136,18 @@ export default function MusicPlayer() {
         </span>
       </div>
 
-      <audio
-        ref={audioRef}
-        preload="none"
-        className="hidden"
-        onPlay={() => setIsPlaying(true)}
-        onPlaying={() => setLoadingTrack(false)}
-        onPause={() => setIsPlaying(false)}
-        onError={() => {
-          setLoadingTrack(false);
-          setIsPlaying(false);
-          setError("Ce titre ne peut pas être lu pour le moment.");
-        }}
-        onTimeUpdate={(event) => setProgress(event.currentTarget.currentTime)}
-        onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
-        onEnded={() => {
-          // Enchaîne sur le titre suivant, comme le lecteur du site.
-          const next = tracks.findIndex((item, i) => i > activeIndex && item.audio_url);
-          if (next >= 0) {
-            setLoadingTrack(true);
-            setActiveIndex(next);
-            return;
-          }
-          setIsPlaying(false);
-          setProgress(0);
-        }}
-      />
+      {currentVideoId && (
+        <div className="mt-3 overflow-hidden rounded-2xl border border-border bg-black">
+          <div className="aspect-video w-full">
+            <div ref={holderRef} className="h-full w-full" />
+          </div>
+        </div>
+      )}
 
       <ul className="mt-2 divide-y divide-border/70">
         {tracks.map((track, index) => {
           const active = index === activeIndex;
-          const playable = Boolean(track.audio_url);
+          const playable = Boolean(youtubeId(track.youtube_url));
           return (
             <li key={track.id}>
               <button
@@ -167,9 +184,7 @@ export default function MusicPlayer() {
                         : "border-border text-foreground/70"
                     )}
                   >
-                    {active && loadingTrack ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : active && isPlaying ? (
+                    {active && isPlaying ? (
                       <Pause className="h-4 w-4" />
                     ) : (
                       <Play className="h-4 w-4" />
@@ -200,8 +215,6 @@ export default function MusicPlayer() {
           );
         })}
       </ul>
-
-      {error && <p className="mt-2 text-[12px] text-destructive">{error}</p>}
     </section>
   );
 }
