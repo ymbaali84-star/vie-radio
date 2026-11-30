@@ -6,18 +6,18 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authed/admin")({
   head: () => ({ meta: [{ title: "Administration — VIE RADIO" }] }),
-  component: AdminLayout,
+  component: AdminLayout
 });
 
 const TABS = [
-  { to: "/admin", label: "Réglages" },
-  { to: "/admin/analytique", label: "Statistiques" },
-  { to: "/admin/programmes", label: "Programmes" },
-  { to: "/admin/musiques", label: "Musiques" },
-  { to: "/admin/bannieres", label: "Bannières" },
-  { to: "/admin/replays", label: "Replays" },
-  { to: "/admin/annonces", label: "Annonces" },
-];
+{ to: "/admin", label: "Réglages" },
+{ to: "/admin/analytique", label: "Statistiques" },
+{ to: "/admin/programmes", label: "Programmes" },
+{ to: "/admin/musiques", label: "Musiques" },
+{ to: "/admin/bannieres", label: "Bannières" },
+{ to: "/admin/replays", label: "Replays" },
+{ to: "/admin/annonces", label: "Annonces" }];
+
 
 function AdminLayout() {
   const { user, isLoadingAuth } = useAuth();
@@ -27,8 +27,8 @@ function AdminLayout() {
     return (
       <div className="grid h-48 place-items-center">
         <Loader2 className="h-6 w-6 animate-spin text-brand-pink" />
-      </div>
-    );
+      </div>);
+
   }
   if (user?.role !== "admin") return <StudioDenied />;
 
@@ -38,27 +38,27 @@ function AdminLayout() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Panneau d'administration
         </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold">Gestion de VIE RADIO</h1>
+        <h1 className="mt-1 font-display text-3xl font-semibold">Gestion de My VIE RADIO</h1>
       </header>
 
       <div className="vr-scrollbar-none flex gap-2 overflow-x-auto pb-1">
-        {TABS.map(({ to, label }) => (
-          <Link
-            key={to}
-            to={to}
-            className={cn(
-              "shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors",
-              pathname === to
-                ? "border-transparent bg-foreground text-background"
-                : "border-border bg-card text-muted-foreground hover:text-foreground"
-            )}
-          >
+        {TABS.map(({ to, label }) =>
+        <Link
+          key={to}
+          to={to}
+          className={cn(
+            "shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors",
+            pathname === to ?
+            "border-transparent bg-foreground text-background" :
+            "border-border bg-card text-muted-foreground hover:text-foreground"
+          )}>
+          
             {label}
           </Link>
-        ))}
+        )}
       </div>
 
       <Outlet />
-    </div>
-  );
+    </div>);
+
 }
