@@ -98,9 +98,9 @@ export default function PlayerTopBar({ onShare }) {
 
         <Drawer open={optionsOpen} onOpenChange={setOptionsOpen} shouldScaleBackground={false}>
           <DrawerTrigger asChild>
-            <button type="button" aria-label="Plus d'options" className={cn(iconButton, "md:hidden hidden")}>
-              <MoreHorizontal className="h-[18px] w-[18px] hidden" />
-            </button>
+            
+
+            
           </DrawerTrigger>
           <DrawerContent className="border-border bg-card pb-[calc(env(safe-area-inset-bottom)+16px)]">
             <DrawerTitle className="px-5 pt-2 text-left font-display text-base text-foreground">
