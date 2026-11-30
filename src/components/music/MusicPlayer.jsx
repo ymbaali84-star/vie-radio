@@ -21,6 +21,7 @@ export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [loadingTrack, setLoadingTrack] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -52,6 +53,7 @@ export default function MusicPlayer() {
       if (promise && typeof promise.catch === "function") {
         promise.catch(() => {
           setIsPlaying(false);
+          setLoadingTrack(false);
           setError("Ce titre ne peut pas être lu pour le moment.");
         });
       }
@@ -69,6 +71,7 @@ export default function MusicPlayer() {
       setIsPlaying((wasPlaying) => !wasPlaying);
       return;
     }
+    setLoadingTrack(true);
     setActiveIndex(index);
     setIsPlaying(true);
   };
@@ -102,10 +105,23 @@ export default function MusicPlayer() {
         preload="none"
         className="hidden"
         onPlay={() => setIsPlaying(true)}
+        onPlaying={() => setLoadingTrack(false)}
         onPause={() => setIsPlaying(false)}
+        onError={() => {
+          setLoadingTrack(false);
+          setIsPlaying(false);
+          setError("Ce titre ne peut pas être lu pour le moment.");
+        }}
         onTimeUpdate={(event) => setProgress(event.currentTarget.currentTime)}
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
         onEnded={() => {
+          // Enchaîne sur le titre suivant, comme le lecteur du site.
+          const next = tracks.findIndex((item, i) => i > activeIndex && item.audio_url);
+          if (next >= 0) {
+            setLoadingTrack(true);
+            setActiveIndex(next);
+            return;
+          }
           setIsPlaying(false);
           setProgress(0);
         }}
@@ -151,7 +167,9 @@ export default function MusicPlayer() {
                         : "border-border text-foreground/70"
                     )}
                   >
-                    {active && isPlaying ? (
+                    {active && loadingTrack ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : active && isPlaying ? (
                       <Pause className="h-4 w-4" />
                     ) : (
                       <Play className="h-4 w-4" />
