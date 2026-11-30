@@ -7,6 +7,7 @@ import PullToRefresh from "@/components/PullToRefresh";
 import { useAuth } from "@/lib/AuthContext";
 import { StudioDenied } from "@/components/studio/StudioShell";
 import DedicationCard from "@/components/studio/DedicationCard";
+import DedicationFilters from "@/components/studio/DedicationFilters";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authed/studio")({
@@ -27,6 +28,8 @@ function StudioPage() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState("en_attente");
+  const [kind, setKind] = useState("toutes");
+  const [sort, setSort] = useState("recent");
 
   const load = useCallback(
     () =>
@@ -74,7 +77,14 @@ function StudioPage() {
   }
   if (user?.role !== "admin") return <StudioDenied />;
 
-  const visible = tab === "toutes" ? items : items.filter((item) => item.status === tab);
+  const visible = (tab === "toutes" ? items : items.filter((item) => item.status === tab))
+    .filter((item) => kind === "toutes" || item.kind === kind)
+    .slice()
+    .sort((a, b) => {
+      const first = new Date(a.created_date).getTime() || 0;
+      const second = new Date(b.created_date).getTime() || 0;
+      return sort === "recent" ? second - first : first - second;
+    });
   const count = (key) =>
     key === "toutes" ? items.length : items.filter((item) => item.status === key).length;
 
@@ -84,7 +94,12 @@ function StudioPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Tableau de bord animateur
         </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold">Dédicaces reçues</h1>
+        <h1 className="mt-1 flex items-center gap-2 font-display text-3xl font-semibold">
+          Dédicaces reçues
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-forest/15 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-brand-forest">
+            <span className="vr-dot h-1.5 w-1.5 rounded-full bg-brand-forest" /> Temps réel
+          </span>
+        </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Écoutez, modérez et validez les messages à diffuser à l'antenne. Les nouvelles dédicaces
           arrivent en temps réel.
@@ -116,6 +131,13 @@ function StudioPage() {
           </button>
         ))}
       </div>
+
+      <DedicationFilters
+        kind={kind}
+        onKindChange={setKind}
+        sort={sort}
+        onSortChange={setSort}
+      />
 
       {loading ? (
         <div className="h-40 animate-pulse rounded-2xl bg-muted" />
