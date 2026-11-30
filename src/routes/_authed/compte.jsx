@@ -3,7 +3,7 @@ import AccountPanel from "@/components/account/AccountPanel";
 
 export const Route = createFileRoute("/_authed/compte")({
   head: () => ({ meta: [{ title: "Mon compte — VIE RADIO" }] }),
-  component: ComptePage,
+  component: ComptePage
 });
 
 function ComptePage() {
@@ -13,13 +13,13 @@ function ComptePage() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Compte
         </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold">Mon compte</h1>
+        <h1 className="mt-1 font-display font-semibold text-2xl">Mon compte</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Vos informations VIE RADIO et la gestion de votre compte.
         </p>
       </header>
 
       <AccountPanel />
-    </div>
-  );
+    </div>);
+
 }
