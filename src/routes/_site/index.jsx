@@ -16,7 +16,7 @@ import { showOnAir, showsForDay, todayKey } from "@/lib/schedule";
 export const Route = createFileRoute("/_site/")({
   head: () => ({
     meta: [
-      { title: "VIE RADIO — Écoutez le direct 97.1 FM" },
+      { title: "MY VIE RADIO — Écoutez le direct 97.1 FM" },
       {
         name: "description",
         content:

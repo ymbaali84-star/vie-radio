@@ -17,7 +17,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "VIE RADIO — 97.1 FM, la radio qui donne la vie" },
+      { title: "MY VIE RADIO — 97.1 FM, la radio qui donne la vie" },
       {
         name: "description",
         content:

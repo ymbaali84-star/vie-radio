@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Instagram, Facebook, Youtube, Music2, ShieldCheck, LogIn, Heart, User, BellRing } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { usePlayer } from "@/components/player/PlayerProvider";
-import { NAV_ITEMS, STATION } from "@/lib/brand";
+import { APP_NAME, NAV_ITEMS, STATION } from "@/lib/brand";
 
 const SOCIALS = [
   { key: "facebook_url", label: "Facebook", Icon: Facebook },
@@ -21,7 +21,7 @@ export default function SiteMenu({ open, onOpenChange }) {
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="w-[86vw] max-w-sm border-l border-border bg-card">
         <SheetHeader className="text-left">
-          <SheetTitle className="font-display text-2xl text-foreground">VIE RADIO</SheetTitle>
+          <SheetTitle className="font-display text-2xl text-foreground">{APP_NAME}</SheetTitle>
           <p className="text-xs uppercase tracking-[0.2em] text-brand-pink">
             {STATION.frequency} · {STATION.slogan}
           </p>
