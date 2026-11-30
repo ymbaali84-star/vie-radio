@@ -53,3 +53,25 @@ export function showsForDay(shows, dayKey) {
 export function todayKey(date = new Date()) {
   return DAY_KEYS[date.getUTCDay()];
 }
+
+/** Prochain créneau d'une émission : { dayLabel, time, offset } ou null. */
+export function nextBroadcast(show, date = new Date()) {
+  const start = toMinutes(show?.start_time);
+  const days = Array.isArray(show?.days) ? show.days : [];
+  if (start === null || days.length === 0) return null;
+  const { dayKey, minutes } = stationNow(date);
+  const todayIndex = DAY_KEYS.indexOf(dayKey);
+  for (let offset = 0; offset < 7; offset += 1) {
+    const key = DAY_KEYS[(todayIndex + offset) % DAY_KEYS.length];
+    if (!days.includes(key)) continue;
+    if (offset === 0 && start <= minutes) continue;
+    const dayLabel =
+      offset === 0
+        ? "Aujourd'hui"
+        : offset === 1
+          ? "Demain"
+          : DAY_LABELS.find((day) => day.key === key)?.label;
+    return { dayLabel, time: show.start_time, offset };
+  }
+  return null;
+}

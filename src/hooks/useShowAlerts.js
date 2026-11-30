@@ -10,18 +10,24 @@ export default function useShowAlerts() {
   const { isAuthenticated, isLoadingAuth, navigateToLogin } = useAuth();
   const [alerts, setAlerts] = useState([]);
   const [busyId, setBusyId] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!isAuthenticated) {
       setAlerts([]);
+      setLoading(false);
       return;
     }
     let alive = true;
+    setLoading(true);
     base44.entities.ShowAlert.list()
       .then((rows) => {
         if (alive) setAlerts(rows || []);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
     return () => {
       alive = false;
     };
@@ -59,5 +65,5 @@ export default function useShowAlerts() {
     [alerts, isAuthenticated, isLoadingAuth, navigateToLogin]
   );
 
-  return { isFollowing, toggle, busyId };
+  return { alerts, isFollowing, toggle, busyId, loading };
 }

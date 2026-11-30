@@ -27,12 +27,15 @@ function startedRecently(show, now) {
 
 /**
  * Prévient l'auditeur dès qu'une nouvelle émission prend l'antenne.
- * La grille est relue régulièrement, l'heure courante comparée toutes les 30 s,
- * et l'annonce n'est faite qu'une fois par émission (même après un rechargement).
+ * Un auditeur connecté qui a des favoris n'est prévenu que pour ceux-ci ; sinon
+ * toutes les émissions sont annoncées. La grille est relue régulièrement, l'heure
+ * courante comparée toutes les 30 s, et l'annonce n'est faite qu'une fois par
+ * émission (même après un rechargement).
  */
 export default function ShowStartNotifier() {
   const navigate = useNavigate();
   const showsRef = useRef([]);
+  const favouritesRef = useRef(new Set());
   const lastKeyRef = useRef(null);
 
   useEffect(() => {
@@ -60,14 +63,20 @@ export default function ShowStartNotifier() {
       } catch {
         /* stockage indisponible */
       }
+      const favourites = favouritesRef.current;
+      if (favourites.size > 0 && !favourites.has(current?.id)) return;
       if (startedRecently(current, now)) announce(current);
     };
 
     const load = () =>
-      base44.entities.Show.list()
-        .then((rows) => {
+      Promise.all([
+        base44.entities.Show.list(),
+        base44.entities.ShowAlert.list().catch(() => []),
+      ])
+        .then(([rows, alerts]) => {
           if (!alive) return;
           showsRef.current = rows || [];
+          favouritesRef.current = new Set((alerts || []).map((alert) => alert.show_id));
           check();
         })
         .catch(() => {});
