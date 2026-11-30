@@ -10,17 +10,17 @@ export default function BrandLogo({ className, rounded = "rounded-xl" }) {
   return (
     <span
       className={cn(
-        "inline-grid shrink-0 place-items-center overflow-hidden bg-card",
+        "inline-grid shrink-0 place-items-center overflow-hidden bg-card hidden",
         rounded,
         className
-      )}
-    >
+      )}>
+      
       <Image
         src={LOGO_URL}
         alt="VIE RADIO 97.1 FM"
-        className="h-full w-full"
-        fittingType="fit"
-      />
-    </span>
-  );
+        className="h-full w-full hidden"
+        fittingType="fit" />
+      
+    </span>);
+
 }
