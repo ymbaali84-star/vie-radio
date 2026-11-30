@@ -38,7 +38,7 @@ function AdminLayout() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Panneau d'administration
         </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold">Gestion de My Vie RADIO</h1>
+        <h1 className="mt-1 font-display font-semibold text-2xl">Gestion de My Vie Radio</h1>
       </header>
 
       <div className="vr-scrollbar-none flex gap-2 overflow-x-auto pb-1">
