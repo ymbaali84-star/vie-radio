@@ -8,7 +8,6 @@ import {
   DropdownMenuTrigger } from
 "@/components/ui/dropdown-menu";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer";
-import BackButton from "@/components/BackButton";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { STATION } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -64,9 +63,7 @@ export default function PlayerTopBar({ onShare }) {
   const [optionsOpen, setOptionsOpen] = useState(false);
 
   return (
-    <div className="flex items-center justify-between vr-rise">
-      <BackButton />
-
+    <div className="flex items-center justify-end vr-rise">
       <div className="flex items-center gap-2">
         <button type="button" onClick={onShare} aria-label="Partager" className={iconButton}>
           <Share2 className="h-[18px] w-[18px]" />
