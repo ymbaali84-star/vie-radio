@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_site/programmes")({
     {
       name: "description",
       content:
-      "Découvrez la grille des programmes de VIE RADIO 97.1 FM : Pause Midi, Impact 18/20, Les Matins du Bafing, Chaînes Brisées et bien plus."
+      "Découvrez la grille des programmes de VIE RADIO 97.1 FM : Devance l'Aurore, Glory Morning, Immersion, Eléo-Actions, IMPACT, Chaînes Brisées, Bloom Talents et bien plus."
     }]
 
   }),
