@@ -18,7 +18,7 @@ export default function PlayerMeta({ title, host, track }) {
       </h1>
 
       {hasSong && artist &&
-      <p className="mt-1 text-[15px] font-semibold leading-snug text-brand-pink">{artist}</p>
+      <p className="mt-1 text-[15px] font-semibold leading-snug text-brand-pink [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">{artist}</p>
       }
 
       {hasSong && album &&
