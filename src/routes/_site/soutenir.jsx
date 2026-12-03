@@ -26,7 +26,7 @@ function SoutenirPage() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,rgba(232,76,136,0.16),transparent_60%)]" />
         <div className="relative">
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-red/10 text-brand-pink ring-1 ring-brand-red/25">
-            <Heart className="h-6 w-6" />
+            <Heart className="h-6 w-6 vr-pulse" />
           </span>
           <h1 className="mt-5 font-display font-semibold text-2xl">Soutenir la radio</h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">

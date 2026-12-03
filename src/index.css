@@ -293,7 +293,8 @@
 
     .vr-particle,
     .vr-artwork-in,
-    .vr-bounce {
+    .vr-bounce,
+    .vr-pulse {
       animation: none;
     }
   }
@@ -306,6 +307,21 @@
 
   .vr-ring-arc {
     animation: vr-ring-arc 4s linear infinite;
+  }
+
+  @keyframes vr-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.18);
+    }
+  }
+
+  .vr-pulse {
+    animation: vr-pulse 1.6s ease-in-out infinite;
+    will-change: transform;
   }
 
   @keyframes vr-soft {
