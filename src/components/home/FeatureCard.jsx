@@ -17,6 +17,7 @@ export default function FeatureCard({ show }) {
         <span className="absolute left-3 top-3 rounded-full bg-card/90 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-pink backdrop-blur">
           En direct
         </span>
+        <SoundWaves active={playing} />
         <button
           type="button"
           onClick={toggle}
@@ -36,9 +37,7 @@ export default function FeatureCard({ show }) {
         </button>
       </div>
 
-      <SoundWaves active={playing} />
-
-      <div className="flex items-center justify-between gap-3 px-3 pb-2 pt-2">
+      <div className="flex items-center justify-between gap-3 px-3 pb-2 pt-3.5">
         <div className="min-w-0">
           <p className="truncate text-[15px] font-bold text-foreground">{title}</p>
           <p className="truncate text-xs text-muted-foreground">{host}</p>
