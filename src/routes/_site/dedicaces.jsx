@@ -23,7 +23,7 @@ function DedicacesPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Studio
         </p>
-        <h1 className="mt-1 font-display font-semibold text-2xl">Votre dédicace</h1>
+        <h1 className="mt-1 font-semibold text-2xl [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">Votre dédicace</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Un mot d'encouragement, un anniversaire, une pensée pour un proche : partagez-le à
           l'antenne. Écrivez-le ou enregistrez une note vocale de 15 à 30 secondes.
