@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Loader2, Pause, Play } from "lucide-react";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import FeatureSlideshow from "@/components/home/FeatureSlideshow";
+import SoundWaves from "@/components/home/SoundWaves";
 import { cn } from "@/lib/utils";
 
 export default function FeatureCard({ show }) {
@@ -35,7 +36,9 @@ export default function FeatureCard({ show }) {
         </button>
       </div>
 
-      <div className="flex items-center justify-between gap-3 px-3 pb-2 pt-3.5">
+      <SoundWaves active={playing} />
+
+      <div className="flex items-center justify-between gap-3 px-3 pb-2 pt-2">
         <div className="min-w-0">
           <p className="truncate text-[15px] font-bold text-foreground">{title}</p>
           <p className="truncate text-xs text-muted-foreground">{host}</p>

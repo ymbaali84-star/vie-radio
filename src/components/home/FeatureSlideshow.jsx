@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 // Diaporama de la carte « En direct » : les deux visuels alternent en fondu et
 // vibrent doucement au rythme de la musique quand la radio joue.
 const SLIDES = [
-  "https://base44.app/api/apps/6b08b142ae9a2111d6c30b2a/files/mp/public/6b08b142ae9a2111d6c30b2a/3c9d1fce0117e3264ffe40a30a32e496_04033c89bf88a6d5d595564c73f8a730_1.jpg",
-  "https://base44.app/api/apps/6b08b142ae9a2111d6c30b2a/files/mp/public/6b08b142ae9a2111d6c30b2a/e78c1acfe8ca1d58e09ad7b46175575d_00a40ac4d51bc038c0b009660f1f0af7_2.jpg",
+  "https://base44.app/api/apps/6b08b142ae9a2111d6c30b2a/files/mp/public/6b08b142ae9a2111d6c30b2a/fcf279d9d3d18aaedcddeb277cc9ae09_3c9c8414eecbb08a633b7db7e1934c33_1.jpg",
+  "https://base44.app/api/apps/6b08b142ae9a2111d6c30b2a/files/mp/public/6b08b142ae9a2111d6c30b2a/fd8d549e1b4e0f0f31424a91aa6006ff_a9e26f64c92253c0e7dac97c29e8c3e5_2.jpg",
 ];
 
 const INTERVAL = 4200;
@@ -22,7 +22,7 @@ export default function FeatureSlideshow({ alt, active }) {
   return (
     <div
       className={cn(
-        "relative aspect-[4/3] w-full overflow-hidden bg-muted",
+        "relative aspect-[4/5] w-full overflow-hidden bg-card",
         active && "vr-throb"
       )}
     >
@@ -32,9 +32,9 @@ export default function FeatureSlideshow({ alt, active }) {
           src={src}
           alt={i === index ? alt : ""}
           aria-hidden={i === index ? undefined : "true"}
-          fittingType="fill"
+          fittingType="fit"
           className={cn(
-            "absolute inset-0 h-full w-full object-cover transition-opacity duration-[1100ms] ease-in-out",
+            "absolute inset-0 h-full w-full object-contain transition-opacity duration-[1100ms] ease-in-out",
             i === index ? "opacity-100" : "opacity-0"
           )}
         />
