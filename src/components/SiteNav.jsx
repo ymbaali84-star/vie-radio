@@ -6,6 +6,7 @@ import { APP_NAME, NAV_ITEMS, STATION } from "@/lib/brand";
 import BrandLogo from "@/components/BrandLogo";
 import BackButton from "@/components/BackButton";
 import SiteMenu from "@/components/SiteMenu";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const ICONS = {
   "/": Home,
@@ -80,6 +81,7 @@ export default function SiteNav() {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             {showBack && <BackButton />}
             <Link to="/" aria-label={`${APP_NAME} — accueil`} className="flex items-center">
               <BrandLogo className="h-9 w-[43px] ring-1 ring-border" rounded="rounded-[10px]" />
