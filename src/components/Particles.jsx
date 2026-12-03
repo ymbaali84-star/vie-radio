@@ -1,5 +1,8 @@
-// Light, non-interactive gold particles floating behind the app content.
-// Positions are fixed so the server and client render exactly the same markup.
+import { cn } from "@/lib/utils";
+
+// Light, non-interactive gold particles. Positions are fixed so the server and
+// client render exactly the same markup. `contained` scopes them to a parent box
+// (the slideshow) and boosts their glow so they read over the photos.
 const PARTICLES = [
   { left: 4, top: 8, size: 12, delay: 0, duration: 3.5, opacity: 0.3 },
   { left: 18, top: 26, size: 7, delay: 2.4, duration: 2.8, opacity: 0.4 },
@@ -21,19 +24,30 @@ const PARTICLES = [
   { left: 84, top: 86, size: 7, delay: 4.4, duration: 3.8, opacity: 0.26 },
 ];
 
-export default function Particles() {
+export default function Particles({ contained = false }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none overflow-hidden",
+        contained ? "absolute inset-0 z-10" : "fixed inset-0 z-0"
+      )}
+    >
       {PARTICLES.map((particle, index) => (
         <span
           key={index}
-          className="vr-particle absolute rounded-full bg-brand-red blur-[0.5px]"
+          className={cn(
+            "vr-particle absolute rounded-full bg-brand-red",
+            contained
+              ? "shadow-[0_0_12px_2px_rgba(229,178,35,0.75)] blur-[0.5px]"
+              : "blur-[0.5px]"
+          )}
           style={{
             left: `${particle.left}%`,
             top: `${particle.top}%`,
             width: `${particle.size}px`,
             height: `${particle.size}px`,
-            opacity: particle.opacity,
+            opacity: contained ? Math.min(0.9, particle.opacity * 2.2) : particle.opacity,
             animationDelay: `${particle.delay}s`,
             animationDuration: `${particle.duration}s`,
           }}

@@ -10,12 +10,12 @@ export default function SoundWaves({ active }) {
       aria-hidden="true"
       className="pointer-events-none absolute bottom-3 left-3 flex h-12 items-center rounded-full bg-card/85 px-3 shadow-[0_10px_24px_-16px_rgba(24,26,48,0.7)] ring-1 ring-border backdrop-blur"
     >
-      <div className="flex h-5 items-end gap-[3px]">
+      <div className="flex h-7 items-end gap-[6px]">
         {BARS.map((height, i) => (
           <span
             key={i}
             className={cn(
-              "w-[3px] origin-bottom rounded-full bg-brand-pink",
+              "w-[6px] origin-bottom rounded-full bg-brand-pink",
               active ? "vr-bar" : "scale-y-[0.3]"
             )}
             style={{

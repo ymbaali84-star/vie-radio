@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Image } from "@/components/ui/image";
+import Particles from "@/components/Particles";
 import { cn } from "@/lib/utils";
 
 // Diaporama de la carte « En direct » : les deux visuels alternent en fondu et
@@ -39,6 +40,7 @@ export default function FeatureSlideshow({ alt, active }) {
           )}
         />
       ))}
+      <Particles contained />
     </div>
   );
 }
