@@ -72,7 +72,7 @@ function ProgrammesPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Grille
         </p>
-        <h1 className="mt-1 font-display font-semibold text-2xl">Nos programmes</h1>
+        <h1 className="mt-1 font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif] text-2xl">Nos programmes</h1>
         <p className="mt-2 max-w-lg text-sm text-muted-foreground">
           Toutes les émissions de VIE RADIO, heure d'Abidjan. La radio reste en direct 24h/24.
         </p>
@@ -135,7 +135,7 @@ function ProgrammesPage() {
                 </span>
           }
               <div className="min-w-0 flex-1">
-                <p className="font-display text-lg font-semibold leading-snug">{show.title}</p>
+                <p className="text-lg font-semibold leading-snug [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">{show.title}</p>
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                   <Clock className="h-3 w-3" /> {show.start_time} — {show.end_time}
                 </p>
