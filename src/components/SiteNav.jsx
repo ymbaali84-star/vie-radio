@@ -132,13 +132,16 @@ export default function SiteNav() {
             <NavItem item={NAV_ITEMS[0]} active={mounted && pathname === NAV_ITEMS[0].to} onSelect={selectTab(NAV_ITEMS[0])} />
             <NavItem item={NAV_ITEMS[1]} active={mounted && pathname === NAV_ITEMS[1].to} onSelect={selectTab(NAV_ITEMS[1])} />
 
-            <Link
-              to="/lecteur"
-              aria-label="Ouvrir le lecteur"
-              className="grid h-[52px] w-[52px] shrink-0 -translate-y-4 place-items-center rounded-full vr-grad text-brand-ink shadow-[0_16px_30px_-12px_rgba(201,147,26,0.85)] ring-4 ring-background transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
-            >
-              <Radio className="h-6 w-6" />
-            </Link>
+            {/* Rebond continu, sauf lorsque le lecteur est déjà ouvert. */}
+            <span className={cn("shrink-0", mounted && pathname !== "/lecteur" && "vr-bounce")}>
+              <Link
+                to="/lecteur"
+                aria-label="Ouvrir le lecteur"
+                className="grid h-[52px] w-[52px] -translate-y-4 place-items-center rounded-full vr-grad text-brand-ink shadow-[0_16px_30px_-12px_rgba(201,147,26,0.85)] ring-4 ring-background transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
+              >
+                <Radio className="h-6 w-6" />
+              </Link>
+            </span>
 
             <NavItem item={NAV_ITEMS[2]} active={mounted && pathname === NAV_ITEMS[2].to} onSelect={selectTab(NAV_ITEMS[2])} />
             <NavItem item={NAV_ITEMS[3]} active={mounted && pathname === NAV_ITEMS[3].to} onSelect={selectTab(NAV_ITEMS[3])} />
