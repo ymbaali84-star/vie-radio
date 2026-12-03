@@ -287,11 +287,29 @@
     animation-iteration-count: infinite;
   }
 
+  /* Défilement continu de droite à gauche (la piste est dupliquée à l'identique). */
+  @keyframes vr-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .vr-marquee {
+    animation-name: vr-marquee;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .vr-hover:hover {
       transform: none;
     }
 
+    .vr-marquee,
     .vr-particle,
     .vr-artwork-in,
     .vr-bounce,
