@@ -118,7 +118,7 @@ export default function MusicPlayer() {
           <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-gold/15 text-brand-gold">
             <Music2 className="h-4 w-4" />
           </span>
-          <h2 className="font-display text-lg font-semibold">Nouvelle Sortie</h2>
+          <h2 className="text-lg font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">Nouvelle Sortie</h2>
         </div>
         <span className="text-[12px] text-muted-foreground">
           {tracks.length} titre{tracks.length > 1 ? "s" : ""}
