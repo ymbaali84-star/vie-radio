@@ -28,7 +28,7 @@ function SoutenirPage() {
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-red/10 text-brand-pink ring-1 ring-brand-red/25">
             <Heart className="h-6 w-6 vr-pulse" />
           </span>
-          <h1 className="mt-5 font-display font-semibold text-2xl">Soutenir la radio</h1>
+          <h1 className="mt-5 font-semibold text-2xl [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">Soutenir la radio</h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
             {station?.donation_note ||
             "Votre don aide VIE RADIO à émettre chaque jour la Bonne Nouvelle à Abidjan et dans toute la diaspora. Merci pour votre générosité."}
