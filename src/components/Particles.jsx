@@ -47,7 +47,7 @@ export default function Particles({ contained = false }) {
             top: `${particle.top}%`,
             width: `${particle.size}px`,
             height: `${particle.size}px`,
-            opacity: contained ? Math.min(0.9, particle.opacity * 2.2) : particle.opacity,
+            opacity: contained ? 0.8 : particle.opacity,
             animationDelay: `${particle.delay}s`,
             animationDuration: `${particle.duration}s`,
           }}
