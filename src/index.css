@@ -296,6 +296,7 @@
 
     .vr-particle,
     .vr-artwork-in,
+    .vr-slide-in,
     .vr-bounce,
     .vr-pulse,
     .vr-throb,
@@ -327,6 +328,23 @@
   .vr-pulse {
     animation: vr-pulse 1.6s ease-in-out infinite;
     will-change: transform;
+  }
+
+  /* Arrivée du programme suivant dans la grille de l'accueil. */
+  @keyframes vr-slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(18px) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  .vr-slide-in {
+    animation: vr-slide-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
   }
 
   @keyframes vr-soft {

@@ -27,7 +27,12 @@ export default function OnAirSection({ title, shows, loading, emptyLabel }) {
 
       <div className="grid grid-cols-3 gap-3">
           {shows.map((show, index) =>
-        <ShowCard key={show.id} show={show} index={index} />
+        <div
+          key={show.id}
+          className={index === shows.length - 1 ? "vr-slide-in" : undefined}>
+          
+            <ShowCard show={show} index={index} />
+          </div>
         )}
         </div>
       }
