@@ -11,7 +11,7 @@ import { MAX_AMOUNT, MIN_AMOUNT, formatXof } from "@/lib/donation";
 const EMPTY = { amount: "", name: "", message: "" };
 
 const PAYMENT_METHODS_IMAGE =
-  "https://base44.app/api/apps/6b08b142ae9a2111d6c30b2a/files/mp/public/6b08b142ae9a2111d6c30b2a/ec445da427e27056614174c005f0024c_moyens-paiement.jpg";
+  "https://base44.app/api/apps/6b08b142ae9a2111d6c30b2a/files/mp/public/6b08b142ae9a2111d6c30b2a/078edcf5d7de1420baf09f2f10c086ab_moyens-paiement.png";
 
 export default function DonationForm() {
   const startCheckout = useServerFn(createDonationCheckout);
