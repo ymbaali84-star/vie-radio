@@ -67,7 +67,7 @@ export default function AccountPanel() {
             <AlertTriangle className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <h2 className="font-display text-lg font-semibold">Supprimer mon compte</h2>
+            <h2 className="text-lg font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">Supprimer mon compte</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Votre accès à l'espace studio et à vos dédicaces sera fermé immédiatement. Cette
               action est définitive et ne peut pas être annulée.
