@@ -93,7 +93,7 @@ export default function DonationForm() {
           placeholder="200"
         />
         <p className="text-xs text-muted-foreground">
-          Don volontaire, à partir de {formatXof(MIN_AMOUNT)}. Le don moyen est de 200 FCFA.
+          Don volontaire, à partir de {formatXof(MIN_AMOUNT)}.
         </p>
       </div>
 
