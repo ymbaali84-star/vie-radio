@@ -13,7 +13,7 @@ function ComptePage() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Compte
         </p>
-        <h1 className="mt-1 font-display font-semibold text-2xl">Mon compte</h1>
+        <h1 className="mt-1 font-semibold text-2xl [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">Mon compte</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Vos informations VIE RADIO et la gestion de votre compte.
         </p>
