@@ -42,7 +42,6 @@ export default function PlayerHero({ wave = "bars" }) {
   }, [playing]);
 
   const title = nowPlaying?.title || "VIE RADIO en direct";
-  const host = nowPlaying?.host ? `Avec ${nowPlaying.host}` : STATION.slogan;
 
   const status = !configured
     ? "Le flux en direct n'est pas encore configuré."
@@ -78,7 +77,7 @@ export default function PlayerHero({ wave = "bars" }) {
         image={track?.artwork || nowPlaying?.image}
         alt={track?.label ? `${track.label} — ${STATION.name}` : undefined}
       />
-      <PlayerMeta title={title} host={host} track={track?.title ? track : null} />
+      <PlayerMeta title={title} track={track?.title ? track : null} />
       {wave === "headphones" ? (
         <HeadphoneWave playing={playing} elapsed={formatElapsed(elapsed)} />
       ) : (
