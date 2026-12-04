@@ -2,18 +2,18 @@ import { Headphones } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Hauteurs en cloche : courtes aux extrémités, hautes près du casque.
-const BARS = [7, 11, 16, 22, 29, 34, 29, 22, 16, 11, 7];
+const BARS = [8, 13, 19, 26, 34, 40, 34, 26, 19, 13, 8];
 
 function Bars({ active, mirror }) {
   const heights = mirror ? [...BARS].reverse() : BARS;
 
   return (
-    <div className="flex h-11 items-center gap-[3px]">
+    <div className="flex h-11 items-center gap-[4px]">
       {heights.map((height, index) => (
         <i
           key={index}
           className={cn(
-            "w-[3px] rounded-full bg-gradient-to-t from-brand-gold to-brand-dove",
+            "w-[4px] rounded-full bg-gradient-to-t from-brand-gold to-brand-dove",
             active ? "vr-wave" : "opacity-30"
           )}
           style={{ height: `${height}px`, animationDelay: `${(index % 5) * 0.12}s` }}
@@ -27,7 +27,7 @@ function Bars({ active, mirror }) {
 export default function HeadphoneWave({ playing, elapsed }) {
   return (
     <div className="mt-5 vr-rise [animation-delay:0.2s]">
-      <div className="flex h-12 items-center justify-center gap-2.5" aria-hidden="true">
+      <div className="mx-auto flex h-12 w-full max-w-[300px] items-center justify-between" aria-hidden="true">
         <Bars active={playing} />
         <span
           className={cn(
