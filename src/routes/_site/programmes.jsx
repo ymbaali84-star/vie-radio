@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { DAY_LABELS, showOnAir, showsForDay, todayKey } from "@/lib/schedule";
 import useShowAlerts from "@/hooks/useShowAlerts";
 import ShowAlertButton from "@/components/shows/ShowAlertButton";
+import ShowSearch from "@/components/shows/ShowSearch";
 
 export const Route = createFileRoute("/_site/programmes")({
   head: () => ({
@@ -27,6 +28,7 @@ function ProgrammesPage() {
   const [shows, setShows] = useState([]);
   const [replays, setReplays] = useState([]);
   const [day, setDay] = useState(todayKey());
+  const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [playingId, setPlayingId] = useState(null);
   const [audio, setAudio] = useState(null);
@@ -50,7 +52,23 @@ function ProgrammesPage() {
   useEffect(() => () => audio?.pause(), [audio]);
 
   const onAir = useMemo(() => showOnAir(shows), [shows]);
-  const list = useMemo(() => showsForDay(shows, day), [shows, day]);
+  const searching = query.trim().length > 0;
+
+  // Sans recherche : la grille du jour choisi. Avec recherche : toutes les émissions qui correspondent.
+  const list = useMemo(() => {
+    if (!searching) return showsForDay(shows, day);
+    const needle = query.trim().toLowerCase();
+    return shows.filter((show) =>
+      `${show.title || ""} ${show.host || ""} ${show.description || ""}`
+        .toLowerCase()
+        .includes(needle)
+    );
+  }, [shows, day, query, searching]);
+
+  const pickSuggestion = (show) => {
+    setQuery(show.title);
+    if (show.days?.[0]) setDay(show.days[0]);
+  };
 
   const toggleReplay = (replay) => {
     if (playingId === replay.id) {
@@ -82,7 +100,9 @@ function ProgrammesPage() {
         </p>
       </header>
 
-      {onAir &&
+      <ShowSearch shows={shows} value={query} onChange={setQuery} onSelect={pickSuggestion} />
+
+      {onAir && !searching &&
       <div className="rounded-2xl border border-brand-red/25 bg-brand-red/5 px-5 py-4">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-pink">
             En ce moment
@@ -94,6 +114,7 @@ function ProgrammesPage() {
         </div>
       }
 
+      {!searching &&
       <div className="vr-scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {DAY_LABELS.map(({ key, label }) =>
         <button
@@ -111,12 +132,15 @@ function ProgrammesPage() {
           </button>
         )}
       </div>
+      }
 
       {loading ?
       <div className="h-40 animate-pulse rounded-2xl bg-muted" /> :
       list.length === 0 ?
       <p className="rounded-2xl border border-border bg-card px-5 py-6 text-sm text-muted-foreground">
-          Aucune émission programmée ce jour. Le direct continue.
+          {searching
+            ? "Aucune émission ne correspond à votre recherche."
+            : "Aucune émission programmée ce jour. Le direct continue."}
         </p> :
 
       <ul className="grid gap-3 sm:grid-cols-2">
