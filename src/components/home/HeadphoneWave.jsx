@@ -39,12 +39,6 @@ export default function HeadphoneWave({ playing, elapsed }) {
         </span>
         <Bars active={playing} mirror />
       </div>
-      <div className="mt-1 flex items-center justify-between px-1 text-xs font-medium text-muted-foreground">
-        <span className="tabular-nums">{elapsed}</span>
-        <span className="font-semibold text-brand-pink [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">
-          Direct
-        </span>
-      </div>
     </div>
   );
 }
