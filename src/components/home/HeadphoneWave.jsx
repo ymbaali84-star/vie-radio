@@ -27,7 +27,7 @@ function Bars({ active, mirror }) {
 export default function HeadphoneWave({ playing, elapsed }) {
   return (
     <div className="mt-5 vr-rise [animation-delay:0.2s]">
-      <div className="mx-auto flex h-12 w-full max-w-[300px] items-center justify-between" aria-hidden="true">
+      <div className="mx-auto flex h-12 w-full max-w-[300px] items-center justify-center gap-2" aria-hidden="true">
         <Bars active={playing} />
         <span
           className={cn(
