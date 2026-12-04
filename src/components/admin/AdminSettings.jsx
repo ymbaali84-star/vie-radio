@@ -106,7 +106,7 @@ export default function AdminSettings() {
           key={field.name}
           className={field.type === "textarea" || field.name === "stream_url_high" ? "space-y-1.5 sm:col-span-2" : "space-y-1.5"}>
           
-            <Label htmlFor={field.name}>{field.label}</Label>
+            <Label htmlFor={field.name} className="[font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">{field.label}</Label>
             {field.type === "textarea" ?
           <Textarea
             id={field.name}
