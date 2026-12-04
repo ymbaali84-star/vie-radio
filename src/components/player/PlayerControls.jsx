@@ -33,23 +33,23 @@ export default function PlayerControls({ playing, buffering, onToggle, onRestart
         </Link>
       </div>
 
-      <div className="mt-6 flex items-center justify-center gap-3 vr-rise [animation-delay:0.3s] hidden">
-        <Link to="/programmes" aria-label="Grille des programmes" className={sideButton}>
-          <ListMusic className="h-[18px] w-[18px]" />
-        </Link>
-        <Link to="/soutenir" aria-label="Soutenir la radio" className={sideButton}>
-          <span className="text-xs font-bold uppercase tracking-[0.08em]">Don</span>
-        </Link>
-        <a
-          href={STATION.site}
-          target="_blank"
-          rel="noreferrer noopener"
-          aria-label="Site vieradio.com"
-          className={sideButton}>
-          
-          <ExternalLink className="h-[18px] w-[18px]" />
-        </a>
-      </div>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
     </>);
 
 }
