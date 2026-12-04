@@ -12,6 +12,7 @@ import SocialLinks from "@/components/home/SocialLinks";
 import MusicPlayer from "@/components/music/MusicPlayer";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { showOnAir, showsForDay, todayKey } from "@/lib/schedule";
+import useRotatingSlice from "@/hooks/useRotatingSlice";
 
 export const Route = createFileRoute("/_site/")({
   head: () => ({
@@ -71,8 +72,9 @@ function HomePage() {
     );
   }, [query, shows]);
 
-  const list = searching ? results : today;
-  const shown = list.slice(0, searching ? 6 : 3);
+  // Défilement automatique : la grille reste identique, les programmes avancent un par un.
+  const rotating = useRotatingSlice(today, 3, 5000);
+  const shown = searching ? results.slice(0, 6) : rotating;
 
   const banner = sponsors.find((s) => s.active !== false);
   const annonce = annonces[0];
