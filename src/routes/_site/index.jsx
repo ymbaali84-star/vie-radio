@@ -5,13 +5,13 @@ import { base44 } from "@/api/base44Client";
 import PullToRefresh from "@/components/PullToRefresh";
 import HomeHeader from "@/components/home/HomeHeader";
 import SearchBar from "@/components/home/SearchBar";
-import FeatureCard from "@/components/home/FeatureCard";
 import OnAirSection from "@/components/home/OnAirSection";
 import SponsorStrip from "@/components/home/SponsorStrip";
 import SocialLinks from "@/components/home/SocialLinks";
 import MusicPlayer from "@/components/music/MusicPlayer";
+import PlayerHero from "@/components/player/PlayerHero";
 import { usePlayer } from "@/components/player/PlayerProvider";
-import { showOnAir, showsForDay, todayKey } from "@/lib/schedule";
+import { showsForDay, todayKey } from "@/lib/schedule";
 import useRotatingSlice from "@/hooks/useRotatingSlice";
 
 export const Route = createFileRoute("/_site/")({
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_site/")({
 });
 
 function HomePage() {
-  const { station, setNowPlaying } = usePlayer();
+  const { station } = usePlayer();
   const [shows, setShows] = useState(null);
   const [sponsors, setSponsors] = useState([]);
   const [annonces, setAnnonces] = useState([]);
@@ -55,12 +55,7 @@ function HomePage() {
     return () => clearInterval(id);
   }, []);
 
-  const onAir = useMemo(() => (shows ? showOnAir(shows) : null), [shows, tick]);
   const today = useMemo(() => (shows ? showsForDay(shows, todayKey()) : []), [shows, tick]);
-
-  useEffect(() => {
-    setNowPlaying(onAir ? { title: onAir.title, host: onAir.host, image: onAir.image_url } : null);
-  }, [onAir, setNowPlaying]);
 
   const searching = query.trim().length > 0;
 
@@ -85,7 +80,7 @@ function HomePage() {
         <div className="flex flex-col gap-4">
           <HomeHeader />
           <SearchBar value={query} onChange={setQuery} />
-          <FeatureCard show={onAir} />
+          <PlayerHero />
           <OnAirSection
             title={searching ? "Résultats" : "À l'antenne"}
             shows={shown}
