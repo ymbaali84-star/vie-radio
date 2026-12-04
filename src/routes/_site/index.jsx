@@ -4,7 +4,6 @@ import { Megaphone } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import PullToRefresh from "@/components/PullToRefresh";
 import HomeHeader from "@/components/home/HomeHeader";
-import SearchBar from "@/components/home/SearchBar";
 import OnAirSection from "@/components/home/OnAirSection";
 import SponsorStrip from "@/components/home/SponsorStrip";
 import SocialLinks from "@/components/home/SocialLinks";
@@ -33,7 +32,6 @@ function HomePage() {
   const [shows, setShows] = useState(null);
   const [sponsors, setSponsors] = useState([]);
   const [annonces, setAnnonces] = useState([]);
-  const [query, setQuery] = useState("");
   const [tick, setTick] = useState(0);
 
   const load = useCallback(
@@ -57,19 +55,8 @@ function HomePage() {
 
   const today = useMemo(() => (shows ? showsForDay(shows, todayKey()) : []), [shows, tick]);
 
-  const searching = query.trim().length > 0;
-
-  const results = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    if (!needle || !shows) return [];
-    return shows.filter((show) =>
-      `${show.title || ""} ${show.host || ""}`.toLowerCase().includes(needle)
-    );
-  }, [query, shows]);
-
   // Défilement automatique : la grille reste identique, les programmes avancent un par un.
   const rotating = useRotatingSlice(today, 3, 5000);
-  const shown = searching ? results.slice(0, 6) : rotating;
 
   const banner = sponsors.find((s) => s.active !== false);
   const annonce = annonces[0];
@@ -79,17 +66,12 @@ function HomePage() {
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-8">
         <div className="flex flex-col gap-4">
           <HomeHeader />
-          <SearchBar value={query} onChange={setQuery} />
           <PlayerHero wave="headphones" />
           <OnAirSection
-            title={searching ? "Résultats" : "À l'antenne"}
-            shows={shown}
+            title="À l'antenne"
+            shows={rotating}
             loading={shows === null}
-            emptyLabel={
-              searching
-                ? "Aucune émission ne correspond à votre recherche."
-                : "Aucune émission programmée aujourd'hui."
-            }
+            emptyLabel="Aucune émission programmée aujourd'hui."
           />
         </div>
 
