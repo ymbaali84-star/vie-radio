@@ -4,10 +4,14 @@ import { ExternalLink, Heart, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Image } from "@/components/ui/image";
 import { createDonationCheckout } from "@/lib/donation-fns";
 import { MAX_AMOUNT, MIN_AMOUNT, formatXof } from "@/lib/donation";
 
 const EMPTY = { amount: "", name: "", message: "" };
+
+const PAYMENT_METHODS_IMAGE =
+  "https://base44.app/api/apps/6b08b142ae9a2111d6c30b2a/files/mp/public/6b08b142ae9a2111d6c30b2a/ec445da427e27056614174c005f0024c_moyens-paiement.jpg";
 
 export default function DonationForm() {
   const startCheckout = useServerFn(createDonationCheckout);
@@ -133,6 +137,20 @@ export default function DonationForm() {
         {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Heart className="h-4 w-4" />}
         {submitting ? "Préparation du paiement…" : "Faire un don"}
       </button>
+
+      <div className="space-y-2 pt-1">
+        <p className="text-center text-[12px] font-medium text-muted-foreground">
+          Moyens de paiement acceptés
+        </p>
+        <div className="overflow-hidden rounded-2xl bg-white p-2">
+          <Image
+            src={PAYMENT_METHODS_IMAGE}
+            alt="Wave, Moov Africa, Orange et MTN"
+            fittingType="fit"
+            className="h-auto w-full"
+          />
+        </div>
+      </div>
     </form>
   );
 }
