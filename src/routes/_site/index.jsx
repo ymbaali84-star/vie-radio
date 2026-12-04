@@ -71,8 +71,7 @@ function HomePage() {
     );
   }, [query, shows]);
 
-  const list = searching ? results : today;
-  const shown = list.slice(0, searching ? 6 : 3);
+  const shown = searching ? results.slice(0, 6) : today.slice(0, 12);
 
   const banner = sponsors.find((s) => s.active !== false);
   const annonce = annonces[0];
@@ -87,6 +86,7 @@ function HomePage() {
           <OnAirSection
             title={searching ? "Résultats" : "À l'antenne"}
             shows={shown}
+            variant={searching ? "grid" : "carousel"}
             loading={shows === null}
             emptyLabel={
               searching

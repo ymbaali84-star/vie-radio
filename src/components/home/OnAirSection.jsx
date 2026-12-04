@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import ShowCard from "@/components/home/ShowCard";
+import ShowsCarousel from "@/components/home/ShowsCarousel";
 
-export default function OnAirSection({ title, shows, loading, emptyLabel }) {
+export default function OnAirSection({ title, shows, loading, emptyLabel, variant = "carousel" }) {
   return (
     <section className="vr-rise [animation-delay:0.2s]">
       <div className="mb-3 flex items-end justify-between gap-3">
@@ -24,6 +25,9 @@ export default function OnAirSection({ title, shows, loading, emptyLabel }) {
       <p className="rounded-[20px] bg-card px-4 py-6 text-center text-[13px] text-muted-foreground ring-1 ring-border">
           {emptyLabel}
         </p> :
+
+      variant === "carousel" ?
+      <ShowsCarousel shows={shows} /> :
 
       <div className="grid grid-cols-3 gap-3">
           {shows.map((show, index) =>
