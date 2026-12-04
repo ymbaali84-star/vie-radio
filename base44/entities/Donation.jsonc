@@ -1,0 +1,113 @@
+{
+  "name": "Donation",
+  "type": "object",
+  "properties": {
+    "reference": {
+      "type": "string",
+      "title": "R\u00e9f\u00e9rence interne"
+    },
+    "amount": {
+      "type": "number",
+      "title": "Montant (XOF)"
+    },
+    "currency": {
+      "type": "string",
+      "title": "Devise",
+      "default": "XOF"
+    },
+    "donor_name": {
+      "type": "string",
+      "title": "Nom du donateur"
+    },
+    "donor_email": {
+      "type": "string",
+      "title": "E-mail du donateur"
+    },
+    "donor_phone": {
+      "type": "string",
+      "title": "T\u00e9l\u00e9phone (facultatif)"
+    },
+    "message": {
+      "type": "string",
+      "title": "Message au studio"
+    },
+    "status": {
+      "type": "string",
+      "title": "Statut",
+      "enum": [
+        "en_attente",
+        "confirme",
+        "echoue",
+        "annule"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "en_attente"
+    },
+    "access_token": {
+      "type": "string",
+      "title": "Jeton de suivi du donateur"
+    },
+    "saspay_checkout_id": {
+      "type": "string",
+      "title": "Session SasPay"
+    },
+    "saspay_checkout_url": {
+      "type": "string",
+      "title": "Lien de paiement SasPay"
+    },
+    "saspay_transaction_id": {
+      "type": "string",
+      "title": "Transaction SasPay"
+    },
+    "saspay_reference": {
+      "type": "string",
+      "title": "R\u00e9f\u00e9rence SasPay"
+    },
+    "network": {
+      "type": "string",
+      "title": "R\u00e9seau de paiement"
+    },
+    "paid_at": {
+      "type": "string",
+      "title": "Pay\u00e9 le",
+      "format": "date-time"
+    },
+    "last_checked_at": {
+      "type": "string",
+      "title": "Derni\u00e8re v\u00e9rification",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "amount",
+    "status",
+    "reference"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
