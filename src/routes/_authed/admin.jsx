@@ -48,7 +48,7 @@ function AdminLayout() {
           key={to}
           to={to}
           className={cn(
-            "shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors",
+            "shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]",
             pathname === to ?
             "border-transparent bg-foreground text-background" :
             "border-border bg-card text-muted-foreground hover:text-foreground"
