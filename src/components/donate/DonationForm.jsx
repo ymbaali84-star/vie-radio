@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { createDonationCheckout } from "@/lib/donation-fns";
 import { MAX_AMOUNT, MIN_AMOUNT, formatXof } from "@/lib/donation";
 
-const EMPTY = { amount: "", name: "", email: "", message: "" };
+const EMPTY = { amount: "", name: "", message: "" };
 
 export default function DonationForm() {
   const startCheckout = useServerFn(createDonationCheckout);
@@ -33,18 +33,12 @@ export default function DonationForm() {
       setError("Indiquez votre nom.");
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      setError("Indiquez une adresse e-mail valide.");
-      return;
-    }
-
     setSubmitting(true);
     try {
       const result = await startCheckout({
         data: {
           amount,
           name: form.name.trim(),
-          email: form.email.trim(),
           message: form.message.trim() || undefined,
         },
       });
@@ -96,37 +90,23 @@ export default function DonationForm() {
           step={50}
           value={form.amount}
           onChange={set("amount")}
-          placeholder="5000"
+          placeholder="200"
         />
         <p className="text-xs text-muted-foreground">
-          Don volontaire, à partir de {formatXof(MIN_AMOUNT)}.
+          Don volontaire, à partir de {formatXof(MIN_AMOUNT)}. Le don moyen est de 200 FCFA.
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <Label htmlFor="name">Votre nom</Label>
-          <Input
-            id="name"
-            value={form.name}
-            onChange={set("name")}
-            placeholder="Ex. Grâce K."
-            maxLength={80}
-            autoComplete="name"
-          />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="email">E-mail</Label>
-          <Input
-            id="email"
-            type="email"
-            value={form.email}
-            onChange={set("email")}
-            placeholder="vous@exemple.com"
-            maxLength={160}
-            autoComplete="email"
-          />
-        </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="name">Votre nom</Label>
+        <Input
+          id="name"
+          value={form.name}
+          onChange={set("name")}
+          placeholder="Ex. Grâce K."
+          maxLength={80}
+          autoComplete="name"
+        />
       </div>
 
       <div className="space-y-1.5">
