@@ -6,19 +6,19 @@ import DonationStatus from "@/components/donate/DonationStatus";
 
 export const Route = createFileRoute("/_site/soutenir")({
   validateSearch: (search) => ({
-    don: typeof search.don === "string" ? search.don : undefined,
+    don: typeof search.don === "string" ? search.don : undefined
   }),
   head: () => ({
     meta: [
-      { title: "Soutenir VIE RADIO — 97.1 FM" },
-      {
-        name: "description",
-        content:
-          "Soutenez VIE RADIO 97.1 FM par un don volontaire : Mobile Money ou carte bancaire, paiement sécurisé SasPay depuis le navigateur de votre téléphone.",
-      },
-    ],
+    { title: "Soutenir VIE RADIO — 97.1 FM" },
+    {
+      name: "description",
+      content:
+      "Soutenez VIE RADIO 97.1 FM par un don volontaire : Mobile Money ou carte bancaire, paiement sécurisé SasPay depuis le navigateur de votre téléphone."
+    }]
+
   }),
-  component: SoutenirPage,
+  component: SoutenirPage
 });
 
 function SoutenirPage() {
@@ -38,7 +38,7 @@ function SoutenirPage() {
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
             {station?.donation_note ||
-              "Votre don aide VIE RADIO à émettre chaque jour la Bonne Nouvelle à Abidjan et dans toute la diaspora. Merci pour votre générosité."}
+            "Votre don aide VIE RADIO à émettre chaque jour la Bonne Nouvelle à Abidjan et dans toute la diaspora. Merci pour votre générosité."}
           </p>
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
             Le paiement s'ouvre dans le navigateur de votre téléphone.
@@ -50,16 +50,16 @@ function SoutenirPage() {
 
       <div className="grid gap-3 sm:grid-cols-3">
         {[
-          { Icon: Smartphone, title: "Mobile Money", text: "Réseaux disponibles sur SasPay" },
-          { Icon: CreditCard, title: "Carte bancaire", text: "Pour la diaspora" },
-          { Icon: ShieldCheck, title: "Paiement sécurisé", text: "Confirmé par SasPay" },
-        ].map(({ Icon, title, text }) => (
-          <div key={title} className="rounded-2xl border border-border bg-card p-4">
+        { Icon: Smartphone, title: "Mobile Money", text: "Réseaux disponibles sur SasPay" },
+        { Icon: CreditCard, title: "Carte bancaire", text: "Pour la diaspora" },
+        { Icon: ShieldCheck, title: "Paiement sécurisé", text: "Confirmé par SasPay" }].
+        map(({ Icon, title, text }) =>
+        <div key={title} className="rounded-2xl border border-border bg-card p-4 hidden">
             <Icon className="h-5 w-5 text-brand-forest" />
             <p className="mt-3 text-sm font-semibold">{title}</p>
             <p className="text-xs text-muted-foreground">{text}</p>
           </div>
-        ))}
+        )}
       </div>
 
       <p className="rounded-2xl border border-border bg-muted/40 px-5 py-4 text-xs leading-relaxed text-muted-foreground">
@@ -67,6 +67,6 @@ function SoutenirPage() {
         fonctionnement de la station : ils ne débloquent aucun contenu ni avantage numérique dans
         l'application.
       </p>
-    </div>
-  );
+    </div>);
+
 }
