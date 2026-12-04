@@ -71,7 +71,7 @@ export default function PlayerHero({ wave = "bars" }) {
 
   return (
     <div className="flex flex-col">
-      <PlayerTopBar onShare={share} />
+      <PlayerTopBar />
       <PlayerRing
         title={title}
         image={track?.artwork || nowPlaying?.image}

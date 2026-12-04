@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Check, MoreHorizontal, Share2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Check, MoreHorizontal, Search } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -58,16 +59,16 @@ function OptionsList({ quality, setQuality, onDone }) {
 
 }
 
-export default function PlayerTopBar({ onShare }) {
+export default function PlayerTopBar() {
   const { quality, setQuality } = usePlayer();
   const [optionsOpen, setOptionsOpen] = useState(false);
 
   return (
     <div className="flex items-center justify-end vr-rise">
       <div className="flex items-center gap-2">
-        <button type="button" onClick={onShare} aria-label="Partager" className={iconButton}>
-          <Share2 className="h-[18px] w-[18px]" />
-        </button>
+        <Link to="/programmes" aria-label="Rechercher une émission" className={iconButton}>
+          <Search className="h-[18px] w-[18px]" />
+        </Link>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
