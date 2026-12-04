@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronsUpDown, Copy, ShieldCheck } from "lucide-react";
+import { Check, ChevronsUpDown, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Input } from "@/components/ui/input";
@@ -7,6 +7,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { AUTH_LOGO_URL } from "@/lib/brand";
 import { loadSignInOptions } from "@/lib/authMfaFlow";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
@@ -39,8 +40,12 @@ export function MfaScreen({ children }) {
 export function MfaHeader({ title, description }) {
   return (
     <div className="flex flex-col items-center text-center mb-6">
-      <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary mb-4">
-        <ShieldCheck className="w-7 h-7 text-primary-foreground" aria-hidden="true" />
+      <div className="inline-flex items-center justify-center rounded-2xl bg-white px-3 py-2 ring-1 ring-border mb-4">
+        <img
+          src={AUTH_LOGO_URL}
+          alt="VIE RADIO 97.1 FM"
+          className="h-16 w-auto max-w-[9rem] object-contain"
+        />
       </div>
       <h1 className="text-2xl font-bold tracking-tight text-foreground min-h-[2rem]">{title}</h1>
       {description && <p className="text-muted-foreground mt-2">{description}</p>}

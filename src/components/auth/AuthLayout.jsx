@@ -1,7 +1,8 @@
 import BackButton from "@/components/BackButton";
+import { AUTH_LOGO_URL } from "@/lib/brand";
 
 // Full-screen card shared by the auth pages; it sets its own color tokens so it stays readable under any theme.
-export function AuthLayout({ icon: Icon, title, subtitle, footer, children }) {
+export function AuthLayout({ title, subtitle, footer, children }) {
   return (
     <div className="flex min-h-screen items-center justify-center px-4 pb-8 pt-[calc(env(safe-area-inset-top)+2rem)] text-foreground">
       <div className="w-full max-w-md">
@@ -9,8 +10,12 @@ export function AuthLayout({ icon: Icon, title, subtitle, footer, children }) {
           <BackButton />
         </div>
         <div className="mb-8 text-center">
-          <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary">
-            <Icon className="h-7 w-7 text-primary-foreground" aria-hidden="true" />
+          <div className="mb-4 inline-flex items-center justify-center rounded-2xl bg-white px-3 py-2 ring-1 ring-border">
+            <img
+              src={AUTH_LOGO_URL}
+              alt="VIE RADIO 97.1 FM"
+              className="h-16 w-auto max-w-[9rem] object-contain"
+            />
           </div>
           <h1 className="font-bold tracking-tight text-xl">{title}</h1>
           {subtitle && <p className="mt-2 text-muted-foreground">{subtitle}</p>}
