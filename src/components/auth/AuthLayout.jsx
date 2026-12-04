@@ -14,10 +14,10 @@ export function AuthLayout({ title, subtitle, footer, children }) {
             <img
               src={AUTH_LOGO_URL}
               alt="VIE RADIO 97.1 FM"
-              className="h-16 w-auto max-w-[9rem] object-contain"
-            />
+              className="h-16 w-auto max-w-[9rem] object-contain" />
+            
           </div>
-          <h1 className="font-bold tracking-tight text-xl">{title}</h1>
+          <h1 className="font-bold tracking-tight text-xl [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">{title}</h1>
           {subtitle && <p className="mt-2 text-muted-foreground">{subtitle}</p>}
         </div>
         <div className="rounded-2xl border border-border bg-card p-8 text-card-foreground shadow-sm">{children}</div>
