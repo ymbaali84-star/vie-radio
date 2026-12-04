@@ -1,11 +1,10 @@
-import { Link } from "@tanstack/react-router";
-import { ExternalLink, ListMusic, Loader2, MessageSquare, Pause, Play, RotateCcw } from "lucide-react";
+import { Loader2, Pause, Play, RotateCcw, Share2 } from "lucide-react";
 import { STATION } from "@/lib/brand";
 
 const sideButton =
 "grid h-11 w-11 place-items-center rounded-full bg-card text-foreground/70 ring-1 ring-border shadow-[0_10px_22px_-16px_rgba(24,26,48,0.9)] transition-colors hover:bg-muted hover:text-brand-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink";
 
-export default function PlayerControls({ playing, buffering, onToggle, onRestart }) {
+export default function PlayerControls({ playing, buffering, onToggle, onRestart, onShare }) {
   return (
     <>
       <div className="mt-6 flex items-center justify-center gap-9 vr-rise [animation-delay:0.25s]">
@@ -28,9 +27,9 @@ export default function PlayerControls({ playing, buffering, onToggle, onRestart
           }
         </button>
 
-        <Link to="/dedicaces" aria-label="Envoyer une dédicace" className={sideButton}>
-          <MessageSquare className="h-5 w-5" />
-        </Link>
+        <button type="button" onClick={onShare} aria-label="Partager le direct" className={sideButton}>
+          <Share2 className="h-5 w-5" />
+        </button>
       </div>
 
       

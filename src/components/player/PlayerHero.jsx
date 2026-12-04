@@ -88,6 +88,7 @@ export default function PlayerHero({ wave = "bars" }) {
         buffering={buffering}
         onToggle={toggle}
         onRestart={() => start()}
+        onShare={share}
       />
 
       {status && (
