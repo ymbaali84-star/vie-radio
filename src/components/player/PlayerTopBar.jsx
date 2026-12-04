@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { Check, MoreHorizontal, Search } from "lucide-react";
+import { Check, MoreHorizontal } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -66,10 +65,6 @@ export default function PlayerTopBar() {
   return (
     <div className="flex items-center justify-end vr-rise">
       <div className="flex items-center gap-2">
-        <Link to="/programmes" aria-label="Rechercher une émission" className={iconButton}>
-          <Search className="h-[18px] w-[18px]" />
-        </Link>
-
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button type="button" aria-label="Plus d'options" className={cn(iconButton, "hidden md:grid")}>
