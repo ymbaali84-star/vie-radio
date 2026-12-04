@@ -32,7 +32,7 @@ export default function HeadphoneWave({ playing, elapsed }) {
         <span
           className={cn(
             "grid place-items-center transition-colors",
-            playing ? "text-brand-gold" : "text-brand-gold/45"
+            playing ? "text-brand-gold vr-pulse" : "text-brand-gold/45"
           )}
         >
           <Headphones className="h-7 w-7" strokeWidth={1.7} />
