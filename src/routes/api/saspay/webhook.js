@@ -10,6 +10,9 @@ const EVENT_STATUS = {
   "transaction.cancelled": "annule",
 };
 
+const sameAmount = (donationAmount, transactionAmount) =>
+  Math.round(Number(donationAmount)) === Math.round(Number(transactionAmount));
+
 export const Route = createFileRoute("/api/saspay/webhook")({
   server: {
     handlers: {
@@ -35,29 +38,43 @@ export const Route = createFileRoute("/api/saspay/webhook")({
         if (!nextStatus) return Response.json({ received: true, ignored: true });
 
         const data = payload?.data || {};
+        if (!data.id) return Response.json({ error: "missing_transaction" }, { status: 400 });
+
         const service = context.getBase44().asServiceRole;
 
         // Une notification authentique ne suffit pas : SasPay confirme d'abord la transaction.
+        let transaction = null;
         if (nextStatus === "confirme") {
           const verified = await saspayFetch(`/payments/${data.id}/verify/`);
-          if (!verified.ok) return Response.json({ error: "verify_failed" }, { status: 502 });
-          if (String(verified.payload?.status || "").toUpperCase() !== "SUCCESS") {
+          if (!verified.ok || !verified.data) {
+            return Response.json({ error: "verify_failed" }, { status: 502 });
+          }
+          if (String(verified.data.status || "").toUpperCase() !== "SUCCESS") {
             return Response.json({ received: true, pending: true });
           }
+          transaction = verified.data;
         }
 
         const donation = await findDonationByTransaction(service, data);
         if (donation) {
+          // Le montant payé doit correspondre au don enregistré.
+          if (transaction && !sameAmount(donation.amount, transaction.requested_amount)) {
+            return Response.json({ received: true, amount_mismatch: true });
+          }
           await confirmDonation(service, donation, nextStatus, {
-            saspay_transaction_id: data.id || donation.saspay_transaction_id || "",
-            saspay_reference: data.reference || donation.saspay_reference || "",
+            saspay_transaction_id: data.id,
+            saspay_reference: data.reference || transaction?.reference || "",
             network: data.network || donation.network || "",
           });
           return Response.json({ received: true });
         }
 
-        // Le webhook ne porte pas notre référence : on rapproche les dons récents en attente.
-        const reconciled = nextStatus === "confirme" ? await reconcilePendingDonations(service) : 0;
+        // Le webhook ne porte pas notre référence : on rapproche les dons récents en
+        // attente, en n'acceptant que la session dont la transaction correspond.
+        const reconciled =
+          nextStatus === "confirme"
+            ? await reconcilePendingDonations(service, { transactionId: data.id })
+            : 0;
         return Response.json({ received: true, reconciled });
       },
     },

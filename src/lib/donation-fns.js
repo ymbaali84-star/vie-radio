@@ -45,7 +45,7 @@ export const createDonationCheckout = createServerFn({ method: "POST" })
       },
     });
 
-    const session = created.payload;
+    const session = created.data;
     if (!created.ok || !session?.checkout_url) {
       throw Object.assign(new Error("SASPAY_CHECKOUT_FAILED"), { status: created.status });
     }

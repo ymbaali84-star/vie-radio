@@ -1,9 +1,8 @@
 import { secrets } from "base44:runtime";
 
-// Endpoints officiels SasPay (https://docs.saspay.me). Une clé de test
-// (sk_test_) doit interroger l'environnement sandbox, une clé live l'API de production.
-const LIVE_BASE = "https://api.saspay.me/api/v1";
-const SANDBOX_BASE = "https://sandbox-api.saspay.me/api/v1";
+// Production réelle uniquement : une clé sk_live_ interroge l'API de production.
+// (https://docs.saspay.me/api-reference/introduction)
+const BASE_URL = "https://api.saspay.me/api/v1";
 
 const TOLERANCE_SECONDS = 300;
 
@@ -13,12 +12,16 @@ export function saspayApiKey() {
   return key;
 }
 
-const baseUrl = (key) => (String(key).startsWith("sk_test_") ? SANDBOX_BASE : LIVE_BASE);
+/** Chaque réponse SasPay est enveloppée dans { success, data, code }. */
+export function unwrap(payload) {
+  if (!payload || typeof payload !== "object") return null;
+  return payload.data && typeof payload.data === "object" ? payload.data : payload;
+}
 
 /** Appel serveur à l'API SasPay. La clé ne quitte jamais le serveur. */
 export async function saspayFetch(path, { method = "GET", body, key } = {}) {
   const apiKey = key || saspayApiKey();
-  const response = await fetch(`${baseUrl(apiKey)}${path}`, {
+  const response = await fetch(`${BASE_URL}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -34,7 +37,7 @@ export async function saspayFetch(path, { method = "GET", body, key } = {}) {
   } catch {
     payload = null;
   }
-  return { ok: response.ok, status: response.status, payload };
+  return { ok: response.ok, status: response.status, payload, data: unwrap(payload) };
 }
 
 // Comparaison en temps constant : une comparaison classique laisserait fuiter

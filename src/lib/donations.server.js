@@ -11,13 +11,13 @@ export function firstRecord(result) {
 }
 
 /** Traduit l'état d'une session SasPay en statut de don. */
-export function mapCheckoutStatus(payload) {
-  const session = String(payload?.status || "").toUpperCase();
-  const transaction = String(payload?.transaction_status || "").toUpperCase();
+export function mapCheckoutStatus(session) {
+  const state = String(session?.status || "").toUpperCase();
+  const transaction = String(session?.transaction_status || "").toUpperCase();
 
-  if (session === "PAID" || transaction === "SUCCESS") return "confirme";
-  if (session === "FAILED" || transaction === "FAILED") return "echoue";
-  if (session === "CANCELLED" || session === "EXPIRED" || transaction === "CANCELLED") return "annule";
+  if (state === "PAID" || transaction === "SUCCESS") return "confirme";
+  if (state === "FAILED" || transaction === "FAILED") return "echoue";
+  if (state === "CANCELLED" || state === "EXPIRED" || transaction === "CANCELLED") return "annule";
   return "en_attente";
 }
 
@@ -46,40 +46,59 @@ export async function confirmDonation(service, donation, status, extra = {}) {
   return { ...donation, ...patch };
 }
 
-/** Interroge SasPay sur une session encore en attente (filet de sécurité du webhook). */
-export async function refreshDonation(service, donation) {
+/**
+ * Interroge SasPay sur une session encore en attente (filet de sécurité du webhook).
+ * `requireTransactionId` n'accepte la confirmation que si la transaction payée est
+ * bien celle annoncée par la notification.
+ */
+export async function refreshDonation(
+  service,
+  donation,
+  { requireTransactionId = "", ignoreCooldown = false } = {}
+) {
   if (!donation || donation.status !== "en_attente" || !donation.saspay_checkout_id) return donation;
 
   const createdAt = new Date(donation.created_date || 0).getTime();
   if (!(Date.now() - createdAt < PENDING_WINDOW_MS)) return donation;
 
-  const lastChecked = new Date(donation.last_checked_at || 0).getTime();
-  if (Date.now() - lastChecked < RECHECK_COOLDOWN_MS) return donation;
+  if (!ignoreCooldown) {
+    const lastChecked = new Date(donation.last_checked_at || 0).getTime();
+    if (Date.now() - lastChecked < RECHECK_COOLDOWN_MS) return donation;
+  }
 
   const check = await saspayFetch(`/checkout-sessions/${donation.saspay_checkout_id}/status/`);
-  if (!check.ok || !check.payload) return donation;
+  if (!check.ok || !check.data) return donation;
 
-  const next = mapCheckoutStatus(check.payload);
+  const transactionId = String(check.data.transaction_id || "");
+  if (requireTransactionId && transactionId !== requireTransactionId) return donation;
+
+  const next = mapCheckoutStatus(check.data);
   if (next === "en_attente") {
     await service.entities.Donation.update(donation.id, { last_checked_at: new Date().toISOString() });
     return donation;
   }
 
   return confirmDonation(service, donation, next, {
-    saspay_transaction_id: check.payload.transaction_id || donation.saspay_transaction_id || "",
-    saspay_reference: check.payload.transaction_reference || donation.saspay_reference || "",
+    saspay_transaction_id: transactionId || donation.saspay_transaction_id || "",
+    saspay_reference: check.data.transaction_reference || donation.saspay_reference || "",
   });
 }
 
 /** Rapprochement borné : les derniers dons en attente, jamais toute la table. */
-export async function reconcilePendingDonations(service, limit = 10) {
+export async function reconcilePendingDonations(service, { limit = 25, transactionId = "" } = {}) {
   const page = await service.entities.Donation.filter({ status: "en_attente" }, { sort: "-created_date", limit });
   const rows = page?.items || page || [];
   let confirmed = 0;
 
   for (const donation of rows) {
-    const updated = await refreshDonation(service, donation);
-    if (updated?.status === "confirme") confirmed += 1;
+    const updated = await refreshDonation(service, donation, {
+      requireTransactionId: transactionId,
+      ignoreCooldown: Boolean(transactionId),
+    });
+    if (updated?.status === "confirme") {
+      confirmed += 1;
+      if (transactionId) break;
+    }
   }
   return confirmed;
 }
