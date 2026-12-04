@@ -9,6 +9,7 @@ import PlayerTopBar from "@/components/player/PlayerTopBar";
 import PlayerRing from "@/components/player/PlayerRing";
 import PlayerMeta from "@/components/player/PlayerMeta";
 import PlayerWave from "@/components/player/PlayerWave";
+import HeadphoneWave from "@/components/home/HeadphoneWave";
 import PlayerControls from "@/components/player/PlayerControls";
 import useNowPlayingTrack from "@/hooks/useNowPlayingTrack";
 
@@ -18,7 +19,7 @@ function formatElapsed(total) {
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
-export default function PlayerHero() {
+export default function PlayerHero({ wave = "bars" }) {
   const { playing, buffering, error, toggle, start, nowPlaying, setNowPlaying, configured } = usePlayer();
   const [elapsed, setElapsed] = useState(0);
   const track = useNowPlayingTrack();
@@ -78,7 +79,11 @@ export default function PlayerHero() {
         alt={track?.label ? `${track.label} — ${STATION.name}` : undefined}
       />
       <PlayerMeta title={title} host={host} track={track?.title ? track : null} />
-      <PlayerWave playing={playing} elapsed={formatElapsed(elapsed)} />
+      {wave === "headphones" ? (
+        <HeadphoneWave playing={playing} elapsed={formatElapsed(elapsed)} />
+      ) : (
+        <PlayerWave playing={playing} elapsed={formatElapsed(elapsed)} />
+      )}
       <PlayerControls
         playing={playing}
         buffering={buffering}

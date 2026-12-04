@@ -80,7 +80,7 @@ function HomePage() {
         <div className="flex flex-col gap-4">
           <HomeHeader />
           <SearchBar value={query} onChange={setQuery} />
-          <PlayerHero />
+          <PlayerHero wave="headphones" />
           <OnAirSection
             title={searching ? "Résultats" : "À l'antenne"}
             shows={shown}
