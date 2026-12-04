@@ -12,7 +12,7 @@ export default function PlayerRing({ title, image, alt }) {
   const { playing, quality, setQuality } = usePlayer();
 
   return (
-    <div className="relative mx-auto mt-7 grid h-[258px] w-[258px] place-items-center vr-rise [animation-delay:0.1s]">
+    <div className="relative mx-auto mt-2 grid h-[258px] w-[258px] place-items-center vr-rise [animation-delay:0.1s]">
       <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 h-full w-full -rotate-90">
         <circle cx="50" cy="50" r="46" fill="none" strokeWidth="1.2" className="stroke-border" />
         <circle

@@ -65,8 +65,10 @@ function HomePage() {
     <PullToRefresh onRefresh={load} className="mx-auto w-full max-w-[520px] lg:max-w-5xl">
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-8">
         <div className="flex flex-col gap-4">
-          <HomeHeader />
-          <PlayerHero wave="headphones" />
+          <div className="flex flex-col gap-1">
+            <HomeHeader />
+            <PlayerHero wave="headphones" />
+          </div>
           <OnAirSection
             title="À l'antenne"
             shows={rotating}
