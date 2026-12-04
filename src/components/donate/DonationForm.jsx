@@ -142,14 +142,12 @@ export default function DonationForm() {
         <p className="text-center text-[12px] font-medium text-muted-foreground">
           Moyens de paiement acceptés
         </p>
-        <div className="overflow-hidden rounded-2xl bg-white p-2">
-          <Image
-            src={PAYMENT_METHODS_IMAGE}
-            alt="Wave, Moov Africa, Orange et MTN"
-            fittingType="fit"
-            className="h-auto w-full"
-          />
-        </div>
+        <Image
+          src={PAYMENT_METHODS_IMAGE}
+          alt="Wave, Moov Africa, Orange et MTN"
+          fittingType="fit"
+          className="mx-auto h-auto w-1/2"
+        />
       </div>
     </form>
   );
