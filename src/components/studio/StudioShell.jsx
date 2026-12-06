@@ -7,10 +7,10 @@ import BrandLogo from "@/components/BrandLogo";
 import BackButton from "@/components/BackButton";
 
 const LINKS = [
-{ to: "/studio", label: "Dédicaces", Icon: Inbox },
-{ to: "/admin", label: "Administration", Icon: Settings2 },
-{ to: "/compte", label: "Mon compte", Icon: User }];
-
+  { to: "/studio", label: "Dédicaces", Icon: Inbox },
+  { to: "/admin", label: "Administration", Icon: Settings2 },
+  { to: "/compte", label: "Mon compte", Icon: User },
+];
 
 export default function StudioShell({ children }) {
   const { user, logout } = useAuth();
@@ -29,11 +29,11 @@ export default function StudioShell({ children }) {
       <header
         className={cn(
           "sticky top-0 z-40 border-b border-white/10 pt-[env(safe-area-inset-top)] text-cream transition-colors duration-300",
-          scrolled ?
-          "bg-ink/70 shadow-[0_18px_40px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl" :
-          "bg-ink"
-        )}>
-        
+          scrolled
+            ? "bg-ink/70 shadow-[0_18px_40px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+            : "bg-ink"
+        )}
+      >
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <BackButton tone="dark" />
@@ -53,8 +53,8 @@ export default function StudioShell({ children }) {
             <Link
               to="/"
               aria-label="Retour à l'application"
-              className="flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-cream/80 transition-colors hover:bg-white/10 hover:text-brand-gold">
-              
+              className="flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-cream/80 transition-colors hover:bg-white/10 hover:text-brand-gold"
+            >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span className="whitespace-nowrap">Retour à l'application</span>
             </Link>
@@ -62,34 +62,34 @@ export default function StudioShell({ children }) {
               type="button"
               onClick={logout}
               aria-label="Se déconnecter"
-              className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-cream/70 transition-colors hover:bg-white/10 hover:text-brand-gold">
-              
+              className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-cream/70 transition-colors hover:bg-white/10 hover:text-brand-gold"
+            >
               <LogOut className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
 
         <div className="vr-scrollbar-none mx-auto flex w-full max-w-6xl gap-1 overflow-x-auto px-4 pb-2 sm:px-6">
-          {LINKS.map(({ to, label, Icon }) =>
-          <Link
-            key={to}
-            to={to}
-            className={cn(
-              "flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]",
-              pathname.startsWith(to) ?
-              "bg-white/10 text-brand-gold" :
-              "text-cream/50 hover:text-cream"
-            )}>
-            
+          {LINKS.map(({ to, label, Icon }) => (
+            <Link
+              key={to}
+              to={to}
+              className={cn(
+                "flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors",
+                pathname.startsWith(to)
+                  ? "bg-white/10 text-brand-gold"
+                  : "text-cream/50 hover:text-cream"
+              )}
+            >
               <Icon className="h-3.5 w-3.5" /> {label}
             </Link>
-          )}
+          ))}
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10">{children}</main>
-    </div>);
-
+    </div>
+  );
 }
 
 export function StudioDenied() {
@@ -105,10 +105,10 @@ export function StudioDenied() {
       </p>
       <Link
         to="/"
-        className="mt-5 inline-flex rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-cream">
-        
+        className="mt-5 inline-flex rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-cream"
+      >
         Retour à l'application
       </Link>
-    </div>);
-
+    </div>
+  );
 }

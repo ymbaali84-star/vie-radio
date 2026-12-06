@@ -16,15 +16,15 @@ export default function FavoriteShowsPanel() {
 
   useEffect(() => {
     let alive = true;
-    Promise.all([base44.entities.Show.list(), base44.entities.Replay.list()]).
-    then(([showRows, replayRows]) => {
-      if (!alive) return;
-      setShows(showRows || []);
-      setReplays(replayRows || []);
-    }).
-    catch(() => {
-      if (alive) setShows([]);
-    });
+    Promise.all([base44.entities.Show.list(), base44.entities.Replay.list()])
+      .then(([showRows, replayRows]) => {
+        if (!alive) return;
+        setShows(showRows || []);
+        setReplays(replayRows || []);
+      })
+      .catch(() => {
+        if (alive) setShows([]);
+      });
     return () => {
       alive = false;
     };
@@ -46,9 +46,9 @@ export default function FavoriteShowsPanel() {
     setPlayingId(replay.id);
   };
 
-  const favourites = (alerts.alerts || []).
-  map((alert) => (shows || []).find((show) => show.id === alert.show_id)).
-  filter(Boolean);
+  const favourites = (alerts.alerts || [])
+    .map((alert) => (shows || []).find((show) => show.id === alert.show_id))
+    .filter(Boolean);
 
   const loading = alerts.loading || shows === null;
 
@@ -59,42 +59,42 @@ export default function FavoriteShowsPanel() {
           <BellRing className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">Mes favoris</h2>
+          <h2 className="font-display text-lg font-semibold">Mes favoris</h2>
           <p className="text-sm text-muted-foreground">
             Vos émissions suivies, leurs replays et leurs alertes.
           </p>
         </div>
       </div>
 
-      {loading ?
-      <div className="mt-4 h-24 animate-pulse rounded-2xl bg-muted" /> :
-      favourites.length === 0 ?
-      <div className="mt-4 rounded-2xl border border-dashed border-border px-4 py-6 text-center">
+      {loading ? (
+        <div className="mt-4 h-24 animate-pulse rounded-2xl bg-muted" />
+      ) : favourites.length === 0 ? (
+        <div className="mt-4 rounded-2xl border border-dashed border-border px-4 py-6 text-center">
           <p className="text-sm text-muted-foreground">
             Aucune émission favorite pour l'instant.
           </p>
           <Link
-          to="/programmes"
-          className="mt-3 inline-flex min-h-11 items-center rounded-full vr-grad px-5 text-sm font-semibold text-brand-ink">
-          
+            to="/programmes"
+            className="mt-3 inline-flex min-h-11 items-center rounded-full vr-grad px-5 text-sm font-semibold text-brand-ink"
+          >
             Choisir dans la grille
           </Link>
-        </div> :
-
-      <ul className="mt-4 space-y-3">
-          {favourites.map((show) =>
-        <FavoriteShowItem
-          key={show.id}
-          show={show}
-          replays={replaysForShow(replays, show)}
-          playingId={playingId}
-          onToggleReplay={toggleReplay}
-          alertBusy={alerts.busyId === show.id}
-          onToggleAlert={() => alerts.toggle(show)} />
-
-        )}
+        </div>
+      ) : (
+        <ul className="mt-4 space-y-3">
+          {favourites.map((show) => (
+            <FavoriteShowItem
+              key={show.id}
+              show={show}
+              replays={replaysForShow(replays, show)}
+              playingId={playingId}
+              onToggleReplay={toggleReplay}
+              alertBusy={alerts.busyId === show.id}
+              onToggleAlert={() => alerts.toggle(show)}
+            />
+          ))}
         </ul>
-      }
-    </section>);
-
+      )}
+    </section>
+  );
 }

@@ -39,7 +39,7 @@ function AdminLayout() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Panneau d'administration
         </p>
-        <h1 className="mt-1 font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif] text-xl">Gestion de My Vie Radio</h1>
+        <h1 className="mt-1 font-display font-semibold text-2xl">Gestion de My Vie Radio</h1>
       </header>
 
       <div className="vr-scrollbar-none flex gap-2 overflow-x-auto pb-1">
@@ -48,7 +48,7 @@ function AdminLayout() {
           key={to}
           to={to}
           className={cn(
-            "shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]",
+            "shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors",
             pathname === to ?
             "border-transparent bg-foreground text-background" :
             "border-border bg-card text-muted-foreground hover:text-foreground"

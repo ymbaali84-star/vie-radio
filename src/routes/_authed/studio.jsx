@@ -94,9 +94,9 @@ function StudioPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Tableau de bord animateur
         </p>
-        <h1 className="mt-1 flex items-center gap-2 font-semibold text-lg [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">
+        <h1 className="mt-1 flex items-center gap-2 font-display font-semibold text-lg">
           Dédicaces reçues
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-forest/15 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-brand-forest [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-forest/15 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-brand-forest">
             <span className="vr-dot h-1.5 w-1.5 rounded-full bg-brand-forest" /> Temps réel
           </span>
         </h1>
@@ -113,7 +113,7 @@ function StudioPage() {
           type="button"
           onClick={() => setTab(key)}
           className={cn(
-            "flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]",
+            "flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors",
             tab === key ?
             "border-transparent bg-foreground text-background" :
             "border-border bg-card text-muted-foreground hover:text-foreground"
