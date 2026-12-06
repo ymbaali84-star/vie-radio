@@ -5,6 +5,7 @@ import { loadAnnonces, loadShows, loadSponsors } from "@/lib/catalog";
 import PullToRefresh from "@/components/PullToRefresh";
 import HomeHeader from "@/components/home/HomeHeader";
 import OnAirSection from "@/components/home/OnAirSection";
+import PubBanner from "@/components/home/PubBanner";
 import SponsorStrip from "@/components/home/SponsorStrip";
 import SocialLinks from "@/components/home/SocialLinks";
 import MusicPlayer from "@/components/music/MusicPlayer";
@@ -75,6 +76,7 @@ function HomePage() {
             loading={shows === null}
             emptyLabel="Aucune émission programmée aujourd'hui."
           />
+          <PubBanner />
         </div>
 
         <div className="flex flex-col gap-4">
