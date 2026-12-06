@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Clock, Mic, Play, Pause } from "lucide-react";
+import { CalendarDays, Clock, List, Mic, Play, Pause } from "lucide-react";
 import { loadReplays, loadShows } from "@/lib/catalog";
 import PullToRefresh from "@/components/PullToRefresh";
 import { Image } from "@/components/ui/image";
@@ -9,6 +9,12 @@ import { DAY_LABELS, showOnAir, showsForDay, todayKey } from "@/lib/schedule";
 import useShowAlerts from "@/hooks/useShowAlerts";
 import ShowAlertButton from "@/components/shows/ShowAlertButton";
 import ShowSearch from "@/components/shows/ShowSearch";
+import WeekCalendar from "@/components/shows/WeekCalendar";
+
+const VIEWS = [
+  { key: "semaine", label: "Semaine", Icon: CalendarDays },
+  { key: "jour", label: "Jour", Icon: List },
+];
 
 export const Route = createFileRoute("/_site/programmes")({
   head: () => ({
@@ -28,6 +34,7 @@ function ProgrammesPage() {
   const [shows, setShows] = useState([]);
   const [replays, setReplays] = useState([]);
   const [day, setDay] = useState(todayKey());
+  const [view, setView] = useState("semaine");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [playingId, setPlayingId] = useState(null);
@@ -51,6 +58,7 @@ function ProgrammesPage() {
 
   const onAir = useMemo(() => showOnAir(shows), [shows]);
   const searching = query.trim().length > 0;
+  const weekView = !searching && view === "semaine";
 
   // Sans recherche : la grille du jour choisi. Avec recherche : toutes les émissions qui correspondent.
   const list = useMemo(() => {
@@ -100,6 +108,27 @@ function ProgrammesPage() {
 
       <ShowSearch shows={shows} value={query} onChange={setQuery} onSelect={pickSuggestion} />
 
+      {!searching &&
+      <div className="flex w-fit gap-1 rounded-full border border-border bg-card p-1">
+          {VIEWS.map(({ key, label, Icon }) =>
+        <button
+          key={key}
+          type="button"
+          onClick={() => setView(key)}
+          aria-pressed={view === key}
+          className={cn(
+            "flex h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold uppercase tracking-[0.1em] transition-colors",
+            view === key ?
+            "bg-foreground text-background" :
+            "text-muted-foreground hover:text-foreground"
+          )}>
+          
+            <Icon className="h-3.5 w-3.5" /> {label}
+          </button>
+        )}
+        </div>
+      }
+
       {onAir && !searching &&
       <div className="rounded-2xl border border-brand-red/25 bg-brand-red/5 px-5 py-4">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-pink">
@@ -112,7 +141,7 @@ function ProgrammesPage() {
         </div>
       }
 
-      {!searching &&
+      {!searching && !weekView &&
       <div className="vr-scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {DAY_LABELS.map(({ key, label }) =>
         <button
@@ -132,7 +161,12 @@ function ProgrammesPage() {
       </div>
       }
 
-      {loading ?
+      {weekView &&
+      (loading ?
+      <div className="h-40 animate-pulse rounded-2xl bg-muted" /> :
+      <WeekCalendar shows={shows} />)}
+
+      {!weekView && (loading ?
       <div className="h-40 animate-pulse rounded-2xl bg-muted" /> :
       list.length === 0 ?
       <p className="rounded-2xl border border-border bg-card px-5 py-6 text-sm text-muted-foreground">
@@ -179,7 +213,7 @@ function ProgrammesPage() {
         </li>
         )}
         </ul>
-      }
+      )}
 
       {replays.length > 0 &&
       <section>
