@@ -20,7 +20,8 @@ function initials(title) {
 export default function ShowCard({ show, index = 0 }) {
   return (
     <Link
-      to="/lecteur"
+      to="/programmes/$showId"
+      params={{ showId: show.id }}
       className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-pink"
     >
       <div className="relative aspect-square overflow-hidden rounded-[20px] bg-muted shadow-[0_18px_32px_-26px_rgba(24,26,48,0.9)] vr-hover">
