@@ -25,7 +25,7 @@ export default function SiteMenu({ open, onOpenChange }) {
       <SheetContent side="right" className="w-[86vw] max-w-sm border-l border-border bg-card">
         <SheetHeader className="text-left">
           <SheetTitle className="text-2xl text-foreground [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">{APP_NAME}</SheetTitle>
-          <p className="text-xs uppercase tracking-[0.2em] text-brand-pink [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif] font-normal">
+          <p className="text-xs uppercase tracking-[0.2em] text-brand-pink font-normal [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">
             {STATION.frequency} · {STATION.slogan}
           </p>
         </SheetHeader>
