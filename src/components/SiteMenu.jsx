@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, Youtube, Music2, ShieldCheck, User, BellRing } from "lucide-react";
+import { Instagram, Facebook, Youtube, Music2, ShieldCheck, User, BellRing, LogIn } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { useAuth } from "@/lib/AuthContext";
@@ -14,7 +14,7 @@ const SOCIALS = [
 
 export default function SiteMenu({ open, onOpenChange }) {
   const { nowPlaying, station } = usePlayer();
-  const { user } = useAuth();
+  const { user, isAuthenticated, isLoadingAuth, navigateToLogin } = useAuth();
   const isAdmin = user?.role === "admin";
   const socials = SOCIALS.map((social) => ({ ...social, href: station?.[social.key] })).filter(
     (social) => social.href
@@ -83,20 +83,36 @@ export default function SiteMenu({ open, onOpenChange }) {
               <ShieldCheck className="h-4 w-4 text-brand-forest" /> Espace studio
             </Link>
           }
-          <Link
-            to="/favoris"
-            onClick={() => onOpenChange(false)}
-            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted">
+          {!isLoadingAuth && !isAuthenticated &&
+          <button
+            type="button"
+            onClick={() => {
+              onOpenChange(false);
+              navigateToLogin();
+            }}
+            className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-foreground/80 hover:bg-muted">
             
-            <BellRing className="h-4 w-4 text-brand-pink" /> Mes favoris
-          </Link>
-          <Link
-            to="/compte"
-            onClick={() => onOpenChange(false)}
-            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted">
-            
-            <User className="h-4 w-4 text-brand-pink" /> Mon compte
-          </Link>
+            <LogIn className="h-4 w-4 text-brand-pink" /> Se connecter
+          </button>
+          }
+          {isAuthenticated &&
+          <>
+            <Link
+              to="/compte"
+              onClick={() => onOpenChange(false)}
+              className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted">
+              
+              <User className="h-4 w-4 text-brand-pink" /> Mon compte
+            </Link>
+            <Link
+              to="/favoris"
+              onClick={() => onOpenChange(false)}
+              className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted">
+              
+              <BellRing className="h-4 w-4 text-brand-pink" /> Mes favoris
+            </Link>
+          </>
+          }
         </div>
       </SheetContent>
     </Sheet>);
