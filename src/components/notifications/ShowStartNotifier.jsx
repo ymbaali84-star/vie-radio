@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { Radio } from "lucide-react";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
+import { loadShows } from "@/lib/catalog";
 import { showOnAir, stationNow, toMinutes, todayKey } from "@/lib/schedule";
 
 const STORAGE_KEY = "vr:last-announced-show";
@@ -70,7 +71,7 @@ export default function ShowStartNotifier() {
 
     const load = () =>
       Promise.all([
-        base44.entities.Show.list(),
+        loadShows(true),
         base44.entities.ShowAlert.list().catch(() => []),
       ])
         .then(([rows, alerts]) => {

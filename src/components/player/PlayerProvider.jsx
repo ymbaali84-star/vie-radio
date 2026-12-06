@@ -9,6 +9,7 @@ import {
 } from "react";
 import { base44 } from "@/api/base44Client";
 import { LOGO_URL, STATION } from "@/lib/brand";
+import { loadShows, loadStationConfig } from "@/lib/catalog";
 import { showOnAir } from "@/lib/schedule";
 
 const PlayerContext = createContext(null);
@@ -82,7 +83,7 @@ export function PlayerProvider({ children }) {
   // Flux, lien de don et réseaux sociaux : réglages gérés depuis l'administration.
   useEffect(() => {
     let alive = true;
-    base44.entities.StationConfig.list()
+    loadStationConfig()
       .then((rows) => {
         if (!alive) return;
         const config = rows?.[0] || {};
@@ -102,7 +103,7 @@ export function PlayerProvider({ children }) {
 
   // Grille des émissions : sert à rattacher chaque écoute à l'émission du moment.
   useEffect(() => {
-    base44.entities.Show.list()
+    loadShows()
       .then((rows) => {
         showsRef.current = rows || [];
       })
@@ -253,7 +254,7 @@ export function PlayerProvider({ children }) {
       setNowPlaying,
       station,
       refreshStation: () => {
-        base44.entities.StationConfig.list().then((rows) => {
+        loadStationConfig(true).then((rows) => {
           const config = rows?.[0] || {};
           setStation(config);
           setStreams({

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Megaphone } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { loadAnnonces, loadShows, loadSponsors } from "@/lib/catalog";
 import PullToRefresh from "@/components/PullToRefresh";
 import HomeHeader from "@/components/home/HomeHeader";
 import OnAirSection from "@/components/home/OnAirSection";
@@ -35,11 +35,11 @@ function HomePage() {
   const [tick, setTick] = useState(0);
 
   const load = useCallback(
-    () =>
+    (force) =>
       Promise.all([
-        base44.entities.Show.list().then((rows) => setShows(rows || [])),
-        base44.entities.SponsorBanner.list().then((rows) => setSponsors(rows || [])),
-        base44.entities.Annonce.filter({ active: true }).then((rows) => setAnnonces(rows || [])),
+        loadShows(force).then((rows) => setShows(rows || [])),
+        loadSponsors(force).then((rows) => setSponsors(rows || [])),
+        loadAnnonces(force).then((rows) => setAnnonces(rows || [])),
       ]),
     []
   );
@@ -62,7 +62,7 @@ function HomePage() {
   const annonce = annonces[0];
 
   return (
-    <PullToRefresh onRefresh={load} className="mx-auto w-full max-w-[520px] lg:max-w-5xl">
+    <PullToRefresh onRefresh={() => load(true)} className="mx-auto w-full max-w-[520px] lg:max-w-5xl">
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-8">
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">

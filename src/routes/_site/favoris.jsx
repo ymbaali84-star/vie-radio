@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { BellRing, CalendarDays, LogIn } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { loadShows } from "@/lib/catalog";
 import FavoriteShowCard from "@/components/shows/FavoriteShowCard";
 import useShowAlerts from "@/hooks/useShowAlerts";
 import { useAuth } from "@/lib/AuthContext";
@@ -28,7 +28,7 @@ function FavorisPage() {
 
   useEffect(() => {
     let alive = true;
-    base44.entities.Show.list()
+    loadShows()
       .then((rows) => {
         if (alive) setShows(rows || []);
       })

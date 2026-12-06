@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { BellRing } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { loadReplays, loadShows } from "@/lib/catalog";
 import FavoriteShowItem from "@/components/account/FavoriteShowItem";
 import useShowAlerts from "@/hooks/useShowAlerts";
 import { replaysForShow } from "@/lib/replays";
@@ -16,7 +16,7 @@ export default function FavoriteShowsPanel() {
 
   useEffect(() => {
     let alive = true;
-    Promise.all([base44.entities.Show.list(), base44.entities.Replay.list()])
+    Promise.all([loadShows(), loadReplays()])
       .then(([showRows, replayRows]) => {
         if (!alive) return;
         setShows(showRows || []);

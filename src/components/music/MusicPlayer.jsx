@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Music2, Pause, Play } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { loadMusiques } from "@/lib/catalog";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
@@ -25,7 +25,7 @@ export default function MusicPlayer() {
   const [duration, setDuration] = useState(0);
 
   useEffect(() => {
-    base44.entities.Musique.filter({ active: true }, { sort: "sort_order", limit: 40 }).
+    loadMusiques().
     then((page) => {
       const items = page?.items || [];
       tracksRef.current = items;

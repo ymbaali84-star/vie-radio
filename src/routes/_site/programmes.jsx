@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Clock, Mic, Play, Pause } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { loadReplays, loadShows } from "@/lib/catalog";
 import PullToRefresh from "@/components/PullToRefresh";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
@@ -35,8 +35,8 @@ function ProgrammesPage() {
   const alerts = useShowAlerts();
 
   const load = useCallback(
-    () =>
-    Promise.all([base44.entities.Show.list(), base44.entities.Replay.list()]).then(
+    (force) =>
+    Promise.all([loadShows(force), loadReplays(force)]).then(
       ([showRows, replayRows]) => {
         setShows(showRows || []);
         setReplays(replayRows || []);
@@ -85,7 +85,7 @@ function ProgrammesPage() {
   };
 
   return (
-    <PullToRefresh onRefresh={load} className="space-y-8">
+    <PullToRefresh onRefresh={() => load(true)} className="space-y-8">
       <header>
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Grille

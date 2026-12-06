@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { STATION } from "@/lib/brand";
-import { base44 } from "@/api/base44Client";
+import { loadShows } from "@/lib/catalog";
 import { showOnAir } from "@/lib/schedule";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import PlayerTopBar from "@/components/player/PlayerTopBar";
@@ -25,7 +25,7 @@ export default function PlayerHero({ wave = "bars" }) {
   const track = useNowPlayingTrack();
 
   useEffect(() => {
-    base44.entities.Show.list()
+    loadShows()
       .then((rows) => {
         const current = showOnAir(rows || []);
         setNowPlaying(
