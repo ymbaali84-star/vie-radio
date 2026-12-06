@@ -35,15 +35,19 @@ function HomePage() {
   const [annonces, setAnnonces] = useState([]);
   const [tick, setTick] = useState(0);
 
-  const load = useCallback(
-    (force) =>
+  // Les programmes s'affichent en premier ; bannières et annonces arrivent juste après,
+  // pour ne pas lancer trois requêtes au même instant sur mobile.
+  const load = useCallback((force) => {
+    const secondary = () =>
       Promise.all([
-        loadShows(force).then((rows) => setShows(rows || [])),
         loadSponsors(force).then((rows) => setSponsors(rows || [])),
         loadAnnonces(force).then((rows) => setAnnonces(rows || [])),
-      ]),
-    []
-  );
+      ]);
+    const primary = loadShows(force).then((rows) => setShows(rows || []));
+    if (force) return Promise.all([primary, secondary()]);
+    setTimeout(secondary, 800);
+    return primary;
+  }, []);
 
   useEffect(() => {
     load();

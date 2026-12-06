@@ -34,16 +34,14 @@ function ProgrammesPage() {
   const [audio, setAudio] = useState(null);
   const alerts = useShowAlerts();
 
-  const load = useCallback(
-    (force) =>
-    Promise.all([loadShows(force), loadReplays(force)]).then(
-      ([showRows, replayRows]) => {
-        setShows(showRows || []);
-        setReplays(replayRows || []);
-      }
-    ),
-    []
-  );
+  // La grille d'abord, les replays juste après : les deux requêtes ne partent pas ensemble.
+  const load = useCallback((force) => {
+    const showsPromise = loadShows(force).then((rows) => setShows(rows || []));
+    const replaysPromise = () => loadReplays(force).then((rows) => setReplays(rows || []));
+    if (force) return Promise.all([showsPromise, replaysPromise()]);
+    setTimeout(replaysPromise, 800);
+    return showsPromise;
+  }, []);
 
   useEffect(() => {
     load().finally(() => setLoading(false));
