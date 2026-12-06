@@ -5,15 +5,18 @@ const PUB_BANNER_URL =
 
 /**
  * Bannière publicitaire affichée juste après les programmes de la page d'accueil.
- * Purement visuelle : aucun clic, aucun lien.
+ * Une bannière sponsor active de l'administration prend sa place ; sans bannière,
+ * le visuel fixe de la station reste affiché. Purement visuel : aucun clic.
  */
-export default function PubBanner() {
+export default function PubBanner({ banner }) {
+  const src = banner?.image_url || PUB_BANNER_URL;
+
   return (
     <div className="overflow-hidden rounded-[22px] ring-1 ring-border vr-rise vr-hover">
       <Image
-        src={PUB_BANNER_URL}
+        src={src}
         fittingType="fill"
-        alt="Publicité — VIE RADIO"
+        alt={banner?.title ? `Publicité — ${banner.title}` : "Publicité — VIE RADIO"}
         className="block h-auto w-full"
       />
     </div>

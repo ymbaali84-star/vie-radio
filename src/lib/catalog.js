@@ -84,6 +84,13 @@ export const loadStationConfig = (force) =>
 export const loadSponsors = (force) =>
   cached("sponsors", () => base44.entities.SponsorBanner.list(), force);
 
+/**
+ * Relit les bannières en ignorant le cache : une bannière ajoutée dans
+ * l'administration doit remplacer celle de l'accueil tout de suite.
+ */
+export const refreshSponsors = () =>
+  fetchAndStore("sponsors", () => base44.entities.SponsorBanner.list());
+
 export const loadAnnonces = (force) =>
   cached("annonces", () => base44.entities.Annonce.filter({ active: true }), force);
 

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Megaphone } from "lucide-react";
-import { loadAnnonces, loadShows, loadSponsors } from "@/lib/catalog";
+import { loadAnnonces, loadShows, refreshSponsors } from "@/lib/catalog";
 import PullToRefresh from "@/components/PullToRefresh";
 import HomeHeader from "@/components/home/HomeHeader";
 import OnAirSection from "@/components/home/OnAirSection";
@@ -40,7 +40,7 @@ function HomePage() {
   const load = useCallback((force) => {
     const secondary = () =>
       Promise.all([
-        loadSponsors(force).then((rows) => setSponsors(rows || [])),
+        refreshSponsors().then((rows) => setSponsors(rows || [])),
         loadAnnonces(force).then((rows) => setAnnonces(rows || [])),
       ]);
     const primary = loadShows(force).then((rows) => setShows(rows || []));
@@ -80,7 +80,7 @@ function HomePage() {
             loading={shows === null}
             emptyLabel="Aucune émission programmée aujourd'hui."
           />
-          <PubBanner />
+          <PubBanner banner={banner} />
         </div>
 
         <div className="flex flex-col gap-4">
