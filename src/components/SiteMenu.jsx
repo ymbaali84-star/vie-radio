@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, Youtube, Music2, ShieldCheck, LogIn, User, BellRing } from "lucide-react";
+import { Instagram, Facebook, Youtube, Music2, ShieldCheck, User, BellRing } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { APP_NAME, NAV_ITEMS, STATION } from "@/lib/brand";
@@ -91,13 +91,6 @@ export default function SiteMenu({ open, onOpenChange }) {
             className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
           >
             <User className="h-4 w-4 text-brand-pink" /> Mon compte
-          </Link>
-          <Link
-            to="/login"
-            onClick={() => onOpenChange(false)}
-            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
-          >
-            <LogIn className="h-4 w-4 text-muted-foreground" /> Connexion équipe
           </Link>
         </div>
       </SheetContent>
