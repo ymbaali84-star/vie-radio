@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Clock, Mic, Play, Pause } from "lucide-react";
 import { base44 } from "@/api/base44Client";
@@ -147,17 +147,20 @@ function ProgrammesPage() {
           {list.map((show) =>
         <li
           key={show.id}
-          className="flex gap-4 rounded-2xl border border-border bg-card p-4 vr-hover">
-          
+          className="rounded-2xl border border-border bg-card p-4 vr-hover">
+          <div className="flex gap-4">
+            <Link
+              to="/programmes/$showId"
+              params={{ showId: show.id }}
+              className="flex min-w-0 flex-1 gap-4">
               {show.image_url ?
-          <span className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-muted">
+              <span className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-muted">
                   <Image src={show.image_url} alt={show.title} className="h-20 w-20" fittingType="fill" />
                 </span> :
-
-          <span className="grid h-20 w-20 shrink-0 place-items-center rounded-xl bg-muted">
+              <span className="grid h-20 w-20 shrink-0 place-items-center rounded-xl bg-muted">
                   <Mic className="h-6 w-6 text-brand-forest" />
                 </span>
-          }
+              }
               <div className="min-w-0 flex-1">
                 <p className="text-lg font-semibold leading-snug [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">{show.title}</p>
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -165,16 +168,17 @@ function ProgrammesPage() {
                 </p>
                 {show.host && <p className="mt-1 truncate text-sm text-foreground/70">{show.host}</p>}
                 {show.description &&
-            <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{show.description}</p>
-            }
+                <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{show.description}</p>
+                }
               </div>
-              <ShowAlertButton
-            label={show.title}
-            active={alerts.isFollowing(show.id)}
-            busy={alerts.busyId === show.id}
-            onClick={() => alerts.toggle(show)} />
-          
-            </li>
+            </Link>
+            <ShowAlertButton
+              label={show.title}
+              active={alerts.isFollowing(show.id)}
+              busy={alerts.busyId === show.id}
+              onClick={() => alerts.toggle(show)} />
+          </div>
+        </li>
         )}
         </ul>
       }

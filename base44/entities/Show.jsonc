@@ -14,6 +14,11 @@
       "type": "string",
       "title": "Description"
     },
+    "details": {
+      "type": "string",
+      "title": "D\u00e9tails de l'\u00e9mission",
+      "description": "Texte long affich\u00e9 sur la fiche de l'\u00e9mission. S\u00e9parez les paragraphes par une ligne vide."
+    },
     "days": {
       "type": "array",
       "title": "Jours de diffusion",
