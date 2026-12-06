@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Instagram, Facebook, Youtube, Music2, ShieldCheck, User, BellRing } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { usePlayer } from "@/components/player/PlayerProvider";
+import { useAuth } from "@/lib/AuthContext";
 import { APP_NAME, NAV_ITEMS, STATION } from "@/lib/brand";
 
 const SOCIALS = [
@@ -13,6 +14,8 @@ const SOCIALS = [
 
 export default function SiteMenu({ open, onOpenChange }) {
   const { nowPlaying, station } = usePlayer();
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
   const socials = SOCIALS.map((social) => ({ ...social, href: station?.[social.key] })).filter(
     (social) => social.href
   );
@@ -71,13 +74,15 @@ export default function SiteMenu({ open, onOpenChange }) {
         )}
 
         <div className="mt-8 space-y-1 border-t border-border pt-4 text-sm">
-          <Link
-            to="/studio"
-            onClick={() => onOpenChange(false)}
-            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
-          >
-            <ShieldCheck className="h-4 w-4 text-brand-forest" /> Espace studio
-          </Link>
+          {isAdmin && (
+            <Link
+              to="/studio"
+              onClick={() => onOpenChange(false)}
+              className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
+            >
+              <ShieldCheck className="h-4 w-4 text-brand-forest" /> Espace studio
+            </Link>
+          )}
           <Link
             to="/favoris"
             onClick={() => onOpenChange(false)}
