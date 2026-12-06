@@ -66,7 +66,7 @@ export default function SiteMenu({ open, onOpenChange }) {
               aria-label={label}
               className="grid min-h-11 aspect-square place-items-center rounded-xl bg-muted text-foreground/60 transition-colors hover:bg-brand-gold/15 hover:text-brand-pink">
               
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-[15px] w-[15px]" />
                 </a>
             )}
             </div>
