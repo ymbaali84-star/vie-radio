@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, Youtube, Music2, ShieldCheck, LogIn, Heart, User, BellRing } from "lucide-react";
+import { Instagram, Facebook, Youtube, Music2, ShieldCheck, LogIn, User, BellRing } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { APP_NAME, NAV_ITEMS, STATION } from "@/lib/brand";
@@ -71,13 +71,6 @@ export default function SiteMenu({ open, onOpenChange }) {
         )}
 
         <div className="mt-8 space-y-1 border-t border-border pt-4 text-sm">
-          <Link
-            to="/soutenir"
-            onClick={() => onOpenChange(false)}
-            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted"
-          >
-            <Heart className="h-4 w-4 text-brand-pink" /> Soutenir la radio
-          </Link>
           <Link
             to="/studio"
             onClick={() => onOpenChange(false)}
