@@ -5,7 +5,7 @@ import { stationNow, toMinutes } from "@/lib/schedule";
 // Une émission est annoncée si elle a démarré dans cette fenêtre (le workflow
 // tourne toutes les 5 minutes ; la fenêtre laisse une marge pour les retards).
 const WINDOW_MINUTES = 6;
-const APP_URL = "https://vie-radio.base44.app";
+const APP_URL = "https://my-vie-radio.base44.app";
 
 /**
  * Envoie la notification push aux auditeurs qui suivent une émission

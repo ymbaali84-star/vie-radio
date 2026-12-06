@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { StudioDenied } from "@/components/studio/StudioShell";
 import DedicationCard from "@/components/studio/DedicationCard";
 import DedicationFilters from "@/components/studio/DedicationFilters";
+import StudioAlertComposer from "@/components/studio/StudioAlertComposer";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authed/studio")({
@@ -105,6 +106,8 @@ function StudioPage() {
           arrivent en temps réel.
         </p>
       </header>
+
+      <StudioAlertComposer />
 
       <div className="vr-scrollbar-none flex gap-2 overflow-x-auto pb-1">
         {TABS.map(({ key, label }) =>
