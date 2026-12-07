@@ -10,15 +10,15 @@ export const Route = createFileRoute("/_site/favoris")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Mes émissions favorites — VIE RADIO 97.1 FM" },
-      {
-        name: "description",
-        content:
-          "Retrouvez vos émissions favorites de VIE RADIO et recevez une alerte dès qu'elles passent à l'antenne.",
-      },
-    ],
+    { title: "Mes émissions favorites — VIE RADIO 97.1 FM" },
+    {
+      name: "description",
+      content:
+      "Retrouvez vos émissions favorites de VIE RADIO et recevez une alerte dès qu'elles passent à l'antenne."
+    }]
+
   }),
-  component: FavorisPage,
+  component: FavorisPage
 });
 
 function FavorisPage() {
@@ -28,21 +28,21 @@ function FavorisPage() {
 
   useEffect(() => {
     let alive = true;
-    loadShows()
-      .then((rows) => {
-        if (alive) setShows(rows || []);
-      })
-      .catch(() => {
-        if (alive) setShows([]);
-      });
+    loadShows().
+    then((rows) => {
+      if (alive) setShows(rows || []);
+    }).
+    catch(() => {
+      if (alive) setShows([]);
+    });
     return () => {
       alive = false;
     };
   }, []);
 
-  const favourites = (alerts.alerts || [])
-    .map((alert) => (shows || []).find((show) => show.id === alert.show_id))
-    .filter(Boolean);
+  const favourites = (alerts.alerts || []).
+  map((alert) => (shows || []).find((show) => show.id === alert.show_id)).
+  filter(Boolean);
 
   const loading = isLoadingAuth || alerts.loading || shows === null;
 
@@ -52,17 +52,17 @@ function FavorisPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Mes alertes
         </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold">Mes favoris</h1>
+        <h1 className="mt-1 font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif] text-2xl">Mes favoris</h1>
         <p className="mt-2 max-w-lg text-sm text-muted-foreground">
           Vos émissions préférées, avec leur prochain passage. Vous êtes prévenu dès que l'une
           d'elles prend l'antenne.
         </p>
       </header>
 
-      {isLoadingAuth ? (
-        <div className="h-40 animate-pulse rounded-2xl bg-muted" />
-      ) : !isAuthenticated ? (
-        <div className="rounded-2xl border border-border bg-card p-6 text-center">
+      {isLoadingAuth ?
+      <div className="h-40 animate-pulse rounded-2xl bg-muted" /> :
+      !isAuthenticated ?
+      <div className="rounded-2xl border border-border bg-card p-6 text-center">
           <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand-red/15 text-brand-pink">
             <BellRing className="h-5 w-5" />
           </span>
@@ -72,43 +72,43 @@ function FavorisPage() {
             appareils.
           </p>
           <button
-            type="button"
-            onClick={() => navigateToLogin()}
-            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full vr-grad px-5 text-sm font-semibold text-brand-ink"
-          >
+          type="button"
+          onClick={() => navigateToLogin()}
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full vr-grad px-5 text-sm font-semibold text-brand-ink">
+          
             <LogIn className="h-4 w-4" /> Se connecter
           </button>
-        </div>
-      ) : loading ? (
-        <div className="h-40 animate-pulse rounded-2xl bg-muted" />
-      ) : favourites.length === 0 ? (
-        <div className="rounded-2xl border border-border bg-card p-6 text-center">
+        </div> :
+      loading ?
+      <div className="h-40 animate-pulse rounded-2xl bg-muted" /> :
+      favourites.length === 0 ?
+      <div className="rounded-2xl border border-border bg-card p-6 text-center">
           <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand-red/15 text-brand-pink">
             <CalendarDays className="h-5 w-5" />
           </span>
-          <p className="mt-3 font-display text-lg font-semibold">Aucune émission favorite</p>
+          <p className="mt-3 text-lg font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">Aucune émission favorite</p>
           <p className="mx-auto mt-1 max-w-xs text-sm text-muted-foreground">
             Touchez la cloche d'une émission dans la grille pour l'ajouter à vos favoris.
           </p>
           <Link
-            to="/programmes"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full vr-grad px-5 text-sm font-semibold text-brand-ink"
-          >
+          to="/programmes"
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full vr-grad px-5 text-sm font-semibold text-brand-ink">
+          
             Voir la grille des programmes
           </Link>
-        </div>
-      ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {favourites.map((show) => (
-            <FavoriteShowCard
-              key={show.id}
-              show={show}
-              busy={alerts.busyId === show.id}
-              onRemove={() => alerts.toggle(show)}
-            />
-          ))}
+        </div> :
+
+      <ul className="grid gap-3 sm:grid-cols-2">
+          {favourites.map((show) =>
+        <FavoriteShowCard
+          key={show.id}
+          show={show}
+          busy={alerts.busyId === show.id}
+          onRemove={() => alerts.toggle(show)} />
+
+        )}
         </ul>
-      )}
-    </div>
-  );
+      }
+    </div>);
+
 }
