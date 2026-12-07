@@ -14,8 +14,8 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+  AlertDialogTitle } from
+"@/components/ui/alert-dialog";
 
 export default function AccountPanel() {
   const { user } = useAuth();
@@ -51,7 +51,7 @@ export default function AccountPanel() {
             <UserRound className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="truncate font-display text-lg font-semibold">
+            <p className="truncate text-lg font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">
               {user?.full_name || "Auditeur VIE RADIO"}
             </p>
             <p className="truncate text-sm text-muted-foreground">{user?.email || "—"}</p>
@@ -67,7 +67,7 @@ export default function AccountPanel() {
             <AlertTriangle className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <h2 className="font-display text-lg font-semibold">Supprimer mon compte</h2>
+            <h2 className="text-lg font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">Supprimer mon compte</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Votre accès à l'espace studio et à vos dédicaces sera fermé immédiatement. Cette
               action est définitive et ne peut pas être annulée.
@@ -75,17 +75,17 @@ export default function AccountPanel() {
           </div>
         </div>
 
-        {error && (
-          <p className="mt-4 rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">
+        {error &&
+        <p className="mt-4 rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">
             {error}
           </p>
-        )}
+        }
 
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-destructive/40 bg-card px-5 py-2.5 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/10"
-        >
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-destructive/40 bg-card px-5 py-2.5 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/10">
+          
           <Trash2 className="h-4 w-4" /> Supprimer mon compte
         </button>
       </section>
@@ -113,14 +113,14 @@ export default function AccountPanel() {
                 event.preventDefault();
                 confirmDelete();
               }}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+              
               {deleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Oui, supprimer
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
-  );
+    </div>);
+
 }
