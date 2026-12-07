@@ -95,7 +95,7 @@ function StudioPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
           Tableau de bord animateur
         </p>
-        <h1 className="mt-1 flex items-center gap-2 font-display font-semibold text-lg">
+        <h1 className="mt-1 flex items-center gap-2 font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif] text-[17px]">
           Dédicaces reçues
           <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-forest/15 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-brand-forest">
             <span className="vr-dot h-1.5 w-1.5 rounded-full bg-brand-forest" /> Temps réel
