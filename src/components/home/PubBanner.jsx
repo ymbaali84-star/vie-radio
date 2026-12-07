@@ -1,7 +1,7 @@
 import { Image } from "@/components/ui/image";
 
 const PUB_BANNER_URL =
-  "https://base44.app/api/apps/6b08b142ae9a2111d6c30b2a/files/mp/public/6b08b142ae9a2111d6c30b2a/e2a7f39d8ed4659490dc230e383e5a13_pub-banner.gif";
+  "https://base44.app/api/apps/6b08b142ae9a2111d6c30b2a/files/mp/public/6b08b142ae9a2111d6c30b2a/c790bf06f02b1e1a6f5345cb08c4e65b_pub-vie-radio.gif";
 
 /**
  * Bannière publicitaire affichée juste après les programmes de la page d'accueil.
