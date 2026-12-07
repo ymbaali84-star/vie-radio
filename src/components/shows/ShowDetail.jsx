@@ -68,7 +68,7 @@ export default function ShowDetail({ showId }) {
       <header className="space-y-4">
         {show.image_url ? (
           <span className="block overflow-hidden rounded-2xl bg-muted ring-1 ring-border">
-            <Image src={show.image_url} alt={show.title} className="h-52 w-full" fittingType="fill" />
+            <Image src={show.image_url} alt={show.title} className="block h-auto w-full" fittingType="fit" />
           </span>
         ) : (
           <span className="grid h-32 w-full place-items-center rounded-2xl bg-muted">
