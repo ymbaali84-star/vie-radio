@@ -1,0 +1,41 @@
+{
+  "name": "Alerte nouvelle d\u00e9dicace audio",
+  "description": "D\u00e8s qu'un auditeur enregistre une d\u00e9dicace vocale, pr\u00e9vient le studio par notification push sur le t\u00e9l\u00e9phone des animateurs.",
+  "trigger": {
+    "condition": "${ .trigger.data.kind == \"vocale\" }",
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "Dedication",
+      "events": [
+        "create"
+      ]
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "alertes_dedicaces",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "notifier_studio": {
+          "call": "invoke_server_route",
+          "with": {
+            "path": "/api/push/new-dedication",
+            "method": "POST",
+            "body": {
+              "dedication_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Notifier le studio",
+            "description": "Push aux animateurs"
+          }
+        }
+      }
+    ]
+  }
+}
