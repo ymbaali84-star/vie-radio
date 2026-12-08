@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Play, Pause, Loader2, Check, Radio, X, MessageSquare, Mic } from "lucide-react";
+import { Play, Pause, Loader2, Check, Radio, X, MessageSquare, Mic, Download } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +21,7 @@ export default function DedicationCard({ dedication, onModerate }) {
   const [loading, setLoading] = useState(false);
   const [audio, setAudio] = useState(null);
   const [playing, setPlaying] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState("");
 
   const toggleAudio = async () => {
@@ -49,6 +50,44 @@ export default function DedicationCard({ dedication, onModerate }) {
       setError("Lecture impossible pour le moment.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Téléchargement du fichier d'origine, tel qu'enregistré par l'auditeur (aucune conversion).
+  const downloadAudio = async () => {
+    setError("");
+    setDownloading(true);
+    try {
+      const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({
+        file_uri: dedication.audio_file_uri,
+        expires_in: 300,
+      });
+      const response = await fetch(signed_url);
+      if (!response.ok) throw new Error("download");
+      const blob = await response.blob();
+      const extension = (dedication.audio_file_uri.split(".").pop() || "webm").toLowerCase();
+      const who =
+        (dedication.author_name || "dedicace")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-zA-Z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .toLowerCase() || "dedicace";
+      const stamp = new Date(dedication.created_date || Date.now()).toISOString().slice(0, 10);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `dedicace-${who}-${stamp}.${extension}`;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch {
+      setError("Téléchargement impossible pour le moment.");
+    } finally {
+      setDownloading(false);
     }
   };
 
@@ -89,22 +128,39 @@ export default function DedicationCard({ dedication, onModerate }) {
       )}
 
       {isVoice && dedication.audio_file_uri && (
-        <button
-          type="button"
-          onClick={toggleAudio}
-          className="mt-3 flex w-full items-center gap-3 rounded-xl border border-border bg-muted/50 px-3 py-2.5 text-left text-sm font-medium"
-        >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink text-cream">
-            {loading ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : playing ? (
-              <Pause className="h-3.5 w-3.5" fill="currentColor" />
+        <div className="mt-3 flex items-stretch gap-2">
+          <button
+            type="button"
+            onClick={toggleAudio}
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-xl border border-border bg-muted/50 px-3 py-2.5 text-left text-sm font-medium"
+          >
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink text-cream">
+              {loading ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : playing ? (
+                <Pause className="h-3.5 w-3.5" fill="currentColor" />
+              ) : (
+                <Play className="ml-0.5 h-3.5 w-3.5" fill="currentColor" />
+              )}
+            </span>
+            <span className="truncate">
+              Note vocale{dedication.audio_duration ? ` · ${dedication.audio_duration}s` : ""}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={downloadAudio}
+            disabled={downloading}
+            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-border bg-muted/50 px-3 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60"
+          >
+            {downloading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <Play className="ml-0.5 h-3.5 w-3.5" fill="currentColor" />
+              <Download className="h-4 w-4" />
             )}
-          </span>
-          Note vocale{dedication.audio_duration ? ` · ${dedication.audio_duration}s` : ""}
-        </button>
+            Télécharger
+          </button>
+        </div>
       )}
       {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
 
