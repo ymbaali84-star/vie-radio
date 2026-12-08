@@ -4,11 +4,7 @@ import { toast } from "sonner";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { STATION } from "@/lib/brand";
 
-const ROW =
-  "flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-left transition-colors hover:bg-muted active:bg-muted";
-const BADGE = "grid h-11 w-11 shrink-0 place-items-center rounded-full bg-muted text-foreground";
-
-/** Feuille d'options de partage du direct (WhatsApp, Facebook, X, Telegram, e-mail, lien). */
+/** Feuille de partage du direct (WhatsApp, Facebook, X, Telegram, e-mail, lien). */
 export default function ShareSheet({ open, onOpenChange }) {
   const [url, setUrl] = useState("");
   const [canNative, setCanNative] = useState(false);
@@ -75,55 +71,55 @@ export default function ShareSheet({ open, onOpenChange }) {
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange} shouldScaleBackground={false}>
-      <DrawerContent className="border-border bg-card px-3 pb-[calc(env(safe-area-inset-bottom)+24px)]">
-        <DrawerTitle className="px-2 pt-3 text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-          Partager le direct
-        </DrawerTitle>
+      <DrawerContent className="vr-share [&>div:first-child]:hidden">
+        <div className="vr-share-body">
+          <div className="vr-share-handle" />
 
-        <div className="mt-4 space-y-1">
-          {networks.map(({ label, icon: Icon, href }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer noopener"
-              onClick={close}
-              className={ROW}
-            >
-              <span className={BADGE}>
-                <Icon className="h-5 w-5" />
-              </span>
-              <span className="text-[15px] font-semibold">{label}</span>
-            </a>
-          ))}
+          <DrawerTitle className="vr-share-title">
+            Partager le direct
+            <span className="vr-share-arc" aria-hidden="true" />
+          </DrawerTitle>
 
-          {canNative && (
-            <button type="button" onClick={nativeShare} className={ROW}>
-              <span className={BADGE}>
-                <Share2 className="h-5 w-5" />
+          <div className="vr-share-list">
+            {networks.map(({ label, icon: Icon, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer noopener"
+                onClick={close}
+                className="vr-share-row"
+              >
+                <span className="vr-share-badge">
+                  <Icon />
+                </span>
+                <span>{label}</span>
+              </a>
+            ))}
+
+            {canNative && (
+              <button type="button" onClick={nativeShare} className="vr-share-row vr-share-native">
+                <span className="vr-share-badge">
+                  <Share2 />
+                </span>
+                <span>Plus d'options</span>
+              </button>
+            )}
+          </div>
+
+          <div className="vr-share-copy">
+            <button type="button" onClick={copyLink} className="vr-share-row">
+              <span className="vr-share-badge">
+                <Copy />
               </span>
-              <span className="text-sm font-medium">Plus d'options</span>
+              <span>Copier le lien</span>
             </button>
-          )}
+          </div>
 
-          <button type="button" onClick={copyLink} className={ROW}>
-            <span className={BADGE}>
-              <Copy className="h-5 w-5" />
-            </span>
-            <span className="flex-1">
-              <span className="block text-[15px] font-semibold">Copier le lien</span>
-              <span className="mt-0.5 block truncate text-xs text-muted-foreground">{url}</span>
-            </span>
+          <button type="button" onClick={close} className="vr-share-cancel">
+            Annuler
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={close}
-          className="mt-4 h-11 w-full rounded-2xl bg-muted text-sm font-semibold text-foreground"
-        >
-          Annuler
-        </button>
       </DrawerContent>
     </Drawer>
   );
