@@ -3,6 +3,8 @@ import { Headphones, Heart, Loader2, TrendingUp, Trophy } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import DailyListensChart from "@/components/admin/DailyListensChart";
 import ShowRanking from "@/components/admin/ShowRanking";
+import LiveAudienceCard from "@/components/admin/LiveAudienceCard";
+import GoogleAnalyticsCard from "@/components/admin/GoogleAnalyticsCard";
 
 const DAY = 86400000;
 
@@ -92,6 +94,8 @@ export default function AnalyticsDashboard() {
 
   return (
     <div className="space-y-5">
+      <LiveAudienceCard />
+
       <div className="grid grid-cols-2 gap-3">
         {kpis.map(({ label, value, Icon }) => (
           <div key={label} className="rounded-2xl border border-border bg-card p-4">
@@ -114,6 +118,8 @@ export default function AnalyticsDashboard() {
         </div>
       </section>
 
+      <GoogleAnalyticsCard />
+
       <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
         <h2 className="font-display text-lg font-semibold">Émissions les plus écoutées</h2>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -125,8 +131,10 @@ export default function AnalyticsDashboard() {
       </section>
 
       <p className="rounded-2xl border border-dashed border-border px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-        Le nombre d'auditeurs connectés au flux lui-même n'est pas publié par le fournisseur du flux
-        (RadioKing) : ce tableau mesure l'écoute démarrée depuis l'application VIE RADIO.
+        Les auditeurs en direct sont une estimation : chaque lecteur envoie un signe de vie toutes
+        les 30 secondes et seuls ceux des 90 dernières secondes sont comptés. Une écoute enregistrée
+        est un démarrage, pas un auditeur unique. Le fournisseur du flux (RadioKing) ne publie pas le
+        nombre de connexions au flux lui-même.
       </p>
     </div>
   );

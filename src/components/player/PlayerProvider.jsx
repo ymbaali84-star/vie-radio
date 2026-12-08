@@ -11,9 +11,12 @@ import { base44 } from "@/api/base44Client";
 import { LOGO_URL, STATION } from "@/lib/brand";
 import { loadShows, loadStationConfig } from "@/lib/catalog";
 import { showOnAir } from "@/lib/schedule";
+import { pingListening, stopListening } from "@/lib/analytics-fns";
 
 const PlayerContext = createContext(null);
 const MAX_RETRY_DELAY = 10000;
+const SESSION_KEY = "vr:listen-session";
+const PRESENCE_MS = 30000;
 
 /**
  * Live audio engine: play/pause, quality selection, automatic reconnection,
@@ -180,6 +183,36 @@ export function PlayerProvider({ children }) {
       show_title: live?.title || "Hors émission",
     }).catch(() => {});
   }, []);
+
+  // Présence d'écoute : un signe de vie toutes les 30 s pendant la lecture, retiré à l'arrêt.
+  // C'est ce qui permet d'estimer les auditeurs réellement à l'écoute (et non les démarrages).
+  useEffect(() => {
+    if (!playing) return undefined;
+
+    let session = "";
+    try {
+      session = window.sessionStorage.getItem(SESSION_KEY) || "";
+      if (!session) {
+        session = `vr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+        window.sessionStorage.setItem(SESSION_KEY, session);
+      }
+    } catch {
+      session = `vr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    }
+
+    const beat = () => {
+      const live = showOnAir(showsRef.current);
+      pingListening({ data: { session_id: session, show_title: live?.title || "" } }).catch(() => {});
+    };
+
+    beat();
+    const id = window.setInterval(beat, PRESENCE_MS);
+
+    return () => {
+      window.clearInterval(id);
+      stopListening({ data: { session_id: session } }).catch(() => {});
+    };
+  }, [playing]);
 
   const start = useCallback(() => {
     wantedRef.current = true;

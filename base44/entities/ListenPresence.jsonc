@@ -1,0 +1,45 @@
+{
+  "name": "ListenPresence",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "title": "Session d'\u00e9coute"
+    },
+    "last_seen": {
+      "type": "string",
+      "title": "Dernier signe de vie",
+      "format": "date-time"
+    },
+    "show_title": {
+      "type": "string",
+      "title": "\u00c9mission en cours"
+    }
+  },
+  "required": [
+    "session_id",
+    "last_seen"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
