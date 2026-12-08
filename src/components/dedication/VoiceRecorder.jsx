@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Mic, Square, RotateCcw, Play, Pause, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const MIN_SECONDS = 15;
-const MAX_SECONDS = 30;
+const MIN_SECONDS = 5;
+const MAX_SECONDS = 60;
 
 export default function VoiceRecorder({ onChange, disabled }) {
   const [state, setState] = useState("idle");

@@ -36,8 +36,8 @@ export default function DedicationForm() {
       setError("Enregistrez votre note vocale avant d'envoyer.");
       return;
     }
-    if (kind === "vocale" && voice.duration < 15) {
-      setError("Votre note vocale doit durer au moins 15 secondes.");
+    if (kind === "vocale" && voice.duration < 5) {
+      setError("Votre note vocale doit durer au moins 5 secondes.");
       return;
     }
 
