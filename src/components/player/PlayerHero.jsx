@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { STATION } from "@/lib/brand";
 import { loadShows } from "@/lib/catalog";
@@ -11,6 +10,7 @@ import PlayerMeta from "@/components/player/PlayerMeta";
 import PlayerWave from "@/components/player/PlayerWave";
 import HeadphoneWave from "@/components/home/HeadphoneWave";
 import PlayerControls from "@/components/player/PlayerControls";
+import ShareSheet from "@/components/share/ShareSheet";
 import useNowPlayingTrack from "@/hooks/useNowPlayingTrack";
 
 function formatElapsed(total) {
@@ -22,6 +22,7 @@ function formatElapsed(total) {
 export default function PlayerHero({ wave = "bars" }) {
   const { playing, buffering, error, toggle, start, nowPlaying, setNowPlaying, configured } = usePlayer();
   const [elapsed, setElapsed] = useState(0);
+  const [shareOpen, setShareOpen] = useState(false);
   const track = useNowPlayingTrack();
 
   useEffect(() => {
@@ -51,23 +52,6 @@ export default function PlayerHero({ wave = "bars" }) {
         ? "Connexion au direct…"
         : null;
 
-  const share = async () => {
-    const url = window.location.href;
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: `${STATION.name} ${STATION.frequency}`,
-          text: "Écoutez VIE RADIO en direct",
-          url,
-        });
-      } else {
-        await navigator.clipboard.writeText(url);
-        toast.success("Lien copié");
-      }
-    } catch {
-      /* partage annulé */
-    }
-  };
 
   return (
     <div className="flex flex-col">
@@ -88,8 +72,10 @@ export default function PlayerHero({ wave = "bars" }) {
         buffering={buffering}
         onToggle={toggle}
         onRestart={() => start()}
-        onShare={share}
+        onShare={() => setShareOpen(true)}
       />
+
+      <ShareSheet open={shareOpen} onOpenChange={setShareOpen} />
 
       {status && (
         <p
