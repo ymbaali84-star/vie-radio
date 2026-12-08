@@ -102,7 +102,7 @@ export default function AnalyticsDashboard() {
             <span className="grid h-9 w-9 place-items-center rounded-full bg-muted text-brand-pink">
               <Icon className="h-4 w-4" />
             </span>
-            <p className="mt-3 truncate font-display text-xl font-semibold">{value}</p>
+            <p className="mt-3 truncate font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif] text-lg">{value}</p>
             <p className="text-xs text-muted-foreground">{label}</p>
           </div>
         )}
@@ -121,7 +121,7 @@ export default function AnalyticsDashboard() {
       <GoogleAnalyticsCard />
 
       <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
-        <h2 className="text-lg font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">Émissions les plus écoutées</h2>
+        <h2 className="font-semibold [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif] text-base">Émissions les plus écoutées</h2>
         <p className="mt-1 text-xs text-muted-foreground">
           Classement par nombre d'écoutes, toutes périodes confondues ({data.total} au total).
         </p>
