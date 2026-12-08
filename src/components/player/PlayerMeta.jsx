@@ -1,4 +1,5 @@
 import { STATION } from "@/lib/brand";
+import PlayerTrackDetails from "@/components/player/PlayerTrackDetails";
 
 export default function PlayerMeta({ title, track }) {
   const songTitle = track?.title || "";
@@ -19,6 +20,8 @@ export default function PlayerMeta({ title, track }) {
       {hasSong && artist &&
       <p className="mt-1 text-[15px] font-semibold leading-snug text-brand-pink [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">{artist}</p>
       }
+
+      {hasSong && <PlayerTrackDetails track={track} />}
 
     </div>);
 
