@@ -17,7 +17,7 @@ export const Route = createFileRoute("/api/saspay/webhook")({
   server: {
     handlers: {
       POST: async ({ request, context }) => {
-        const secret = secrets.get("SASPAY_WEBHOOK_SECRET");
+        const secret = secrets.get("webhook");
         if (!secret) return Response.json({ error: "webhook_secret_missing" }, { status: 503 });
 
         const rawBody = await request.text();

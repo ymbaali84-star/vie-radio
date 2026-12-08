@@ -8,7 +8,8 @@ import { Image } from "@/components/ui/image";
 import { createDonationCheckout } from "@/lib/donation-fns";
 import { MAX_AMOUNT, MIN_AMOUNT, formatXof } from "@/lib/donation";
 
-const EMPTY = { amount: "", name: "", message: "" };
+const EMPTY = { amount: "", name: "", email: "", message: "" };
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const PAYMENT_METHODS_IMAGE =
   "https://base44.app/api/apps/6b08b142ae9a2111d6c30b2a/files/mp/public/6b08b142ae9a2111d6c30b2a/078edcf5d7de1420baf09f2f10c086ab_moyens-paiement.png";
@@ -37,12 +38,17 @@ export default function DonationForm() {
       setError("Indiquez votre nom.");
       return;
     }
+    if (!EMAIL_PATTERN.test(form.email.trim())) {
+      setError("Indiquez une adresse e-mail valide pour le reçu de paiement.");
+      return;
+    }
     setSubmitting(true);
     try {
       const result = await startCheckout({
         data: {
           amount,
           name: form.name.trim(),
+          email: form.email.trim(),
           message: form.message.trim() || undefined,
         },
       });
@@ -111,6 +117,23 @@ export default function DonationForm() {
           maxLength={80}
           autoComplete="name"
         />
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="email">Votre e-mail</Label>
+        <Input
+          id="email"
+          type="email"
+          inputMode="email"
+          value={form.email}
+          onChange={set("email")}
+          placeholder="Ex. grace@exemple.com"
+          maxLength={160}
+          autoComplete="email"
+        />
+        <p className="text-xs text-muted-foreground">
+          Nécessaire pour que SasPay vous envoie le reçu du paiement.
+        </p>
       </div>
 
       <div className="space-y-1.5">

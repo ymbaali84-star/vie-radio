@@ -7,7 +7,7 @@ const BASE_URL = "https://api.saspay.me/api/v1";
 const TOLERANCE_SECONDS = 300;
 
 export function saspayApiKey() {
-  const key = secrets.get("SASPAY_API_KEY");
+  const key = secrets.get("API");
   if (!key) throw Object.assign(new Error("SASPAY_NOT_CONFIGURED"), { code: "SASPAY_NOT_CONFIGURED" });
   return key;
 }

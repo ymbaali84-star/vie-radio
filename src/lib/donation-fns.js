@@ -12,9 +12,9 @@ const checkoutSchema = z.object({
   email: z
     .string()
     .trim()
+    .min(5)
     .max(160)
-    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
-    .optional(),
+    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/),
   phone: z.string().trim().max(30).optional(),
   message: z.string().trim().max(300).optional(),
 });
@@ -39,7 +39,7 @@ export const createDonationCheckout = createServerFn({ method: "POST" })
         description: `Don VIE RADIO ${reference}`,
         country: "CI",
         customer_name: data.name,
-        ...(data.email ? { customer_email: data.email } : {}),
+        customer_email: data.email,
         ...(data.phone ? { customer_phone: data.phone } : {}),
         return_url: `${APP_URL}/soutenir?don=${token}`,
         metadata: { donation_reference: reference },
@@ -56,7 +56,7 @@ export const createDonationCheckout = createServerFn({ method: "POST" })
       amount: data.amount,
       currency: "XOF",
       donor_name: data.name,
-      donor_email: data.email || "",
+      donor_email: data.email,
       donor_phone: data.phone || "",
       message: data.message || "",
       status: "en_attente",
