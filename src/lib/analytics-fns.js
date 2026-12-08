@@ -14,10 +14,28 @@ const ACTIVE_WINDOW_MS = 90 * 1000;
 // Les sessions abandonnées sont effacées au bout de 2 h pour ne pas gonfler la table.
 const STALE_AFTER_MS = 2 * 60 * 60 * 1000;
 
+// Plafond global : une présence n'est créée que tant que la table reste bornée.
+const MAX_PRESENCE_ROWS = 1000;
+const SHOW_TITLES_TTL = 60 * 1000;
+let showTitlesCache = { at: 0, titles: new Set() };
+
 const presenceSchema = z.object({
-  session_id: z.string().trim().min(6).max(64),
+  session_id: z.string().trim().min(6).max(64).optional(),
   show_title: z.string().trim().max(120).optional(),
 });
+
+/** Titres des émissions actives : seul ce que diffuse le catalogue est accepté. */
+async function activeShowTitles(base44) {
+  if (showTitlesCache.at && Date.now() - showTitlesCache.at < SHOW_TITLES_TTL) {
+    return showTitlesCache.titles;
+  }
+  const page = await base44.entities.Show.filter({ active: true }, { limit: 200 });
+  const titles = new Set(
+    (page?.items || []).map((show) => String(show.title || "").trim()).filter(Boolean)
+  );
+  showTitlesCache = { at: Date.now(), titles };
+  return titles;
+}
 
 const propertySchema = z.object({ propertyId: z.string().trim().max(40) });
 
@@ -30,30 +48,40 @@ function requireAdmin(context) {
 /**
  * Signe de vie du lecteur. Public : on écoute la radio sans compte.
  * L'écriture passe par le serveur, l'entité reste privée (administration uniquement).
+ * L'identifiant de session est remis par le serveur et sert de preuve de création :
+ * un appelant ne peut donc mettre à jour que la session qu'il a lui-même ouverte.
  */
 export const pingListening = createServerFn({ method: "POST" })
   .validator(presenceSchema)
   .handler(async ({ data, context }) => {
-    const presences = context.getBase44().asServiceRole.entities.ListenPresence;
+    const base44 = context.getBase44().asServiceRole;
+    const presences = base44.entities.ListenPresence;
     const now = new Date().toISOString();
-    const page = await presences.filter({ session_id: data.session_id }, { limit: 1 });
-    const existing = page?.items?.[0];
 
-    if (existing) {
-      await presences.update(existing.id, { last_seen: now, show_title: data.show_title || "" });
-    } else {
-      await presences.create({
-        session_id: data.session_id,
-        last_seen: now,
-        show_title: data.show_title || "",
-      });
+    // Le libellé affiché dans l'administration vient du catalogue, jamais du client.
+    const titles = await activeShowTitles(base44);
+    const showTitle = data.show_title && titles.has(data.show_title) ? data.show_title : "";
+
+    if (data.session_id) {
+      const page = await presences.filter({ session_id: data.session_id }, { limit: 1 });
+      const existing = page?.items?.[0];
+      if (existing) {
+        await presences.update(existing.id, { last_seen: now, show_title: showTitle });
+        return { ok: true, session_id: data.session_id };
+      }
     }
-    return { ok: true };
+
+    const rows = await presences.count({}).catch(() => 0);
+    if (rows >= MAX_PRESENCE_ROWS) return { ok: true, session_id: "" };
+
+    const sessionId = `vr-${crypto.randomUUID().replace(/-/g, "")}`;
+    await presences.create({ session_id: sessionId, last_seen: now, show_title: showTitle });
+    return { ok: true, session_id: sessionId };
   });
 
 /** Arrêt propre : l'auditeur n'est plus compté dès qu'il coupe le direct. */
 export const stopListening = createServerFn({ method: "POST" })
-  .validator(presenceSchema)
+  .validator(z.object({ session_id: z.string().trim().min(6).max(64) }))
   .handler(async ({ data, context }) => {
     await context
       .getBase44()

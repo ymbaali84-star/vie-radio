@@ -189,20 +189,31 @@ export function PlayerProvider({ children }) {
   useEffect(() => {
     if (!playing) return undefined;
 
+    // La session est ouverte par le serveur : il renvoie l'identifiant au premier signe de vie.
     let session = "";
     try {
       session = window.sessionStorage.getItem(SESSION_KEY) || "";
-      if (!session) {
-        session = `vr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-        window.sessionStorage.setItem(SESSION_KEY, session);
-      }
     } catch {
-      session = `vr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+      session = "";
     }
 
-    const beat = () => {
+    const beat = async () => {
       const live = showOnAir(showsRef.current);
-      pingListening({ data: { session_id: session, show_title: live?.title || "" } }).catch(() => {});
+      try {
+        const result = await pingListening({
+          data: { session_id: session || undefined, show_title: live?.title || "" },
+        });
+        if (result?.session_id && result.session_id !== session) {
+          session = result.session_id;
+          try {
+            window.sessionStorage.setItem(SESSION_KEY, session);
+          } catch {
+            /* stockage indisponible : la session reste en mémoire */
+          }
+        }
+      } catch {
+        /* réseau indisponible : le prochain signe de vie réessaiera */
+      }
     };
 
     beat();
@@ -210,7 +221,7 @@ export function PlayerProvider({ children }) {
 
     return () => {
       window.clearInterval(id);
-      stopListening({ data: { session_id: session } }).catch(() => {});
+      if (session) stopListening({ data: { session_id: session } }).catch(() => {});
     };
   }, [playing]);
 
