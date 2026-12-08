@@ -7,6 +7,7 @@ import { usePlayer } from "@/components/player/PlayerProvider";
 import PlayerTopBar from "@/components/player/PlayerTopBar";
 import PlayerRing from "@/components/player/PlayerRing";
 import PlayerMeta from "@/components/player/PlayerMeta";
+import TrackDetailsCard from "@/components/player/TrackDetailsCard";
 import PlayerWave from "@/components/player/PlayerWave";
 import HeadphoneWave from "@/components/home/HeadphoneWave";
 import PlayerControls from "@/components/player/PlayerControls";
@@ -19,7 +20,7 @@ function formatElapsed(total) {
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
-export default function PlayerHero({ wave = "bars" }) {
+export default function PlayerHero({ wave = "bars", details = false }) {
   const { playing, buffering, error, toggle, start, nowPlaying, setNowPlaying, configured } = usePlayer();
   const [elapsed, setElapsed] = useState(0);
   const [shareOpen, setShareOpen] = useState(false);
@@ -61,7 +62,7 @@ export default function PlayerHero({ wave = "bars" }) {
         image={track?.artwork || nowPlaying?.image}
         alt={track?.label ? `${track.label} — ${STATION.name}` : undefined}
       />
-      <PlayerMeta title={title} track={track?.title ? track : null} />
+      <PlayerMeta title={title} track={track?.title ? track : null} hideExtras={details} />
       {wave === "headphones" ? (
         <HeadphoneWave playing={playing} elapsed={formatElapsed(elapsed)} />
       ) : (
@@ -74,6 +75,8 @@ export default function PlayerHero({ wave = "bars" }) {
         onRestart={() => start()}
         onShare={() => setShareOpen(true)}
       />
+
+      {details && <TrackDetailsCard track={track} />}
 
       <ShareSheet open={shareOpen} onOpenChange={setShareOpen} />
 

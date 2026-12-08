@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_site/lecteur")({
 function PlayerPage() {
   return (
     <div className="mx-auto w-full max-w-[520px] pb-2">
-      <PlayerHero />
+      <PlayerHero details />
     </div>
   );
 }

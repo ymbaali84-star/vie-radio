@@ -1,7 +1,7 @@
 import { STATION } from "@/lib/brand";
 import PlayerTrackDetails from "@/components/player/PlayerTrackDetails";
 
-export default function PlayerMeta({ title, track }) {
+export default function PlayerMeta({ title, track, hideExtras = false }) {
   const songTitle = track?.title || "";
   const artist = track?.artist || "";
   const hasSong = Boolean(songTitle);
@@ -21,7 +21,7 @@ export default function PlayerMeta({ title, track }) {
       <p className="mt-1 text-[15px] font-semibold leading-snug text-brand-pink [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif]">{artist}</p>
       }
 
-      {hasSong && <PlayerTrackDetails track={track} />}
+      {hasSong && !hideExtras && <PlayerTrackDetails track={track} />}
 
     </div>);
 
