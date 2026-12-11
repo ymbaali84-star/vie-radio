@@ -91,8 +91,28 @@ export const loadSponsors = (force) =>
 export const refreshSponsors = () =>
   fetchAndStore("sponsors", () => base44.entities.SponsorBanner.list());
 
+/**
+ * Une annonce peut avoir une durée d'affichage (en jours) comptée depuis sa mise
+ * en ligne ; sans durée (0), elle reste affichée tant qu'elle est active.
+ */
+export function annonceEnCours(annonce, now = Date.now()) {
+  const jours = Number(annonce?.duration_days || 0);
+  if (!jours || jours <= 0) return true;
+  const debut = new Date(annonce.created_date || annonce.updated_date || now).getTime();
+  if (Number.isNaN(debut)) return true;
+  return now < debut + jours * 24 * 60 * 60 * 1000;
+}
+
 export const loadAnnonces = (force) =>
-  cached("annonces", () => base44.entities.Annonce.filter({ active: true }), force);
+  cached(
+    "annonces",
+    () =>
+      base44.entities
+        .Annonce.filter({ active: true })
+        .then((rows) => (Array.isArray(rows) ? rows : rows?.items || []))
+        .then((rows) => rows.filter((annonce) => annonceEnCours(annonce))),
+    force
+  );
 
 export const loadReplays = (force) => cached("replays", () => base44.entities.Replay.list(), force);
 

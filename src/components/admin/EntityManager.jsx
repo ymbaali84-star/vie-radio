@@ -17,7 +17,7 @@ function blankValue(field) {
   return "";
 }
 
-export default function EntityManager({ entity, title, description, fields, defaults = {} }) {
+export default function EntityManager({ entity, title, description, fields, defaults = {}, meta }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState(null);
@@ -157,7 +157,7 @@ export default function EntityManager({ entity, title, description, fields, defa
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{item.title}</p>
                 <p className="truncate text-xs text-muted-foreground">
-                  {[item.host, item.start_time && `${item.start_time} — ${item.end_time}`, item.description]
+                  {[item.host, item.start_time && `${item.start_time} — ${item.end_time}`, item.description, meta?.(item)]
                     .filter(Boolean)
                     .join(" · ") || "—"}
                 </p>
@@ -276,6 +276,10 @@ export default function EntityManager({ entity, title, description, fields, defa
                       value={form[field.name] ?? ""}
                       onChange={(e) => set(field.name, e.target.value)}
                     />
+                  )}
+
+                  {field.hint && (
+                    <p className="text-xs leading-relaxed text-muted-foreground">{field.hint}</p>
                   )}
                 </div>
               ))}

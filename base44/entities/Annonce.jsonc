@@ -10,6 +10,12 @@
       "type": "string",
       "title": "Message"
     },
+    "duration_days": {
+      "type": "number",
+      "title": "Dur\u00e9e d'affichage (jours)",
+      "description": "Nombre de jours d'affichage sur l'application, \u00e0 partir de la mise en ligne. 0 = sans limite.",
+      "default": 0
+    },
     "active": {
       "type": "boolean",
       "title": "Visible dans l'app",
