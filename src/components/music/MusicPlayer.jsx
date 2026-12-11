@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Loader2, Music2, Pause, Play } from "lucide-react";
 import { loadMusiques } from "@/lib/catalog";
 import { usePlayer } from "@/components/player/PlayerProvider";
-import { Image } from "@/components/ui/image";
+import TrackCover from "@/components/music/TrackCover";
 import { cn } from "@/lib/utils";
 
 const formatTime = (seconds) => {
@@ -138,11 +138,7 @@ export default function MusicPlayer() {
                 aria-label={playable ? `Écouter ${track.title}` : `${track.title}, audio à venir`}
                 className="flex min-h-11 w-full items-center gap-3 rounded-xl py-2 text-left">
                 
-                <span className="h-11 w-11 shrink-0 overflow-hidden rounded-[10px] bg-muted">
-                  {track.cover_url &&
-                  <Image src={track.cover_url} alt="" className="h-full w-full" fittingType="fill" />
-                  }
-                </span>
+                <TrackCover src={track.cover_url} title={track.title} />
                 <span className="min-w-0 flex-1">
                   <span
                     className={cn(
