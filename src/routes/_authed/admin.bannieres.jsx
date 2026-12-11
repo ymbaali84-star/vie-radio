@@ -20,7 +20,7 @@ function AdminBannieres() {
     <EntityManager
       entity={base44.entities.SponsorBanner}
       title="Bannières sponsors"
-      description="Les emplacements publicitaires discrets affichés dans l'application."
+      description="Les annonces publicitaires : elles défilent en diaporama sur l'accueil, dans l'ordre d'affichage."
       fields={FIELDS}
       defaults={{ active: true, sort_order: 0 }}
     />

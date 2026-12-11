@@ -63,7 +63,11 @@ function HomePage() {
   // Défilement automatique : la grille reste identique, les programmes avancent un par un.
   const rotating = useRotatingSlice(today, 3, 5000);
 
-  const banner = sponsors.find((s) => s.active !== false);
+  // Toutes les bannières actives défilent dans le diaporama publicitaire de l'accueil.
+  const activeBanners = sponsors
+    .filter((s) => s.active !== false)
+    .sort((first, second) => (first.sort_order || 0) - (second.sort_order || 0));
+  const banner = activeBanners[0];
   const annonce = annonces[0];
 
   return (
@@ -80,7 +84,7 @@ function HomePage() {
             loading={shows === null}
             emptyLabel="Aucune émission programmée aujourd'hui."
           />
-          <PubBanner banner={banner} />
+          <PubBanner banners={activeBanners} />
         </div>
 
         <div className="flex flex-col gap-4">
