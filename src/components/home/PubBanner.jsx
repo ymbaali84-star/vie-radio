@@ -7,8 +7,8 @@ const PUB_BANNER_URL =
 
 // Chaque annonce publicitaire reste affichée cinq secondes avant la suivante.
 const SLIDE_MS = 5000;
-// Le diaporama accueille cinq visuels au maximum, au format 600 × 200 px (ratio 3:1).
-const MAX_SLIDES = 5;
+// Le diaporama accueille sept visuels au maximum, au format 600 × 200 px (ratio 3:1).
+const MAX_SLIDES = 7;
 
 /**
  * Diaporama publicitaire de l'accueil : les visuels actifs de l'administration

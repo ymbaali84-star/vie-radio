@@ -5,8 +5,8 @@ import { Image } from "@/components/ui/image";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 
-// Cinq visuels au maximum dans le diaporama publicitaire de l'accueil.
-const MAX_BANNERS = 5;
+// Sept visuels au maximum dans le diaporama publicitaire de l'accueil.
+const MAX_BANNERS = 7;
 
 /**
  * Gestion des visuels publicitaires : import, remplacement, ordre, activation et
@@ -141,7 +141,7 @@ export default function BannerManager() {
           ) : (
             <ImagePlus className="h-4 w-4" />
           )}
-          {full ? "Maximum de 5 visuels atteint" : "Ajouter un visuel"}
+          {full ? `Maximum de ${MAX_BANNERS} visuels atteint` : "Ajouter un visuel"}
         </button>
 
         {error && <p className="mt-2 text-[12px] text-destructive">{error}</p>}
