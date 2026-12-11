@@ -7,14 +7,16 @@ const PUB_BANNER_URL =
 
 // Chaque annonce publicitaire reste affichée cinq secondes avant la suivante.
 const SLIDE_MS = 5000;
+// Le diaporama accueille cinq visuels au maximum, au format 600 × 200 px (ratio 3:1).
+const MAX_SLIDES = 5;
 
 /**
- * Diaporama publicitaire de l'accueil : les bannières actives de l'administration
- * défilent automatiquement toutes les cinq secondes. Sans annonce active, le visuel
- * fixe de la station reste affiché. Purement visuel, sauf le lien éventuel de l'annonceur.
+ * Diaporama publicitaire de l'accueil : les visuels actifs de l'administration
+ * défilent automatiquement toutes les cinq secondes, dans un cadre 600 × 200 px.
+ * Sans visuel actif, l'image fixe de la station reste affichée.
  */
 export default function PubBanner({ banners = [] }) {
-  const slides = banners.filter((banner) => banner.image_url);
+  const slides = banners.filter((banner) => banner.image_url).slice(0, MAX_SLIDES);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -31,12 +33,12 @@ export default function PubBanner({ banners = [] }) {
 
   if (!slides.length) {
     return (
-      <div className="overflow-hidden rounded-[22px] ring-1 ring-border vr-rise vr-hover">
+      <div className="aspect-[3/1] overflow-hidden rounded-[22px] ring-1 ring-border vr-rise vr-hover">
         <Image
           src={PUB_BANNER_URL}
           fittingType="fill"
           alt="Publicité — VIE RADIO"
-          className="block h-auto w-full"
+          className="h-full w-full"
         />
       </div>
     );
@@ -45,18 +47,9 @@ export default function PubBanner({ banners = [] }) {
   const current = slides[Math.min(active, slides.length - 1)];
 
   return (
-    <div className="relative aspect-[16/9] overflow-hidden rounded-[22px] ring-1 ring-border vr-rise">
+    <div className="relative aspect-[3/1] overflow-hidden rounded-[22px] ring-1 ring-border vr-rise">
       {slides.map((slide, index) => {
         const visible = index === active;
-        const media = (
-          <Image
-            src={slide.image_url}
-            fittingType="fill"
-            alt={slide.title ? `Publicité — ${slide.title}` : "Publicité"}
-            className="h-full w-full"
-          />
-        );
-
         return (
           <div
             key={slide.id || index}
@@ -66,19 +59,12 @@ export default function PubBanner({ banners = [] }) {
               visible ? "opacity-100" : "opacity-0"
             )}
           >
-            {slide.link_url ? (
-              <a
-                href={slide.link_url}
-                target="_blank"
-                rel="noreferrer noopener"
-                tabIndex={visible ? 0 : -1}
-                className="block h-full w-full"
-              >
-                {media}
-              </a>
-            ) : (
-              media
-            )}
+            <Image
+              src={slide.image_url}
+              fittingType="fill"
+              alt={slide.title ? `Publicité — ${slide.title}` : "Publicité"}
+              className="h-full w-full"
+            />
           </div>
         );
       })}

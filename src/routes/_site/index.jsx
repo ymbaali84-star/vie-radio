@@ -6,7 +6,6 @@ import PullToRefresh from "@/components/PullToRefresh";
 import HomeHeader from "@/components/home/HomeHeader";
 import OnAirSection from "@/components/home/OnAirSection";
 import PubBanner from "@/components/home/PubBanner";
-import SponsorStrip from "@/components/home/SponsorStrip";
 import SocialLinks from "@/components/home/SocialLinks";
 import MusicPlayer from "@/components/music/MusicPlayer";
 import PlayerHero from "@/components/player/PlayerHero";
@@ -67,7 +66,6 @@ function HomePage() {
   const activeBanners = sponsors
     .filter((s) => s.active !== false)
     .sort((first, second) => (first.sort_order || 0) - (second.sort_order || 0));
-  const banner = activeBanners[0];
   const annonce = annonces[0];
 
   return (
@@ -103,8 +101,6 @@ function HomePage() {
               </div>
             </div>
           )}
-
-          <SponsorStrip banner={banner} />
 
           <SocialLinks
             links={{

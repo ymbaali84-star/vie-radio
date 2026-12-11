@@ -16,7 +16,8 @@ const TABS = [
 { to: "/admin/programmes", label: "Programmes" },
 { to: "/admin/musiques", label: "Musiques" },
 { to: "/admin/replays", label: "Replays" },
-{ to: "/admin/annonces", label: "Annonces" }];
+{ to: "/admin/annonces", label: "Annonces" },
+{ to: "/admin/bannieres", label: "Publicités" }];
 
 
 function AdminLayout() {
