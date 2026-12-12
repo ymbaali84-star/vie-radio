@@ -113,6 +113,13 @@ export default function SiteMenu({ open, onOpenChange }) {
             </Link>
           </>
           }
+          <Link
+            to="/confidentialite"
+            onClick={() => onOpenChange(false)}
+            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted">
+            
+            <ShieldCheck className="h-4 w-4 text-brand-pink" /> Politique de confidentialité
+          </Link>
         </div>
       </SheetContent>
     </Sheet>);
