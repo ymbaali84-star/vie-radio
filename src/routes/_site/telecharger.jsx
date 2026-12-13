@@ -36,10 +36,10 @@ function TelechargerPage() {
       <header className="relative overflow-hidden rounded-3xl bg-card px-6 py-8 ring-1 ring-border sm:px-9 sm:py-10">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,rgba(229,178,35,0.16),transparent_60%)]" />
         <div className="relative">
-          <Image
-            src={LOGO_URL}
-            alt="Logo VIE RADIO"
-            className="h-16 w-[76px] rounded-2xl object-cover ring-1 ring-border hidden" />
+          
+
+
+          
           
           <h1 className="mt-4 text-[26px] font-semibold leading-tight [font-family:'Poppins',_ui-sans-serif,_system-ui,_-apple-system,_sans-serif] sm:text-3xl">
             Emportez VIE RADIO partout
