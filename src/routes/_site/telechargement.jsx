@@ -10,15 +10,15 @@ import { APK_FILENAME, APK_SIZE_LABEL } from "@/lib/download";
 export const Route = createFileRoute("/_site/telechargement")({
   head: () => ({
     meta: [
-      { title: "Télécharger MY VIE RADIO — Application Android (APK)" },
-      {
-        name: "description",
-        content:
-          "Téléchargez l'application MY VIE RADIO pour Android : VIE RADIO 97.1 FM en direct, les programmes, vos dédicaces et les replays. Version iPhone bientôt disponible.",
-      },
-    ],
+    { title: "Télécharger MY VIE RADIO — Application Android (APK)" },
+    {
+      name: "description",
+      content:
+      "Téléchargez l'application MY VIE RADIO pour Android : VIE RADIO 97.1 FM en direct, les programmes, vos dédicaces et les replays. Version iPhone bientôt disponible."
+    }]
+
   }),
-  component: TelechargementPage,
+  component: TelechargementPage
 });
 
 function TelechargementPage() {
@@ -31,8 +31,8 @@ function TelechargementPage() {
             <Image
               src={LOGO_URL}
               alt="Logo MY VIE RADIO"
-              className="h-16 w-16 shrink-0 rounded-2xl object-cover ring-1 ring-border"
-            />
+              className="h-16 w-16 shrink-0 rounded-2xl object-cover ring-1 ring-border hidden" />
+            
             <div className="min-w-0">
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-gold">
                 VIE RADIO · 97.1 FM
@@ -73,6 +73,6 @@ function TelechargementPage() {
         installées hors du Play Store : vous pouvez poursuivre l'installation en toute confiance,
         le fichier provient du studio VIE RADIO.
       </p>
-    </div>
-  );
+    </div>);
+
 }
