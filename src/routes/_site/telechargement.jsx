@@ -28,15 +28,15 @@ function TelechargementPage() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,rgba(229,178,35,0.16),transparent_62%)]" />
         <div className="relative">
           <div className="flex items-center gap-3">
-            <Image
-              src={LOGO_URL}
-              alt="Logo MY VIE RADIO"
-              className="h-16 w-16 shrink-0 rounded-2xl object-cover ring-1 ring-border hidden" />
+            
+
+
+            
             
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-gold hidden">
-                VIE RADIO · 97.1 FM
-              </p>
+              
+
+              
               <h1 className="mt-0.5 font-brand text-[26px] font-bold leading-tight text-foreground sm:text-3xl">
                 MY VIE RADIO
               </h1>
