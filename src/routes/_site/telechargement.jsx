@@ -34,7 +34,7 @@ function TelechargementPage() {
               className="h-16 w-16 shrink-0 rounded-2xl object-cover ring-1 ring-border hidden" />
             
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-gold">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-gold hidden">
                 VIE RADIO · 97.1 FM
               </p>
               <h1 className="mt-0.5 font-brand text-[26px] font-bold leading-tight text-foreground sm:text-3xl">
