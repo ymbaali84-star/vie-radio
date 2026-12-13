@@ -32,6 +32,18 @@ const FIELDS = [
   type: "textarea",
   hint: "Texte affiché au-dessus du bouton de don."
 },
+{
+  name: "app_apk_url",
+  label: "Fichier APK (Android)",
+  placeholder: "https://…/my-vie-radio.apk",
+  hint: "Adresse du fichier APK : le bouton Android de la page de téléchargement le télécharge directement."
+},
+{
+  name: "app_store_url",
+  label: "Fiche App Store (iPhone)",
+  placeholder: "https://apps.apple.com/…",
+  hint: "Lien officiel de l'application sur l'App Store."
+},
 { name: "facebook_url", label: "Page Facebook", placeholder: "https://facebook.com/…" },
 { name: "tiktok_url", label: "Compte TikTok", placeholder: "https://tiktok.com/@…" },
 { name: "youtube_url", label: "Chaîne YouTube", placeholder: "https://youtube.com/@…" },

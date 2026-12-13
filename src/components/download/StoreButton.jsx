@@ -1,9 +1,9 @@
-import { Apple, Download, Smartphone } from "lucide-react";
+import { Apple, Clock, Download, Smartphone } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Bouton de téléchargement d'une boutique. Sans lien configuré, il reste
- * affiché mais inactif et annonce la mise en ligne prochaine.
+ * Bouton de téléchargement d'une boutique. Tant que le propriétaire n'a pas
+ * enregistré le lien dans les réglages, le bouton reste affiché mais inactif.
  */
 export default function StoreButton({ href, platform, title, subtitle, availableLabel }) {
   const isAndroid = platform === "android";
@@ -28,7 +28,11 @@ export default function StoreButton({ href, platform, title, subtitle, available
         </span>
         <span className="mt-0.5 block text-[15px] font-semibold text-foreground">{title}</span>
       </span>
-      <Download className={cn("h-4 w-4 shrink-0", ready ? "text-brand-gold" : "text-muted-foreground/40")} />
+      {ready ? (
+        <Download className="h-4 w-4 shrink-0 text-brand-gold" />
+      ) : (
+        <Clock className="h-4 w-4 shrink-0 text-muted-foreground/50" />
+      )}
     </>
   );
 
@@ -37,8 +41,9 @@ export default function StoreButton({ href, platform, title, subtitle, available
 
   if (!ready) {
     return (
-      <div className={cn(base, "opacity-60")} aria-disabled="true">
+      <div className={cn(base, "opacity-70")} aria-disabled="true">
         {content}
+        <span className="text-[11px] font-medium text-muted-foreground">Bientôt</span>
       </div>
     );
   }
@@ -47,10 +52,10 @@ export default function StoreButton({ href, platform, title, subtitle, available
     <a
       href={href}
       {...(isAndroid ? { download: "" } : { target: "_blank", rel: "noreferrer noopener" })}
+      aria-label={availableLabel}
       className={cn(base, "hover:-translate-y-0.5 hover:ring-brand-gold/50")}
     >
       {content}
-      <span className="sr-only">{availableLabel}</span>
     </a>
   );
 }

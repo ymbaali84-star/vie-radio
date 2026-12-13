@@ -1,10 +1,12 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Smartphone } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import StoreButton from "@/components/download/StoreButton";
 import InstallGuide from "@/components/download/InstallGuide";
 import { LOGO_URL, STATION } from "@/lib/brand";
-import { ANDROID_REQUIREMENT, DOWNLOAD, IOS_REQUIREMENT } from "@/lib/download";
+import { loadStationConfig } from "@/lib/catalog";
+import { ANDROID_REQUIREMENT, downloadLinks, IOS_REQUIREMENT } from "@/lib/download";
 
 export const Route = createFileRoute("/_site/telecharger")({
   head: () => ({
@@ -21,7 +23,13 @@ export const Route = createFileRoute("/_site/telecharger")({
 });
 
 function TelechargerPage() {
-  const version = DOWNLOAD.apk_version ? `Version ${DOWNLOAD.apk_version}` : null;
+  const [links, setLinks] = useState({ apk: "", store: "" });
+
+  useEffect(() => {
+    loadStationConfig()
+      .then((rows) => setLinks(downloadLinks(rows?.[0])))
+      .catch(() => {});
+  }, []);
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -44,14 +52,14 @@ function TelechargerPage() {
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <StoreButton
               platform="android"
-              href={DOWNLOAD.apk_url}
+              href={links.apk}
               subtitle="Téléchargement direct"
               title="Android — APK"
               availableLabel="Télécharger le fichier APK"
             />
             <StoreButton
               platform="ios"
-              href={DOWNLOAD.app_store_url}
+              href={links.store}
               subtitle="App Store"
               title="iPhone et iPad"
               availableLabel="Ouvrir la fiche App Store"
@@ -64,8 +72,6 @@ function TelechargerPage() {
               {ANDROID_REQUIREMENT}
             </span>
             <span>{IOS_REQUIREMENT}</span>
-            {version && <span>{version}</span>}
-            {DOWNLOAD.apk_size && <span>{DOWNLOAD.apk_size}</span>}
           </div>
         </div>
       </header>
