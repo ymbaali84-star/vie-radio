@@ -114,7 +114,7 @@ export default function SiteMenu({ open, onOpenChange }) {
           </>
           }
           <Link
-            to="/telecharger"
+            to="/telechargement"
             onClick={() => onOpenChange(false)}
             className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted">
             
