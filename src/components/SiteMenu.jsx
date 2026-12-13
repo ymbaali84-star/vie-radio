@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, Youtube, Music2, ShieldCheck, User, BellRing, LogIn } from "lucide-react";
+import { Instagram, Facebook, Youtube, Music2, ShieldCheck, User, BellRing, LogIn, Download } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { useAuth } from "@/lib/AuthContext";
@@ -113,6 +113,13 @@ export default function SiteMenu({ open, onOpenChange }) {
             </Link>
           </>
           }
+          <Link
+            to="/telecharger"
+            onClick={() => onOpenChange(false)}
+            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted">
+            
+            <Download className="h-4 w-4 text-brand-gold" /> Télécharger l'application
+          </Link>
           <Link
             to="/confidentialite"
             onClick={() => onOpenChange(false)}
