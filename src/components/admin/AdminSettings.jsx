@@ -36,7 +36,7 @@ const FIELDS = [
   name: "app_apk_url",
   label: "Fichier APK (Android)",
   placeholder: "https://…/my-vie-radio.apk",
-  hint: "Adresse du fichier APK : le bouton Android de la page de téléchargement le télécharge directement."
+  hint: "Lien direct vers le fichier APK (ou lien de partage Google Drive). Le fichier doit être accessible à tous, sinon le bouton ne peut pas le télécharger."
 },
 {
   name: "app_store_url",

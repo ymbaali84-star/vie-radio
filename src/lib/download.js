@@ -13,9 +13,20 @@ export const APP_FEATURES = [
   "Les replays et la playlist de la station",
 ];
 
+/**
+ * Un lien Google Drive de partage (« /file/d/ID/view ») n'est pas un téléchargement :
+ * on le convertit en lien direct. Les autres adresses sont conservées telles quelles.
+ */
+export function directApkUrl(value) {
+  const url = (value || "").trim();
+  const drive = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=download&)?id=)([\w-]{10,})/);
+  if (!drive) return url;
+  return `https://drive.google.com/uc?export=download&id=${drive[1]}`;
+}
+
 export function downloadLinks(config) {
   return {
-    apk: (config?.app_apk_url || "").trim(),
+    apk: directApkUrl(config?.app_apk_url),
     store: (config?.app_store_url || "").trim(),
   };
 }
