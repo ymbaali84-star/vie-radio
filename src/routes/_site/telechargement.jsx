@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Image } from "@/components/ui/image";
 import ApkDownloadButton from "@/components/download/ApkDownloadButton";
+import ApkQrCode from "@/components/download/ApkQrCode";
 import AppBenefits from "@/components/download/AppBenefits";
 import InstallSteps from "@/components/download/InstallSteps";
 import IosTeaser from "@/components/download/IosTeaser";
@@ -61,6 +62,8 @@ function TelechargementPage() {
           <p className="mt-1 break-all text-center text-[11px] text-muted-foreground/80">
             {APK_FILENAME}
           </p>
+
+          <ApkQrCode />
         </div>
       </header>
 
