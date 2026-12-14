@@ -47,11 +47,11 @@ function TelechargementPage() {
           <p className="mt-5 text-[17px] font-semibold leading-snug text-foreground sm:text-lg">« La radio qui donne la vie ! »
 
           </p>
-          <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground hidden">
-            MY VIE RADIO, c'est VIE RADIO 97.1 FM dans votre poche : le direct en continu, les
-            programmes, vos dédicaces au studio et les replays, en Côte d'Ivoire comme dans le
-            monde entier.
-          </p>
+          
+
+
+
+          
 
           <div className="mt-6">
             <ApkDownloadButton />
