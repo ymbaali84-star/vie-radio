@@ -35,6 +35,9 @@ export const Route = createRootRoute({
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/jpeg", href: LOGO_URL },
+      // Manifeste servi par Base44 (nom, icônes 192/512, mode standalone) : sans ce lien,
+      // le navigateur ne le lit jamais et l'application n'est pas installable.
+      { rel: "manifest", href: "/manifest.json" },
       { rel: "preload", as: "image", href: SPLASH_LOGO_URL },
       { rel: "apple-touch-icon", href: LOGO_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
