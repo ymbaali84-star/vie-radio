@@ -10,6 +10,7 @@ import Particles from "@/components/Particles";
 import { Base44Scripts } from "base44:document";
 import { LOGO_URL, SPLASH_LOGO_URL } from "@/lib/brand";
 import LaunchSplash from "@/components/LaunchSplash";
+import PwaInstallManager from "@/components/pwa/PwaInstallManager";
 import appCss from "@/index.css?url";
 
 export const Route = createRootRoute({
@@ -25,6 +26,11 @@ export const Route = createRootRoute({
           "Écoutez VIE RADIO 97.1 FM en direct 24h/24 depuis la Côte d'Ivoire et le monde entier. Envoyez vos dédicaces et soutenez la radio.",
       },
       { name: "mobile-web-app-capable", content: "yes" },
+      // Métadonnées iOS : ouverture en plein écran depuis l'écran d'accueil.
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "MY VIE RADIO" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black" },
+      { name: "format-detection", content: "telephone=no" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -74,6 +80,7 @@ function RootComponent() {
             <Outlet />
           </div>
           <Toaster position="top-center" />
+          <PwaInstallManager />
         </PlayerProvider>
       </AuthProvider>
     </ThemeProvider>

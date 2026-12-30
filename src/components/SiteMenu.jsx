@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, Youtube, Music2, ShieldCheck, User, BellRing, LogIn, Download } from "lucide-react";
+import { Instagram, Facebook, Youtube, Music2, ShieldCheck, User, BellRing, LogIn, Download, Smartphone } from "lucide-react";
+import { openInstallDialog } from "@/lib/pwa-install";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { useAuth } from "@/lib/AuthContext";
@@ -113,6 +114,17 @@ export default function SiteMenu({ open, onOpenChange }) {
             </Link>
           </>
           }
+          <button
+            type="button"
+            onClick={() => {
+              onOpenChange(false);
+              // On laisse la feuille se refermer avant d'ouvrir la fenêtre d'installation.
+              setTimeout(openInstallDialog, 240);
+            }}
+            className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-foreground/80 hover:bg-muted">
+            
+            <Smartphone className="h-4 w-4 text-brand-gold" /> Installer MY VIE RADIO
+          </button>
           <Link
             to="/telechargement"
             onClick={() => onOpenChange(false)}
