@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, Youtube, Music2, ShieldCheck, User, BellRing, LogIn, Download, Smartphone } from "lucide-react";
+import { Instagram, Facebook, Youtube, Music2, ShieldCheck, User, BellRing, LogIn, Smartphone } from "lucide-react";
 import { openInstallDialog } from "@/lib/pwa-install";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { usePlayer } from "@/components/player/PlayerProvider";
@@ -125,13 +125,6 @@ export default function SiteMenu({ open, onOpenChange }) {
             
             <Smartphone className="h-4 w-4 text-brand-gold" /> Installer MY VIE RADIO
           </button>
-          <Link
-            to="/telechargement"
-            onClick={() => onOpenChange(false)}
-            className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 hover:bg-muted">
-            
-            <Download className="h-4 w-4 text-brand-gold" /> Télécharger l'application
-          </Link>
           <Link
             to="/confidentialite"
             onClick={() => onOpenChange(false)}
