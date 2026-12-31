@@ -39,7 +39,11 @@ export default function DonationForm() {
       return;
     }
     const email = form.email.trim();
-    if (email && !EMAIL_PATTERN.test(email)) {
+    if (!email) {
+      setError("Indiquez votre adresse e-mail : SasPay en a besoin pour le paiement et le reçu.");
+      return;
+    }
+    if (!EMAIL_PATTERN.test(email)) {
       setError("L'adresse e-mail indiquée n'est pas valide.");
       return;
     }
@@ -49,7 +53,7 @@ export default function DonationForm() {
         data: {
           amount,
           name: form.name.trim(),
-          email: email || undefined,
+          email,
           message: form.message.trim() || undefined,
         },
       });
@@ -121,7 +125,7 @@ export default function DonationForm() {
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="email">Votre e-mail (facultatif)</Label>
+        <Label htmlFor="email">Votre e-mail</Label>
         <Input
           id="email"
           type="email"
@@ -133,7 +137,7 @@ export default function DonationForm() {
           autoComplete="email"
         />
         <p className="text-xs text-muted-foreground">
-          Si vous l'indiquez, SasPay vous envoie le reçu du paiement.
+          Obligatoire : SasPay l'utilise pour le paiement et vous envoie le reçu.
         </p>
       </div>
 

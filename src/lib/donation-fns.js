@@ -4,17 +4,19 @@ import { saspayApiKey, saspayFetch } from "@/lib/saspay.server";
 import { firstRecord, publicDonation, refreshDonation } from "@/lib/donations.server";
 import { MAX_AMOUNT, MIN_AMOUNT } from "@/lib/donation";
 
-const APP_URL = "https://my-vie-radio.base44.app";
+const APP_URL = "https://myvieradio.com";
 
 const checkoutSchema = z.object({
   amount: z.number().int().min(MIN_AMOUNT).max(MAX_AMOUNT),
   name: z.string().trim().min(2).max(80),
+  // SasPay refuse une session sans adresse e-mail (« customer_email : Ce champ
+  // est obligatoire ») : on l'exige ici pour ne jamais appeler l'API en vain.
   email: z
     .string()
     .trim()
+    .min(5)
     .max(160)
-    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
-    .optional(),
+    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/),
   phone: z.string().trim().max(30).optional(),
   message: z.string().trim().max(300).optional(),
 });
@@ -39,7 +41,7 @@ export const createDonationCheckout = createServerFn({ method: "POST" })
         description: `Don VIE RADIO ${reference}`,
         country: "CI",
         customer_name: data.name,
-        ...(data.email ? { customer_email: data.email } : {}),
+        customer_email: data.email,
         ...(data.phone ? { customer_phone: data.phone } : {}),
         return_url: `${APP_URL}/soutenir?don=${token}`,
         metadata: { donation_reference: reference },
