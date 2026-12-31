@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { readAllPages } from "@/lib/paged-list";
 
 /**
  * Émissions suivies par l'auditeur connecté : lecture, ajout, retrait.
@@ -20,7 +21,7 @@ export default function useShowAlerts() {
     }
     let alive = true;
     setLoading(true);
-    base44.entities.ShowAlert.list()
+    readAllPages((options) => base44.entities.ShowAlert.list(options))
       .then((rows) => {
         if (alive) setAlerts(rows || []);
       })

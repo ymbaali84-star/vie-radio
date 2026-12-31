@@ -4,6 +4,7 @@ import { Radio } from "lucide-react";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { loadShows } from "@/lib/catalog";
+import { readAllPages } from "@/lib/paged-list";
 import { showOnAir, stationNow, toMinutes, todayKey } from "@/lib/schedule";
 
 const STORAGE_KEY = "vr:last-announced-show";
@@ -72,7 +73,7 @@ export default function ShowStartNotifier() {
     const load = () =>
       Promise.all([
         loadShows(true),
-        base44.entities.ShowAlert.list().catch(() => []),
+        readAllPages((options) => base44.entities.ShowAlert.list(options)).catch(() => []),
       ])
         .then(([rows, alerts]) => {
           if (!alive) return;

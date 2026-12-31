@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { requireUserRoute } from "@/lib/auth-middleware";
 import { stationNow, toMinutes } from "@/lib/schedule";
+import { readAllPages } from "@/lib/paged-list";
 
 // Une émission est annoncée si elle a démarré dans cette fenêtre (le workflow
 // tourne toutes les 5 minutes ; la fenêtre laisse une marge pour les retards).
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/api/push/show-start")({
         const { dayKey, minutes } = stationNow(now);
         const dateKey = now.toISOString().slice(0, 10);
 
-        const shows = (await base44.entities.Show.list()) || [];
+        const shows = await readAllPages((options) => base44.entities.Show.list(options));
         const starting = shows.filter((show) => {
           if (show.active === false) return false;
           if (!Array.isArray(show.days) || !show.days.includes(dayKey)) return false;

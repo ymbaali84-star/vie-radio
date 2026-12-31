@@ -1,4 +1,5 @@
 import { base44 } from "@/api/base44Client";
+import { readAllPages } from "@/lib/paged-list";
 
 /**
  * Lecture partagée des contenus publics (émissions, replays, réglages, bannières…).
@@ -76,20 +77,27 @@ function cached(key, loader, force = false) {
   return fetchAndStore(key, loader);
 }
 
-export const loadShows = (force) => cached("shows", () => base44.entities.Show.list(), force);
+export const loadShows = (force) =>
+  cached("shows", () => readAllPages((options) => base44.entities.Show.list(options)), force);
 
 export const loadStationConfig = (force) =>
   cached("station", () => base44.entities.StationConfig.list(), force);
 
 export const loadSponsors = (force) =>
-  cached("sponsors", () => base44.entities.SponsorBanner.list(), force);
+  cached(
+    "sponsors",
+    () => readAllPages((options) => base44.entities.SponsorBanner.list(options)),
+    force
+  );
 
 /**
  * Relit les bannières en ignorant le cache : une bannière ajoutée dans
  * l'administration doit remplacer celle de l'accueil tout de suite.
  */
 export const refreshSponsors = () =>
-  fetchAndStore("sponsors", () => base44.entities.SponsorBanner.list());
+  fetchAndStore("sponsors", () =>
+    readAllPages((options) => base44.entities.SponsorBanner.list(options))
+  );
 
 /**
  * Une annonce peut avoir une durée d'affichage (en jours) comptée depuis sa mise
@@ -114,7 +122,8 @@ export const loadAnnonces = (force) =>
     force
   );
 
-export const loadReplays = (force) => cached("replays", () => base44.entities.Replay.list(), force);
+export const loadReplays = (force) =>
+  cached("replays", () => readAllPages((options) => base44.entities.Replay.list(options)), force);
 
 export const loadMusiques = (force) =>
   cached(
