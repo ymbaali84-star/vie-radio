@@ -189,27 +189,41 @@ export function PlayerProvider({ children }) {
   useEffect(() => {
     if (!playing) return undefined;
 
-    // La session est ouverte par le serveur : il renvoie l'identifiant au premier signe de vie.
-    let session = "";
+    // La session est ouverte par le serveur : il renvoie l'identifiant et son jeton,
+    // seul moyen de rafraîchir ensuite cette présence.
+    let session = { id: "", token: "" };
     try {
-      session = window.sessionStorage.getItem(SESSION_KEY) || "";
+      const saved = JSON.parse(window.sessionStorage.getItem(SESSION_KEY) || "null");
+      if (saved?.id && saved?.token) session = { id: saved.id, token: saved.token };
     } catch {
-      session = "";
+      session = { id: "", token: "" };
     }
+
+    const remember = (next) => {
+      session = next;
+      try {
+        window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
+      } catch {
+        /* stockage indisponible : la session reste en mémoire */
+      }
+    };
 
     const beat = async () => {
       const live = showOnAir(showsRef.current);
       try {
         const result = await pingListening({
-          data: { session_id: session || undefined, show_title: live?.title || "" },
+          data: {
+            session_id: session.id || undefined,
+            session_token: session.token || undefined,
+            show_title: live?.title || "",
+          },
         });
-        if (result?.session_id && result.session_id !== session) {
-          session = result.session_id;
-          try {
-            window.sessionStorage.setItem(SESSION_KEY, session);
-          } catch {
-            /* stockage indisponible : la session reste en mémoire */
-          }
+        if (
+          result?.session_id &&
+          result.session_token &&
+          (result.session_id !== session.id || result.session_token !== session.token)
+        ) {
+          remember({ id: result.session_id, token: result.session_token });
         }
       } catch {
         /* réseau indisponible : le prochain signe de vie réessaiera */
@@ -221,7 +235,11 @@ export function PlayerProvider({ children }) {
 
     return () => {
       window.clearInterval(id);
-      if (session) stopListening({ data: { session_id: session } }).catch(() => {});
+      if (session.id && session.token) {
+        stopListening({ data: { session_id: session.id, session_token: session.token } }).catch(
+          () => {}
+        );
+      }
     };
   }, [playing]);
 

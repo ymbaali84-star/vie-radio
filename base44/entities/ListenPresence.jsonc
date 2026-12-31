@@ -6,6 +6,11 @@
       "type": "string",
       "title": "Session d'\u00e9coute"
     },
+    "session_token": {
+      "type": "string",
+      "title": "Jeton de session",
+      "description": "Secret remis une seule fois par le serveur : seul son d\u00e9tenteur peut rafra\u00eechir ou clore la session."
+    },
     "last_seen": {
       "type": "string",
       "title": "Dernier signe de vie",
@@ -14,6 +19,11 @@
     "show_title": {
       "type": "string",
       "title": "\u00c9mission en cours"
+    },
+    "ip_hash": {
+      "type": "string",
+      "title": "Empreinte de l'appelant",
+      "description": "Empreinte non r\u00e9versible servant de quota par poste. Aucune adresse IP n'est conserv\u00e9e."
     }
   },
   "required": [
