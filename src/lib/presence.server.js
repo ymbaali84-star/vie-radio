@@ -83,10 +83,18 @@ export async function pingPresence(base44, { session_id, session_token, show_tit
     if (existing) {
       const created = Date.parse(existing.created_date || "");
       if (!Number.isFinite(created) || now - created < MAX_SESSION_MS) {
-        await presences.update(existing.id, { last_seen: nowIso, show_title: showTitle });
-        return { ok: true, session_id, session_token };
+        try {
+          await presences.update(existing.id, { last_seen: nowIso, show_title: showTitle });
+          return { ok: true, session_id, session_token };
+        } catch (error) {
+          // Fiche effacée entre la lecture et l'écriture (purge des sessions
+          // abandonnées, plafond global, arrêt depuis un autre onglet) : on repart
+          // sur une nouvelle session au lieu d'interrompre le signe de vie.
+          if (error?.status !== 404) throw error;
+        }
+      } else {
+        await presences.delete(existing.id).catch(() => {});
       }
-      await presences.delete(existing.id).catch(() => {});
     }
   }
 
