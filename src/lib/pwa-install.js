@@ -106,8 +106,9 @@ export async function promptInstall() {
 
 /* --------------------------- Ouverture manuelle --------------------------- */
 
-export function openInstallDialog() {
-  OPEN_LISTENERS.forEach((listener) => listener());
+/** Ouvre la fenêtre d'installation. `view: "steps"` l'ouvre directement sur les étapes. */
+export function openInstallDialog(options = {}) {
+  OPEN_LISTENERS.forEach((listener) => listener(options));
 }
 
 export function onOpenInstallDialog(listener) {

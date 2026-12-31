@@ -12,25 +12,32 @@ const FIRST_VISIT_DELAY = 2200;
 export default function PwaInstallManager() {
   const [open, setOpen] = useState(false);
   const [source, setSource] = useState("auto");
+  const [startView, setStartView] = useState("intro");
 
   useEffect(() => {
     if (!shouldOfferInstall()) return undefined;
     const timer = setTimeout(() => {
       if (!shouldOfferInstall()) return;
       setSource("auto");
+      setStartView("intro");
       setOpen(true);
     }, FIRST_VISIT_DELAY);
     return () => clearTimeout(timer);
   }, []);
 
+  // Ouverture manuelle (menu, page de téléchargement) : toujours possible,
+  // même après un « PLUS TARD ».
   useEffect(
     () =>
-      onOpenInstallDialog(() => {
+      onOpenInstallDialog((options) => {
         setSource("manual");
+        setStartView(options?.view === "steps" ? "steps" : "intro");
         setOpen(true);
       }),
     []
   );
 
-  return <InstallDialog open={open} onOpenChange={setOpen} source={source} />;
+  return (
+    <InstallDialog open={open} onOpenChange={setOpen} source={source} startView={startView} />
+  );
 }

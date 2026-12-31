@@ -12,19 +12,24 @@ import InstallInstructions from "@/components/pwa/InstallInstructions";
  * depuis le menu. Sur Android et ordinateur, le bouton déclenche l'installation
  * native du navigateur ; sur iPhone, il affiche les étapes manuelles.
  */
-export default function InstallDialog({ open, onOpenChange, source = "manual" }) {
+export default function InstallDialog({
+  open,
+  onOpenChange,
+  source = "manual",
+  startView = "intro",
+}) {
   const { canPrompt, installed, platform } = useInstallState();
-  const [view, setView] = useState("intro");
+  const [view, setView] = useState(startView);
   const [busy, setBusy] = useState(false);
   const acceptedRef = useRef(false);
 
   useEffect(() => {
     if (open) {
-      setView("intro");
+      setView(startView === "steps" ? "steps" : "intro");
       setBusy(false);
       acceptedRef.current = false;
     }
-  }, [open]);
+  }, [open, startView]);
 
   // La mémoire du choix est écrite à la fermeture, quel que soit le geste
   // (bouton « PLUS TARD », croix, touche Échap) : l'invitation ne revient plus.

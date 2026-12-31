@@ -1,7 +1,12 @@
-import { Apple } from "lucide-react";
+import { Apple, Smartphone } from "lucide-react";
 import { IOS_MESSAGE } from "@/lib/download";
+import { openInstallDialog } from "@/lib/pwa-install";
 
-/** Version iPhone : annonce sans lien, l'App Store n'est pas encore disponible. */
+/**
+ * Version iPhone : l'App Store n'est pas encore ouvert, mais la radio s'installe
+ * dès maintenant depuis Safari. Le bouton ouvre la fenêtre d'installation
+ * existante, directement sur ses étapes (même après un « PLUS TARD »).
+ */
 export default function IosTeaser() {
   return (
     <section
@@ -20,9 +25,18 @@ export default function IosTeaser() {
         </h2>
         <p className="mt-1 text-[15px] font-semibold text-foreground">{IOS_MESSAGE}</p>
         <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
-          La version iOS de MY VIE RADIO est en préparation. En attendant, la radio reste
-          accessible depuis votre navigateur.
+          La version App Store de MY VIE RADIO est en préparation. En attendant, ajoutez la radio à
+          votre écran d'accueil depuis Safari : elle s'ouvre ensuite en plein écran, comme une
+          application.
         </p>
+        <button
+          type="button"
+          onClick={() => openInstallDialog({ view: "steps" })}
+          className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-brand-gold px-5 py-2.5 text-[14px] font-semibold text-brand-ink transition-opacity hover:opacity-90 sm:w-auto"
+        >
+          <Smartphone className="h-4 w-4" aria-hidden="true" />
+          Installer sur iPhone
+        </button>
       </div>
     </section>
   );

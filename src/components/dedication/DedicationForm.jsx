@@ -41,9 +41,9 @@ export default function DedicationForm() {
       return;
     }
 
-    // Optimistic: the confirmation shows at once and reverts to the filled form if the send fails.
+    // Le formulaire reste visible pendant l'envoi : la confirmation n'arrive
+    // qu'une fois la dédicace réellement enregistrée (note vocale comprise).
     setSending(true);
-    setSent(true);
     try {
       const payload = {
         author_name: form.author_name.trim(),
@@ -67,10 +67,11 @@ export default function DedicationForm() {
       }
 
       await base44.entities.Dedication.create(payload);
+      // Enregistrée par le studio : là seulement on efface le brouillon.
       setForm(EMPTY);
       setVoice(null);
+      setSent(true);
     } catch {
-      setSent(false);
       setError(
         "L'envoi n'a pas abouti. Vérifiez votre connexion, ou connectez-vous si le problème persiste."
       );
